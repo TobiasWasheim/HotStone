@@ -1,9 +1,20 @@
+Game Turn
 [OK] - Given an initialized game, Then Findus is player in turn
 [OK] - When Findus ends its turn, Then it is Peddersen in turn
 [OK] - When Peddersen ends its turn, then it is Findus in turn
+
+Game deck
 [OK] - When game starts Then Findus should have three cards in hand, Tres at index 0, Dos at index 1, and Uno at index 2.
 [OK] - Given Card Dos Then it has attributes (2,2,2)
-Given a game When Findus plays Uno, Then it is allowed (Status.OK), and Then minion Uno appears at index 0 on the field.
-When Peddersen plays Dos, Then the mana available is two less.
-When Findus plays a card, Then Peddersen still has 3 cards in his hand.
-Given an initialized game, Then Findus' Hero has Mana 3 and Health 21
+ - When Findus plays a card, Then Peddersen still has 3 cards in his hand.
+
+Hero 
+ - When Peddersen plays Dos, Then the mana available is two less.
+ - Given an initialized game, Then Findus' Hero has Mana 3 and Health 21
+ - Given an initialized game, When Findus' Hero uses hero power then the hero has Mana 1 and is no longer able to use power.
+ - Given Findus's Hero has used power in first turn, when it is again Findus' turn, then Hero is again able to use power.
+ - Given Findus has played Tres, Then Dos cannot be played And NOT_ENOUGH_MANA is returned.
+
+Field
+ - Given a game When Findus plays Uno, Then it is allowed (Status.OK), and Then minion Uno appears at index 0 on the field.
+ - Given Peddersen has played Uno, and Findus has played Tres, When Findus attacks Uno with Tres, Then Uno is removed from Peddersen's field and Findus' Tres is on Findus' field with health 2.
