@@ -6,4 +6,4 @@
 Given a game When Findus plays Uno, Then it is allowed (Status.OK), and Then minion Uno appears at index 0 on the field.
 When Peddersen plays Dos, Then the mana available is two less.
 When Findus plays a card, Then Peddersen still has 3 cards in his hand.
-
+Given an initialized game, Then Findus' Hero has Mana 3 and Health 21
