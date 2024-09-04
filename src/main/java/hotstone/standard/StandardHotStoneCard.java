@@ -9,11 +9,11 @@ public class StandardHotStoneCard implements Card {
     private int attack;
     private int health;
 
-    public StandardHotStoneCard(String name){
+    public StandardHotStoneCard(String name, int manaCost, int attack, int health){
         this.name=name;
-        /* this.manaCost = manaCost;
+        this.manaCost = manaCost;
         this.attack = attack;
-        this.health = health; */
+        this.health = health; 
     }
 
     @Override

@@ -18,6 +18,8 @@
 package hotstone.standard;
 
 import hotstone.framework.*;
+
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 /** This is the 'temporary test stub' in TDD
@@ -48,13 +50,58 @@ import java.util.ArrayList;
 
 public class StandardHotStoneGame implements Game {
   
+  // Player turn 
   private Player playerInTurn;
+  
+  // Decks of Findus and Peddersen
+  private ArrayList<Card> findusDeck;
+  private ArrayList<Card> peddersenDeck;
 
-  private Card[] findusHand;
+  // Hands of Findus and Peddersen
+  private ArrayList<Card> findusHand;
+  private ArrayList<Card> peddersenHand;
 
   public StandardHotStoneGame() {
+    // Initial turn
     this.playerInTurn = Player.FINDUS;
-    this.findusHand = new Card[] {new StandardHotStoneCard(GameConstants.TRES_CARD), new StandardHotStoneCard(GameConstants.DOS_CARD), new StandardHotStoneCard(GameConstants.UNO_CARD)};
+
+
+    // Peddersen and Findus initial deck at game start (7 cards)
+    this.findusDeck = new ArrayList<>();
+    this.findusDeck.add(new StandardHotStoneCard(GameConstants.UNO_CARD, 1, 1, 1));
+    this.findusDeck.add(new StandardHotStoneCard(GameConstants.DOS_CARD, 2, 2, 2));
+    this.findusDeck.add(new StandardHotStoneCard(GameConstants.TRES_CARD, 3,3,3));
+    this.findusDeck.add(new StandardHotStoneCard(GameConstants.CUATRO_CARD, 2,3,1));
+    this.findusDeck.add(new StandardHotStoneCard(GameConstants.CINCO_CARD, 3,5,1));
+    this.findusDeck.add(new StandardHotStoneCard(GameConstants.SEIS_CARD, 2,1,3));
+    this.findusDeck.add(new StandardHotStoneCard(GameConstants.SIETE_CARD,3,2,4));
+    
+    // new empty Peddersen deck
+    this.peddersenDeck = new ArrayList<>();
+
+    // deep copy of Findus initial deck into Peddersen initial deck
+    for (Card card : this.findusDeck) {
+      this.peddersenDeck.add(new StandardHotStoneCard(card.getName(), card.getManaCost(), card.getAttack(), card.getHealth()));
+    }
+
+
+    // Initialize hand
+    this.findusHand = new ArrayList<>();
+    this.peddersenHand = new ArrayList<>();
+
+
+    // Fake-it: Give Findus the first three cards and remove them from deck.
+    for (int i = 0; i < 3; i++) {
+      this.findusHand.add(0,this.findusDeck.get(0));
+      this.findusDeck.remove(0);
+    }
+
+
+
+
+
+
+
   }
 
   @Override
@@ -84,10 +131,13 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Card getCardInHand(Player who, int indexInHand) {
+    
+    // returns card of Findus at index "indexInHand"
     if (this.playerInTurn.equals(Player.FINDUS)){
-      return this.findusHand[indexInHand];
+      return this.findusHand.get(indexInHand);
     }
-    return null;
+    // returns card of Peddersen at index "indexInHand"
+    return this.peddersenHand.get(indexInHand);
   }
 
   @Override

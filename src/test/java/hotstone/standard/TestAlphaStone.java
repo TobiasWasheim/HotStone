@@ -55,10 +55,9 @@ public class TestAlphaStone {
     game = new StandardHotStoneGame();
   }
 
-  // Example of an early, simple test case:
   // Turn handling
   @Test
-  public void shouldHaveFindusAsFirstPlayer() {
+  public void FindusIsInitiallyAtTurn() {
     // Given a game
     // When I ask for the player in turn
     Player player = game.getPlayerInTurn();
@@ -66,21 +65,30 @@ public class TestAlphaStone {
     assertThat(player, is(Player.FINDUS));
   }
 
+  @Test
+  public void PeddersenIsAtTurnAfterFindus() {
+    // given a game and Findus ends game
+    game.endTurn();
+    // when I ask for the player in turn
+    Player player = game.getPlayerInTurn();
+    // that it should be Peddersen
+    assertThat(player, is(Player.PEDDERSEN));
+  }
 
-  // Example of a later, more complex, test case:
-  // Card handling
+  @Test
+  public void FindusIsAtTurnAfterPeddersen() {
+        // given a game and Findus ends game
+        game.endTurn();
+        game.endTurn();
+        // when I ask for the player in turn
+  
+        Player player = game.getPlayerInTurn();
+        // that it should be Findus
+        assertThat(player, is(Player.FINDUS));
+  }
 
-  // The HotStone specs are quite insisting on how
-  // the cards, drawn from the deck, are organized
-  // in the hand. So when drawing the top three cards
-  // from the deck (uno, dos, tres) they have to
-  // be organized in the hand as
-  // index 0 = tres; index 1 = dos; index 2 = uno
-  // That is, a newly drawn card is 'at the top'
-  // of the hand - always entered at position 0
-  // and pushing the rest of the cards 1 position
-  // 'down'
 
+// Game Deck
   @Test
   public void shouldStartWithThreeCards(){
     // When given a game
@@ -99,77 +107,13 @@ public class TestAlphaStone {
     Card cardZero = game.getCardInHand(Player.FINDUS, 0);
     Card cardOne = game.getCardInHand(Player.FINDUS, 1);
     Card cardTwo = game.getCardInHand(Player.FINDUS, 2);
+
+    // Assert card is correct
     assertThat(cardZero.getName(),is(GameConstants.TRES_CARD));
     assertThat(cardOne.getName(),is(GameConstants.DOS_CARD));
     assertThat(cardTwo.getName(),is(GameConstants.UNO_CARD));
-    // Then is it Tres
-    // ENABLE TO START TDD'ing
-    // assertThat(card.getName(), is(GameConstants.TRES_CARD));
-  }
-
-  /** REMOVE ME. Not a test of HotStone, just an example of the
-   matchers that the hamcrest library has... */
-  @Test
-  public void shouldDefinitelyBeRemoved() {
-    // Matching null and not null values
-    // 'is' require an exact match
-    // Hamcrest uses the 'equals()' method
-    String s = null;
-    assertThat(s, is(nullValue()));
-    s = "Ok";
-    assertThat(s, is(notNullValue()));
-    assertThat(s, is("Ok"));
-
-    // If you only validate substrings, use containsString
-    assertThat("This is a dummy test", containsString("dummy"));
-
-    // You can use is on any type
-    int answerToLifeUniverseAndEverything = 42;
-    assertThat(answerToLifeUniverseAndEverything, is(42));
-
-    // Match contents of Lists
-    List<String> l = new ArrayList<String>();
-    l.add("Bimse");
-    l.add("Bumse");
-    // Note - ordering is ignored when matching using hasItems
-    assertThat(l, hasItems(new String[] {"Bumse","Bimse"}));
-
-    // Matchers may be combined, like is-not
-    assertThat(l.get(0), is(not("Bumse")));
-  }
-  @Test
-  public void FindusIsInitiallyAtTurn() {
-    // Given a game
-    // When I ask for the player in turn
-    Player player = game.getPlayerInTurn();
-    // Then it should be Findus
-    assertThat(player, is(Player.FINDUS));
-  }
-
-  @Test
-  public void PeddersenIsAtTurnAfterFindus() {
-    // given a game and Findus ends game
-    game.endTurn();
-    // when I ask for the player in turn
-    Player player = game.getPlayerInTurn();
-    // that it should be Peddersen
-    assertThat(player, is(Player.PEDDERSEN));
 
   }
-
-  @Test
-  public void FindusIsAtTurnAfterPeddersen() {
-        // given a game and Findus ends game
-        game.endTurn();
-        game.endTurn();
-        // when I ask for the player in turn
-  
-        Player player = game.getPlayerInTurn();
-        // that it should be Findus
-        assertThat(player, is(Player.FINDUS));
-
-  }
-
 
   @Test
   public void dosHasAttributesTwoTwoTwo() {
@@ -183,7 +127,7 @@ public class TestAlphaStone {
     assertThat(dos.getAttack(),is(2));
     assertThat(dos.getHealth(),is(2));
     assertThat(dos.getManaCost(),is(2));
-    
   }
 
+  
 }
