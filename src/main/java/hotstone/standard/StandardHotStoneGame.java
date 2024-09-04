@@ -44,6 +44,8 @@ import java.util.ArrayList;
 
 // ny kommentar
 
+// test
+
 public class StandardHotStoneGame implements Game {
   
   private Player playerInTurn;
