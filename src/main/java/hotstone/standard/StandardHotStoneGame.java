@@ -41,6 +41,9 @@ import java.util.ArrayList;
  * enable a lot of game variants. This is also
  * why it is not called 'AlphaGame'.
  */
+
+// ny kommentar
+
 public class StandardHotStoneGame implements Game {
   
   private Player playerInTurn;
