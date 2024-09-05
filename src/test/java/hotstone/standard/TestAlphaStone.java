@@ -30,17 +30,14 @@ package hotstone.standard;
  *      Aarhus University
  */
 
-import hotstone.framework.Card;
-import hotstone.framework.Player;
-import org.junit.jupiter.api.*;
-
-import java.util.ArrayList;
-import java.util.List;
-
-import static org.hamcrest.CoreMatchers.*;
+import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
+import hotstone.framework.Card;
 import hotstone.framework.Game;
+import hotstone.framework.Player;
 
 /** Template for your own ongoing TDD process.
  * Fill it out until you have covered all
@@ -127,6 +124,56 @@ public class TestAlphaStone {
     assertThat(dos.getAttack(),is(2));
     assertThat(dos.getHealth(),is(2));
     assertThat(dos.getManaCost(),is(2));
+  }
+
+  @Test
+  public void shouldHaveTresAtIndex0AfterPlayingDos() {
+    // Given a game
+    // Findus plays card Dos from index 1 in hand
+    Player player = game.getPlayerInTurn();
+    Card card = game.getCardInHand(player, 1);
+    game.playCard(player, card, 0);
+
+    // Then Tres should be at index 0 in hand
+    Card cardTres = game.getCardInHand(player, 0);
+    assertThat(cardTres.getName(), is(GameConstants.TRES_CARD));
+
+    // And Uno should be at index 1
+    Card cardUno = game.getCardInHand(player, 1);
+    assertThat(cardUno.getName(), is(GameConstants.UNO_CARD));
+  }
+
+  @Test
+  public void peddersenShouldHaveThreeCardsAfterFindusPlaysACard() {
+    //Given a game, when findus plays a card
+    Player player = game.getPlayerInTurn();
+    Card card = game.getCardInHand(player, 1);
+    game.playCard(player, card, 0);
+    
+    //Then peddersen should have 3 cards in hand
+    assertThat(game.getHandSize(Player.PEDDERSEN),is(3));
+  }
+
+  @Test
+  public void findusShouldHaveTwoCardsAfterFindusPlaysACard() {
+    //Given a game, when findus plays a card
+    Player player = game.getPlayerInTurn();
+    Card card = game.getCardInHand(player, 1);
+    game.playCard(player, card, 0);
+    
+    //Then findus should have 2 cards in hand
+    assertThat(game.getHandSize(player),is(2));
+  }
+
+  @Test
+  public void whenItIsFindusTurnAgainShouldHaveCuatroAtIndex0(){
+    //Given a game and findus end his turn, and peddersen also ends his turn
+    game.endTurn();
+    game.endTurn();
+    //Then Findus should have Cuatro at index 0
+    Player player = game.getPlayerInTurn();
+    Card card = game.getCardInHand(player, 0);
+    assertThat(card.getName(), is(GameConstants.CUATRO_CARD));
   }
 
   
