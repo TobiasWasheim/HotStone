@@ -20,7 +20,7 @@ package hotstone.standard;
 import hotstone.framework.*;
 
 import java.lang.reflect.Array;
-import hotstone.framework.*;
+
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;
@@ -64,9 +64,34 @@ public class StandardHotStoneGame implements Game {
   private ArrayList<Card> findusHand;
   private ArrayList<Card> peddersenHand;
 
+  // Hero
+  private Hero findusHero;
+  private Hero peddersenHero;
+
+
+  // Mana of Findus and Peddersen
+  private int findusMana;
+  private int peddersenMana;
+
+  // Health of findus and Peddersen
+  private int findusHealth;
+  private int peddersenHealth;
+
   public StandardHotStoneGame() {
     // Initial turn
     this.playerInTurn = Player.FINDUS;
+
+    // Initialize hero
+    this.findusHero = new StandardHotStoneHero();
+    this.peddersenHero = new StandardHotStoneHero();
+
+    // Initialize findus and peddersen mana and health
+    this.findusMana = this.findusHero.getMana();
+    this.peddersenMana = this.peddersenHero.getMana();
+
+    this.findusHealth = this.findusHero.getHealth();
+    this.peddersenHealth = this.peddersenHero.getHealth();
+
 
 
     // Peddersen and Findus initial deck at game start (7 cards)
@@ -111,7 +136,17 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Hero getHero(Player who) {
-    return null;
+    if (who.equals(Player.FINDUS)) {
+      return this.findusHero;
+    }
+    return this.peddersenHero;
+  }
+
+  public int getMana(Player who) {
+    if (who.equals(Player.FINDUS)) {
+      return this.findusMana;
+    } 
+    return this.peddersenMana;
   }
 
   @Override
@@ -173,12 +208,11 @@ public class StandardHotStoneGame implements Game {
   public void endTurn() {
     if (this.playerInTurn.equals(Player.PEDDERSEN)) {
       this.playerInTurn = Player.FINDUS;
+      this.findusHand.add(0,this.findusDeck.get(0));
+      this.findusDeck.remove(0);
       return;
     } 
     this.playerInTurn = Player.PEDDERSEN;
-
-
-
     this.peddersenHand.add(0,this.peddersenDeck.get(0));
     this.peddersenDeck.remove(0);
   }
@@ -189,10 +223,14 @@ public class StandardHotStoneGame implements Game {
      // FAKE-IT
      if (who.equals(Player.FINDUS)){
       this.findusHand.remove(card);
+      this.findusMana -= card.getManaCost();
     }
     else {
       this.peddersenHand.remove(card);
+      this.peddersenMana -= card.getManaCost();
     }
+
+
     return Status.OK;
   }
 
