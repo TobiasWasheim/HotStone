@@ -12,8 +12,8 @@ Game deck
 [OK] - Given initialized game, and Findus finished his turn, when it is his turn again he has Cuatro at index 0
 
 Hero Mana
- - Given an initialized game, Then Findus' Hero has Mana 3 and Health 21
- - When Peddersen plays Dos, Then the mana available is two less.
+[OK] - Given an initialized game, Then Findus' Hero has Mana 3 and Health 21
+[OK] - When Peddersen plays Dos, Then the mana available is two less.
  - Given Findus has played Tres, Then Dos cannot be played And NOT_ENOUGH_MANA is returned.
  - If Findus plays dos, at the start of his next turn, he has 3 mana again
 
