@@ -6,9 +6,10 @@ Game Turn
 Game deck
 [OK] - When game starts Then Findus should have three cards in hand, Tres at index 0, Dos at index 1, and Uno at index 2.
 [OK] - Given Card Dos Then it has attributes (2,2,2)
- - When Findus plays card Dos, should have Tres at index 0, and Uno at index 1 in hand
- - When Findus plays a card, Then Peddersen still has 3 cards in his hand.
- - Given initialized game, and Findus finished his turn, when it is his turn again he has Cuatro at index 0
+[OK] - When Findus plays card Dos, should have Tres at index 0, and Uno at index 1 in hand
+[OK] - When Findus plays a card, Then Peddersen still has 3 cards in his hand.
+[OK] - When Findus plays a card, then Findus has two cards remaining in his hand.
+[OK] - Given initialized game, and Findus finished his turn, when it is his turn again he has Cuatro at index 0
 
 Hero Mana
  - Given an initialized game, Then Findus' Hero has Mana 3 and Health 21
