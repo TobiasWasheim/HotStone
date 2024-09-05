@@ -17,13 +17,10 @@
 
 package hotstone.standard;
 
-import java.util.ArrayList;
+import hotstone.framework.*;
 
-import hotstone.framework.Card;
-import hotstone.framework.Game;
-import hotstone.framework.Hero;
-import hotstone.framework.Player;
-import hotstone.framework.Status;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 
 /** This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
@@ -102,7 +99,6 @@ public class StandardHotStoneGame implements Game {
       this.peddersenHand.add(0,this.peddersenDeck.get(0));
       this.peddersenDeck.remove(0);
     }
-
   }
 
   @Override
@@ -154,6 +150,7 @@ public class StandardHotStoneGame implements Game {
     return this.peddersenHand.size();
   }
 
+
   @Override
   public Card getCardInField(Player who, int indexInField) {
     return null;
@@ -178,14 +175,18 @@ public class StandardHotStoneGame implements Game {
       return;
     } 
     this.playerInTurn = Player.PEDDERSEN;
+
+
+
     this.peddersenHand.add(0,this.peddersenDeck.get(0));
     this.peddersenDeck.remove(0);
   }
 
+
   @Override
   public Status playCard(Player who, Card card, int atIndex) {
-    // FAKE-IT
-    if (who.equals(Player.FINDUS)){
+     // FAKE-IT
+     if (who.equals(Player.FINDUS)){
       this.findusHand.remove(card);
     }
     else {
@@ -193,6 +194,7 @@ public class StandardHotStoneGame implements Game {
     }
     return Status.OK;
   }
+
 
   @Override
   public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
