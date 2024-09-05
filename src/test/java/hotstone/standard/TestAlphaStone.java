@@ -37,6 +37,7 @@ import org.junit.jupiter.api.Test;
 
 import hotstone.framework.Card;
 import hotstone.framework.Game;
+import hotstone.framework.Hero;
 import hotstone.framework.Player;
 
 /** Template for your own ongoing TDD process.
@@ -174,6 +175,24 @@ public class TestAlphaStone {
     Player player = game.getPlayerInTurn();
     Card card = game.getCardInHand(player, 0);
     assertThat(card.getName(), is(GameConstants.CUATRO_CARD));
+  }
+
+  // Hero Mana 
+
+  @Test
+  public void findusHeroHasMana3AndHealth21() {
+    
+    // Given a game where it is Findus turn
+    Player player = game.getPlayerInTurn();
+    Hero hero = game.getHero(player);
+
+    // assert that Findus hero has mana 3
+    assertThat(hero.getMana(), is(3));
+
+    // assert that Findus hero has health 21
+    assertThat(hero.getHealth(), is(21));
+
+
   }
 
   
