@@ -36,9 +36,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import hotstone.framework.Card;
-import hotstone.framework.Game;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
+import hotstone.framework.Status;
 
 /** Template for your own ongoing TDD process.
  * Fill it out until you have covered all
@@ -215,5 +215,30 @@ public class TestAlphaStone {
 
   }
 
-  
+  @Test
+  public void afterFindusPlayedTresFindusCannotPlayDos() {
+    // Given a game where findus plays Tres
+    Player player = game.getPlayerInTurn();
+    Card cardTres = game.getCardInHand(player, 0);
+    assertThat(cardTres.getName(), is(GameConstants.TRES_CARD));
+    game.playCard(player, cardTres, 0);
+
+    // Then he cannot play Dos as well, and NOT_ENOUGH_MANA is returned
+    Card cardDos = game.getCardInHand(player, 0);
+    assertThat(cardDos.getName(), is(GameConstants.DOS_CARD));
+    assertThat(game.playCard(player, cardDos, 0),is(Status.NOT_ENOUGH_MANA));
+  }
+ 
+  @Test
+  public void afterFindusPlaysDosAtNextTurnFindusHasThreeMana() {
+    // Given a game where findus plays Dos
+    Player player = game.getPlayerInTurn();
+    Card cardDos = game.getCardInHand(player, 1);
+    game.playCard(player, cardDos, 0);
+    //When it is findus next turn
+    game.endTurn();
+    game.endTurn();
+    // Then Findus should have 3 mana again
+    assertThat(game.getMana(player), is(3));
+  }
 }

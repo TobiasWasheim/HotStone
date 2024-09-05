@@ -5,16 +5,9 @@ import hotstone.framework.Player;
 
 public class StandardHotStoneHero implements Hero {
 
-    private int mana;
-
-    public StandardHotStoneHero() {
-        this.mana = 3;
-    }
-
-
     @Override
     public int getMana() {
-        return this.mana;
+        return 3;
     }
 
     @Override
