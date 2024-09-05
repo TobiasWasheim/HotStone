@@ -17,14 +17,13 @@
 
 package hotstone.standard;
 
-import hotstone.framework.*;
-
-import java.lang.reflect.Array;
-
-
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 
+import hotstone.framework.Card;
+import hotstone.framework.Game;
+import hotstone.framework.Hero;
+import hotstone.framework.Player;
+import hotstone.framework.Status;
 /** This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
  * of the game interface.
@@ -210,26 +209,28 @@ public class StandardHotStoneGame implements Game {
       this.playerInTurn = Player.FINDUS;
       this.findusHand.add(0,this.findusDeck.get(0));
       this.findusDeck.remove(0);
+      this.findusMana = this.findusHero.getMana();
       return;
     } 
     this.playerInTurn = Player.PEDDERSEN;
     this.peddersenHand.add(0,this.peddersenDeck.get(0));
     this.peddersenDeck.remove(0);
+    this.peddersenMana = this.peddersenHero.getMana();
   }
 
 
   @Override
   public Status playCard(Player who, Card card, int atIndex) {
-     // FAKE-IT
      if (who.equals(Player.FINDUS)){
+      if (card.getManaCost() > findusMana) {return Status.NOT_ENOUGH_MANA;}
       this.findusHand.remove(card);
       this.findusMana -= card.getManaCost();
     }
     else {
+      if (card.getManaCost() > peddersenMana) {return Status.NOT_ENOUGH_MANA;}
       this.peddersenHand.remove(card);
       this.peddersenMana -= card.getManaCost();
     }
-
 
     return Status.OK;
   }
