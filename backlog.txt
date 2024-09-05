@@ -1,6 +1,4 @@
 Future implementations
 Hero - "Baby"
 HeroPower - "Cute"
-Deck - Full deck of cards "Uno" - "Siete"
-Mana production - 3 avaliable mana crystal at the start of each turn
 Win-condiction - FINDUS wins at turn 4 (internally turn)
