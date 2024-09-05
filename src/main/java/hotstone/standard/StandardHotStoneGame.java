@@ -20,6 +20,9 @@ package hotstone.standard;
 import hotstone.framework.*;
 
 import java.lang.reflect.Array;
+import hotstone.framework.*;
+
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 /** This is the 'temporary test stub' in TDD
@@ -170,8 +173,6 @@ public class StandardHotStoneGame implements Game {
   public void endTurn() {
     if (this.playerInTurn.equals(Player.PEDDERSEN)) {
       this.playerInTurn = Player.FINDUS;
-      this.findusHand.add(0,this.findusDeck.get(0));
-      this.findusDeck.remove(0);
       return;
     } 
     this.playerInTurn = Player.PEDDERSEN;
