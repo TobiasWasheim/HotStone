@@ -45,7 +45,7 @@ import hotstone.framework.Player;
  * requirements for the alpha stone game.
  */
 public class TestAlphaStone {
-  private Game game;
+  private StandardHotStoneGame game;
 
   /** Fixture for AlphaStone testing. */
   @BeforeEach
@@ -191,7 +191,27 @@ public class TestAlphaStone {
 
     // assert that Findus hero has health 21
     assertThat(hero.getHealth(), is(21));
+  }
 
+  @Test
+  public void peddersenPlaysDosManaAvailableLessThanTwo() {
+    // Given a game
+    // Peddersens turn
+    game.endTurn();
+    Player player = game.getPlayerInTurn();
+
+    // get hero and mana before playing card
+    int mana = game.getMana(player);
+    
+    // get card in hand
+    Card card = game.getCardInHand(player,2);
+
+    assertThat(card.getName(), is(GameConstants.DOS_CARD));
+    // Play card Dos
+    game.playCard(player, card, 0);
+
+    // Assert that mana is two less after playing Dos
+    assertThat(game.getMana(player), is(mana-2));
 
   }
 
