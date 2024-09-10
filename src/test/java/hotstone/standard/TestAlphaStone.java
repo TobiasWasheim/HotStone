@@ -300,4 +300,38 @@ public class TestAlphaStone {
     assertThat(game.usePower(findus),is(Status.POWER_USE_NOT_ALLOWED_TWICE_PR_ROUND));
 
   }
+
+  // Field
+  @Test
+  public void findusPlaysUnoIsAllowedAndUnoIsOnField() {
+    // Given a game
+    Player player = game.getPlayerInTurn();
+    Card unoCard = game.getCardInHand(player, 2);
+    // Then findus plays Uno is allowed
+    assertThat(game.playCard(player, unoCard, 0), is(Status.OK));
+    // And Uno is at index 0 on field
+    assertThat(game.getCardInField(player, 0), is(unoCard));
+  }
+
+  @Test
+  public void findusAttackWithTresAgainstPeddersensUnoRemovesUnoFromField() {
+    // given a game where findus plays tres
+    Player findus = game.getPlayerInTurn();
+    Card findusTres = game.getCardInHand(findus, 0);
+    game.playCard(findus, findusTres, 0);
+
+    // and peddersen plays Uno
+    game.endTurn();
+    Player peddersen = game.getPlayerInTurn();
+    Card peddersenUno = game.getCardInHand(peddersen, 3);
+    game.playCard(peddersen, peddersenUno, 0);
+
+    // when findusTres attacks peddersenUno should remove Uno from field
+    assertThat(game.attackCard(findus, findusTres, peddersenUno), is(Status.OK));
+    assertThat(game.getFieldSize(peddersen), is(0));
+    // and findusTres is on field with 2 health
+    Card tresAfter = game.getCardInField(findus, 0);
+    assertThat(tresAfter.getHealth(), is(2));
+  } 
+
 }

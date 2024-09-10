@@ -9,12 +9,14 @@ public class StandardHotStoneCard implements Card {
     private int manaCost;
     private int attack;
     private int health;
+    private Player owner;
 
-    public StandardHotStoneCard(String name, int manaCost, int attack, int health){
+    public StandardHotStoneCard(String name, int manaCost, int attack, int health, Player owner){
         this.name=name;
         this.manaCost = manaCost;
         this.attack = attack;
         this.health = health; 
+        this.owner = owner;
     }
 
     @Override
@@ -37,6 +39,10 @@ public class StandardHotStoneCard implements Card {
         return this.health;
     }
 
+    public void adjustHealth(int value) {
+        this.health += value;
+    }
+
     @Override
     public boolean isActive() {
         // TODO Auto-generated method stub
@@ -45,8 +51,7 @@ public class StandardHotStoneCard implements Card {
 
     @Override
     public Player getOwner() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getOwner'");
+        return this.owner;
     }
 
     @Override
