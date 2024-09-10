@@ -18,6 +18,7 @@
 package hotstone.standard;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import hotstone.framework.Card;
 import hotstone.framework.Game;
@@ -54,14 +55,14 @@ public class StandardHotStoneGame implements Game {
   
   // Player turn 
   private Player playerInTurn;
+  private int turnNumber;
   
   // Decks of Findus and Peddersen
-  private ArrayList<Card> findusDeck;
-  private ArrayList<Card> peddersenDeck;
+  private HashMap<Player,ArrayList<Card>> deckMap;
 
   // Hands of Findus and Peddersen
-  private ArrayList<Card> findusHand;
-  private ArrayList<Card> peddersenHand;
+  private HashMap<Player,ArrayList<Card>> handMap;
+
 
   // Hero
   private Hero findusHero;
@@ -79,6 +80,7 @@ public class StandardHotStoneGame implements Game {
   public StandardHotStoneGame() {
     // Initial turn
     this.playerInTurn = Player.FINDUS;
+    this.turnNumber = 0;
 
     // Initialize hero
     this.findusHero = new StandardHotStoneHero();
@@ -94,39 +96,37 @@ public class StandardHotStoneGame implements Game {
 
 
     // Peddersen and Findus initial deck at game start (7 cards)
-    this.findusDeck = new ArrayList<>();
-    this.findusDeck.add(new StandardHotStoneCard(GameConstants.UNO_CARD, 1, 1, 1));
-    this.findusDeck.add(new StandardHotStoneCard(GameConstants.DOS_CARD, 2, 2, 2));
-    this.findusDeck.add(new StandardHotStoneCard(GameConstants.TRES_CARD, 3,3,3));
-    this.findusDeck.add(new StandardHotStoneCard(GameConstants.CUATRO_CARD, 2,3,1));
-    this.findusDeck.add(new StandardHotStoneCard(GameConstants.CINCO_CARD, 3,5,1));
-    this.findusDeck.add(new StandardHotStoneCard(GameConstants.SEIS_CARD, 2,1,3));
-    this.findusDeck.add(new StandardHotStoneCard(GameConstants.SIETE_CARD,3,2,4));
-    
-    // new empty Peddersen deck
-    this.peddersenDeck = new ArrayList<>();
 
-    // deep copy of Findus initial deck into Peddersen initial deck
-    for (Card card : this.findusDeck) {
-      this.peddersenDeck.add(new StandardHotStoneCard(card.getName(), card.getManaCost(), card.getAttack(), card.getHealth()));
+    this.deckMap = new HashMap<>();
+    this.handMap = new HashMap<>();
+
+
+    for (Player p : Player.values()) {
+        // Add Player -> Hand
+        this.handMap.put(p,new ArrayList<>());
+
+        //Add Player -> Deck
+        this.deckMap.put(p,new ArrayList<>());
+
+        // Make Deck with seven cards
+        ArrayList<Card> deck = deckMap.get(p);
+        deck.add(new StandardHotStoneCard(GameConstants.UNO_CARD, 1, 1, 1));
+        deck.add(new StandardHotStoneCard(GameConstants.DOS_CARD, 2, 2, 2));
+        deck.add(new StandardHotStoneCard(GameConstants.TRES_CARD, 3,3,3));
+        deck.add(new StandardHotStoneCard(GameConstants.CUATRO_CARD, 2,3,1));
+        deck.add(new StandardHotStoneCard(GameConstants.CINCO_CARD, 3,5,1));
+        deck.add(new StandardHotStoneCard(GameConstants.SEIS_CARD, 2,1,3));
+        deck.add(new StandardHotStoneCard(GameConstants.SIETE_CARD,3,2,4));
+
+        //Give both players first three cards
+        ArrayList<Card> hand = handMap.get(p);
+        for (int i = 0; i < 3; i++) {
+          hand.add(0,deck.get(0));
+          deck.remove(0);
+        }
+      }
     }
 
-
-    // Initialize hand
-    this.findusHand = new ArrayList<>();
-    this.peddersenHand = new ArrayList<>();
-
-
-    // Fake-it: Give Findus the first three cards and remove them from deck.
-    for (int i = 0; i < 3; i++) {
-      this.findusHand.add(0,this.findusDeck.get(0));
-      this.findusDeck.remove(0);
-    }
-    for (int i = 0; i < 3; i++) {
-      this.peddersenHand.add(0,this.peddersenDeck.get(0));
-      this.peddersenDeck.remove(0);
-    }
-  }
 
   @Override
   public Player getPlayerInTurn() {
@@ -155,7 +155,7 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public int getTurnNumber() {
-    return 0;
+    return this.turnNumber;
   }
 
   @Override
@@ -165,13 +165,8 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Card getCardInHand(Player who, int indexInHand) {
-    
-    // returns card of Findus at index "indexInHand"
-    if (this.playerInTurn.equals(Player.FINDUS)){
-      return this.findusHand.get(indexInHand);
-    }
-    // returns card of Peddersen at index "indexInHand"
-    return this.peddersenHand.get(indexInHand);
+    ArrayList<Card> hand = handMap.get(who);
+    return hand.get(indexInHand);
   }
 
   @Override
@@ -181,10 +176,8 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public int getHandSize(Player who) {
-    if (who.equals(Player.FINDUS)){
-      return this.findusHand.size();
-    }
-    return this.peddersenHand.size();
+    ArrayList<Card> hand = handMap.get(who);
+    return hand.size();
   }
 
 
@@ -205,17 +198,19 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public void endTurn() {
-    if (this.playerInTurn.equals(Player.PEDDERSEN)) {
-      this.playerInTurn = Player.FINDUS;
-      this.findusHand.add(0,this.findusDeck.get(0));
-      this.findusDeck.remove(0);
-      this.findusMana = this.findusHero.getMana();
-      return;
-    } 
-    this.playerInTurn = Player.PEDDERSEN;
-    this.peddersenHand.add(0,this.peddersenDeck.get(0));
-    this.peddersenDeck.remove(0);
-    this.peddersenMana = this.peddersenHero.getMana();
+    Player p = this.playerInTurn;
+    ArrayList<Card> deck = this.deckMap.get(p);
+    ArrayList<Card> hand = this.handMap.get(p);
+    hand.add(0,deck.get(0));
+    deck.remove(0);
+    this.turnNumber += 1;
+    this.playerInTurn = Player.values()[this.getTurnNumber()%2];
+
+    // if (this.playerInTurn.equals(Player.PEDDERSEN)) {
+    //   this.findusMana = this.findusHero.getMana();
+    //   return;
+    // } 
+    // this.peddersenMana = this.peddersenHero.getMana();
   }
 
 
