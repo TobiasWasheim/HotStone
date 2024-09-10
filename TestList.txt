@@ -18,8 +18,8 @@ Hero Mana
 [OK] - If Findus plays dos, at the start of his next turn, he has 3 mana again
 
 Hero Power
- - When Findus uses Hero Power, it is allowed (Status.OK) and "Cute" is returned
- - Given an initialized game, Findus Hero is of type "Baby"
+[OK] - When Findus uses Hero Power, it is allowed (Status.OK) and "Cute" is returned
+[OK] - Given an initialized game, Findus Hero is of type "Baby"
  - Given Findus uses hero power, when it is Peddersens turn he can also use power
  - Given Findus's Hero has used power in first turn, when it is again Findus' turn, then Hero is again able to use power.
  - Given an initialized game, When Findus' Hero uses hero power then the hero has Mana 1 and is no longer able to use power.
