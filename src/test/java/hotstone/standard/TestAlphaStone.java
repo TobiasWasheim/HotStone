@@ -262,4 +262,42 @@ public class TestAlphaStone {
     assertThat(hero.getType(), is(GameConstants.BABY_HERO_TYPE));
   }
 
+  @Test
+  public void findusUsesHeroPowerPeddersenCanAlsoUseHeroPower() {
+    // Given a game
+    Player findus = game.getPlayerInTurn();
+    game.usePower(findus);
+    game.endTurn();
+
+    Player peddersen = game.getPlayerInTurn();
+    assertThat(game.usePower(peddersen),is(Status.OK));
+  }
+
+  @Test
+  public void findusUsesHeroPowerandUsesItAgainNextTurn() {
+    // given a game
+    Player findus = game.getPlayerInTurn();
+    game.usePower(findus);
+    game.endTurn();
+    game.endTurn();
+    assertThat(game.usePower(findus),is(Status.OK));
+  }
+
+  @Test
+  public void findusCannotUseHeroPowerTwiceInSameTurn() {
+    // given a game
+    Player findus = game.getPlayerInTurn();
+    Hero hero = game.getHero(findus);
+    int initialMana = hero.getMana();
+
+    // Use power first time
+    game.usePower(findus);
+
+    // Assert mana is two less
+    assertThat(hero.getMana(),is(initialMana-2));
+
+    // assert that when findus uses power again is not allowed
+    assertThat(game.usePower(findus),is(Status.POWER_USE_NOT_ALLOWED_TWICE_PR_ROUND));
+
+  }
 }
