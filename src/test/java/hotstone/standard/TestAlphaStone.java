@@ -241,4 +241,25 @@ public class TestAlphaStone {
     // Then Findus should have 3 mana again
     assertThat(game.getMana(player), is(3));
   }
+
+  // Hero Power
+  @Test
+  public void findusHeroPowerAllowedAndReturnsCute() {
+    // Given a game 
+    Player player = game.getPlayerInTurn();
+    Hero hero = game.getHero(player);
+    // then hero power should return cute
+    assertThat(hero.getEffectDescription(), is("Cute"));
+    // when findus uses power, then should be ok
+    assertThat(game.usePower(player), is(Status.OK));
+  }
+
+  @Test
+  public void findusHeroIsOfTypeBaby() {
+    // Findus has hero of type Baby
+    Player player = game.getPlayerInTurn();
+    Hero hero = game.getHero(player);
+    assertThat(hero.getType(), is(GameConstants.BABY_HERO_TYPE));
+  }
+
 }

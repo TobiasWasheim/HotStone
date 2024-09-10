@@ -1,6 +1,7 @@
 package hotstone.standard;
 
-import hotstone.framework.*;
+import hotstone.framework.Card;
+import hotstone.framework.Player;
 
 public class StandardHotStoneCard implements Card {
 

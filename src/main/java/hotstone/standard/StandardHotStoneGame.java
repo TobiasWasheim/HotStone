@@ -215,6 +215,7 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status usePower(Player who) {
-    return null;
+    return Status.OK;
+    // Fake-It
   }
 }
