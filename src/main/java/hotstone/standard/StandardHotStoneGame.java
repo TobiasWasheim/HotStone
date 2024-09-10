@@ -183,6 +183,8 @@ public class StandardHotStoneGame implements Game {
 
     StandardHotStoneHero hero = (StandardHotStoneHero) this.heroMap.get(p);
 
+    // resets power and mana for player when turn ends
+    hero.resetPower();
     hero.setMana(3);
 
   }
@@ -215,7 +217,16 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status usePower(Player who) {
-    return Status.OK;
+    StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(who);
+    
+    if (hero.canUsePower()) {
+      hero.spendMana(2);
+      return Status.OK;
+    } 
+    return Status.POWER_USE_NOT_ALLOWED_TWICE_PR_ROUND;
+    
+    
+
     // Fake-It
   }
 }

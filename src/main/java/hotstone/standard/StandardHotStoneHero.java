@@ -7,9 +7,15 @@ public class StandardHotStoneHero implements Hero {
 
 
     private int mana;
+    private boolean powerAbility;
 
     public StandardHotStoneHero() {
         this.mana = 3;
+        this.powerAbility = true;
+    }
+
+    public void resetPower() {
+        this.powerAbility = true;
     }
 
     
@@ -17,6 +23,9 @@ public class StandardHotStoneHero implements Hero {
         this.mana = value;
     }
 
+    public void spendMana(int value) {
+        this.mana -= value;
+    }
 
     @Override
     public int getMana() {
@@ -31,8 +40,11 @@ public class StandardHotStoneHero implements Hero {
 
     @Override
     public boolean canUsePower() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'canUsePower'");
+        if (this.powerAbility) {
+            this.powerAbility = false;
+            return true;
+        }
+        return false;
     }
 
     @Override
