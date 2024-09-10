@@ -20,9 +20,9 @@ Hero Mana
 Hero Power
 [OK] - When Findus uses Hero Power, it is allowed (Status.OK) and "Cute" is returned
 [OK] - Given an initialized game, Findus Hero is of type "Baby"
- - Given Findus uses hero power, when it is Peddersens turn he can also use power
- - Given Findus's Hero has used power in first turn, when it is again Findus' turn, then Hero is again able to use power.
- - Given an initialized game, When Findus' Hero uses hero power then the hero has Mana 1 and is no longer able to use power.
+[OK] - Given Findus uses hero power, when it is Peddersens turn he can also use power
+[OK] - Given Findus's Hero has used power in first turn, when it is again Findus' turn, then Hero is again able to use power.
+[OK] - Given an initialized game, When Findus' Hero uses hero power then the hero has 2 Mana less, and is no longer able to use power.
 
 Field
  - Given a game When Findus plays Uno, Then it is allowed (Status.OK), and Then minion Uno appears at index 0 on the field.
