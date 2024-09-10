@@ -54,7 +54,6 @@ import hotstone.framework.Status;
 public class StandardHotStoneGame implements Game {
   
   // Player turn 
-  private Player playerInTurn;
   private int turnNumber;
   
   // Decks of Findus and Peddersen
@@ -64,42 +63,19 @@ public class StandardHotStoneGame implements Game {
   private HashMap<Player,ArrayList<Card>> handMap;
 
 
-  // Hero
-  private Hero findusHero;
-  private Hero peddersenHero;
+  // Heroes of Findus and Peddersen
+  private HashMap<Player,Hero> heroMap;
 
-
-  // Mana of Findus and Peddersen
-  private int findusMana;
-  private int peddersenMana;
-
-  // Health of findus and Peddersen
-  private int findusHealth;
-  private int peddersenHealth;
 
   public StandardHotStoneGame() {
-    // Initial turn
-    this.playerInTurn = Player.FINDUS;
+    // Turn number
     this.turnNumber = 0;
-
-    // Initialize hero
-    this.findusHero = new StandardHotStoneHero();
-    this.peddersenHero = new StandardHotStoneHero();
-
-    // Initialize findus and peddersen mana and health
-    this.findusMana = this.findusHero.getMana();
-    this.peddersenMana = this.peddersenHero.getMana();
-
-    this.findusHealth = this.findusHero.getHealth();
-    this.peddersenHealth = this.peddersenHero.getHealth();
-
-
 
     // Peddersen and Findus initial deck at game start (7 cards)
 
     this.deckMap = new HashMap<>();
     this.handMap = new HashMap<>();
-
+    this.heroMap = new HashMap<>();
 
     for (Player p : Player.values()) {
         // Add Player -> Hand
@@ -124,28 +100,27 @@ public class StandardHotStoneGame implements Game {
           hand.add(0,deck.get(0));
           deck.remove(0);
         }
+
+        // Give both players a hero
+        heroMap.put(p, new StandardHotStoneHero());
       }
     }
 
 
   @Override
   public Player getPlayerInTurn() {
-    return this.playerInTurn;
-  } // Fake-it
+    return Player.values()[this.getTurnNumber()%2];
+  } 
 
   @Override
   public Hero getHero(Player who) {
-    if (who.equals(Player.FINDUS)) {
-      return this.findusHero;
-    }
-    return this.peddersenHero;
+    Player p = this.getPlayerInTurn();
+    return this.heroMap.get(p);
   }
 
   public int getMana(Player who) {
-    if (who.equals(Player.FINDUS)) {
-      return this.findusMana;
-    } 
-    return this.peddersenMana;
+    Hero hero = this.getHero(who);
+    return hero.getMana();
   }
 
   @Override
@@ -198,34 +173,31 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public void endTurn() {
-    Player p = this.playerInTurn;
+    this.turnNumber += 1;
+    Player p = this.getPlayerInTurn();
     ArrayList<Card> deck = this.deckMap.get(p);
     ArrayList<Card> hand = this.handMap.get(p);
     hand.add(0,deck.get(0));
     deck.remove(0);
-    this.turnNumber += 1;
-    this.playerInTurn = Player.values()[this.getTurnNumber()%2];
 
-    // if (this.playerInTurn.equals(Player.PEDDERSEN)) {
-    //   this.findusMana = this.findusHero.getMana();
-    //   return;
-    // } 
-    // this.peddersenMana = this.peddersenHero.getMana();
+
+    StandardHotStoneHero hero = (StandardHotStoneHero) this.heroMap.get(p);
+
+    hero.setMana(3);
+
   }
 
 
   @Override
   public Status playCard(Player who, Card card, int atIndex) {
-     if (who.equals(Player.FINDUS)){
-      if (card.getManaCost() > findusMana) {return Status.NOT_ENOUGH_MANA;}
-      this.findusHand.remove(card);
-      this.findusMana -= card.getManaCost();
-    }
-    else {
-      if (card.getManaCost() > peddersenMana) {return Status.NOT_ENOUGH_MANA;}
-      this.peddersenHand.remove(card);
-      this.peddersenMana -= card.getManaCost();
-    }
+    StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(who);
+    int mana = hero.getMana();
+
+    if (card.getManaCost() > mana) {return Status.NOT_ENOUGH_MANA;}
+
+    ArrayList<Card> hand = this.handMap.get(who);
+    hand.remove(card);
+    hero.setMana(mana-card.getManaCost());
 
     return Status.OK;
   }
