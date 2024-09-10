@@ -37,8 +37,7 @@ public class StandardHotStoneHero implements Hero {
 
     @Override
     public String getType() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getType'");
+        return GameConstants.BABY_HERO_TYPE;
     }
 
     @Override
@@ -49,8 +48,8 @@ public class StandardHotStoneHero implements Hero {
 
     @Override
     public String getEffectDescription() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getEffectDescription'");
+        // FAKE-IT
+        return "Cute";
     }
 
 }
