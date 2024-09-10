@@ -62,6 +62,8 @@ public class StandardHotStoneGame implements Game {
   // Hands of Findus and Peddersen
   private HashMap<Player,ArrayList<Card>> handMap;
 
+  // Field of Findus and Peddersen
+  private HashMap<Player,ArrayList<Card>> fieldMap;
 
   // Heroes of Findus and Peddersen
   private HashMap<Player,Hero> heroMap;
@@ -75,6 +77,7 @@ public class StandardHotStoneGame implements Game {
 
     this.deckMap = new HashMap<>();
     this.handMap = new HashMap<>();
+    this.fieldMap = new HashMap<>();
     this.heroMap = new HashMap<>();
 
     for (Player p : Player.values()) {
@@ -84,15 +87,18 @@ public class StandardHotStoneGame implements Game {
         //Add Player -> Deck
         this.deckMap.put(p,new ArrayList<>());
 
+        // Add Player -> Field
+        this.fieldMap.put(p,new ArrayList<>());
+
         // Make Deck with seven cards
         ArrayList<Card> deck = deckMap.get(p);
-        deck.add(new StandardHotStoneCard(GameConstants.UNO_CARD, 1, 1, 1));
-        deck.add(new StandardHotStoneCard(GameConstants.DOS_CARD, 2, 2, 2));
-        deck.add(new StandardHotStoneCard(GameConstants.TRES_CARD, 3,3,3));
-        deck.add(new StandardHotStoneCard(GameConstants.CUATRO_CARD, 2,3,1));
-        deck.add(new StandardHotStoneCard(GameConstants.CINCO_CARD, 3,5,1));
-        deck.add(new StandardHotStoneCard(GameConstants.SEIS_CARD, 2,1,3));
-        deck.add(new StandardHotStoneCard(GameConstants.SIETE_CARD,3,2,4));
+        deck.add(new StandardHotStoneCard(GameConstants.UNO_CARD, 1, 1, 1, p));
+        deck.add(new StandardHotStoneCard(GameConstants.DOS_CARD, 2, 2, 2, p));
+        deck.add(new StandardHotStoneCard(GameConstants.TRES_CARD, 3,3,3, p));
+        deck.add(new StandardHotStoneCard(GameConstants.CUATRO_CARD, 2,3,1, p));
+        deck.add(new StandardHotStoneCard(GameConstants.CINCO_CARD, 3,5,1, p));
+        deck.add(new StandardHotStoneCard(GameConstants.SEIS_CARD, 2,1,3, p));
+        deck.add(new StandardHotStoneCard(GameConstants.SIETE_CARD,3,2,4, p));
 
         //Give both players first three cards
         ArrayList<Card> hand = handMap.get(p);
@@ -158,7 +164,8 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Card getCardInField(Player who, int indexInField) {
-    return null;
+    ArrayList<Card> field = this.fieldMap.get(who);
+    return field.get(indexInField);
   }
 
   @Override
@@ -195,11 +202,17 @@ public class StandardHotStoneGame implements Game {
     StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(who);
     int mana = hero.getMana();
 
+    // Check if mana cost is too high
     if (card.getManaCost() > mana) {return Status.NOT_ENOUGH_MANA;}
 
+    // remove from hand and pay mana cost
     ArrayList<Card> hand = this.handMap.get(who);
     hand.remove(card);
     hero.setMana(mana-card.getManaCost());
+
+    //add card to field 
+    ArrayList<Card> field = this.fieldMap.get(who);
+    field.add(0,card);
 
     return Status.OK;
   }
@@ -207,8 +220,26 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
-    return null;
+    ArrayList<Card> attackingField = fieldMap.get(playerAttacking);
+    ArrayList<Card> defendingField = fieldMap.get(defendingCard.getOwner());
+    StandardHotStoneCard defStCard = this.standardCard(defendingCard);
+    StandardHotStoneCard attStCard = this.standardCard(attackingCard);
+
+    // Adjust health of cards
+    defStCard.adjustHealth(-1*attackingCard.getAttack());
+    attStCard.adjustHealth(-1* defendingCard.getAttack());
+
+    // possibly remove from field
+    if (defStCard.getHealth() <= 0) {defendingField.remove(defendingCard);}
+    if (attStCard.getHealth() <= 0) {attackingField.remove(attackingCard);}
+    return Status.OK;
   }
+
+  private StandardHotStoneCard standardCard(Card card) {
+    StandardHotStoneCard stdCard = (StandardHotStoneCard) card;
+    return stdCard;
+  }
+
 
   @Override
   public Status attackHero(Player playerAttacking, Card attackingCard) {
@@ -224,9 +255,5 @@ public class StandardHotStoneGame implements Game {
       return Status.OK;
     } 
     return Status.POWER_USE_NOT_ALLOWED_TWICE_PR_ROUND;
-    
-    
-
-    // Fake-It
   }
 }

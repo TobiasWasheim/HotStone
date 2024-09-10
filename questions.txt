@@ -1,2 +1,2 @@
 Skal begge spillere trække 1 kort i starten af deres første tur. Starter Findus med 3 eller 4 kort på hånden?
-Hvordan implementerer vi mana? Skal vi lave en game.getMana() metode, eller skal de kontrolleres af Hero klassen?
+// Hvordan implementerer vi mana? Skal vi lave en game.getMana() metode, eller skal de kontrolleres af Hero klassen?

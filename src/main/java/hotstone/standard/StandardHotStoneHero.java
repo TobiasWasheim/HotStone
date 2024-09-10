@@ -14,11 +14,6 @@ public class StandardHotStoneHero implements Hero {
         this.powerAbility = true;
     }
 
-    public void resetPower() {
-        this.powerAbility = true;
-    }
-
-    
     public void setMana(int value) {
         this.mana = value;
     }
@@ -45,6 +40,10 @@ public class StandardHotStoneHero implements Hero {
             return true;
         }
         return false;
+    }
+    
+    public void resetPower() {
+        this.powerAbility = true;
     }
 
     @Override
