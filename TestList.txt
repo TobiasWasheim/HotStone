@@ -25,10 +25,12 @@ Hero Power
 [OK] - Given an initialized game, When Findus' Hero uses hero power then the hero has 2 Mana less, and is no longer able to use power.
 
 Field
- - Given a game When Findus plays Uno, Then it is allowed (Status.OK), and Then minion Uno appears at index 0 on the field.
- - Given Peddersen has played Uno, and Findus has played Tres, When Findus attacks Uno with Tres, Then Uno is removed from Peddersen's field 
-   and Findus' Tres is on Findus' field with health 2.
-
-Win condition
+[OK] - Given a game When Findus plays Uno, Then it is allowed (Status.OK), and Then minion Uno appears at index 0 on the field.
+[OK] - Given Peddersen has played Uno, and Findus has played Tres, When Findus attacks Uno with Tres, Then Uno is removed from Peddersen's field 
+       and Findus' Tres is on Findus' field with health 2.
+- Findus plays card Uno and tries to attack, but returns Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION
+- Given Peddersen has played Uno, and Findus has played Tres, When Peddersen attacks Tres with Uno, Then Tres and Uno does not loose health 
+ 
+Win condition 
  - When turn counter is at 8 (Findus turn on turn number 4) Findus wins game
  - If Peddersens health is at 0, Findus wins game
