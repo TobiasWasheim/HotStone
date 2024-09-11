@@ -404,6 +404,25 @@ public class TestAlphaStone {
     assertThat(game.attackCard(findus, uno, tres),is(Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION));
   }
 
+  @Test
+  public void whenPeddersenPlaysCardAndAttacksInSameTurnCardsDoNotTakeDamage(){
+    // given a game where findus plays Tres
+    Player findus = game.getPlayerInTurn();
+    Card tres = game.getCardInHand(findus, 0);
+    game.playCard(findus, tres, 0);
+
+    // When peddersen plays Uno and attacks tres
+    game.endTurn();
+    Player peddersen = game.getPlayerInTurn();
+    Card uno = game.getCardInHand(peddersen, 3);
+    game.playCard(peddersen, uno, 0);
+    game.attackCard(peddersen, uno, tres);
+
+    // Assert that uno and tres have not lost health
+    assertThat(uno.getHealth(), is(1));
+    assertThat(tres.getHealth(), is(3));
+  }
+
   // Win condition
   @Test
   public void findusWinsWhenTurnNumberHitsEight() {
