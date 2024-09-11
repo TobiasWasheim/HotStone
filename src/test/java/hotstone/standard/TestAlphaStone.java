@@ -31,6 +31,7 @@ package hotstone.standard;
  */
 
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -333,5 +334,54 @@ public class TestAlphaStone {
     Card tresAfter = game.getCardInField(findus, 0);
     assertThat(tresAfter.getHealth(), is(2));
   } 
+
+  @Test
+  public void findusWinsWhenTurnNumberHitsEight() {
+    // Given a game when turn number hits 8 it is findus' 4th turn
+    for (int i = 0; i < 10; i++) {
+      game.endTurn();
+      if (game.getTurnNumber()==8){break;}
+    }
+    // then it is findus' 4th turn and he should be the winner
+    assertThat(game.getWinner(), is(Player.FINDUS));
+    
+  }
+
+  @Test
+  public void findusIsNotWinnerBeforeTurnEight() {
+    // Given a game when turn number hits 7
+    for (int i = 0; i < 10; i++) {
+      game.endTurn();
+      if (game.getTurnNumber()==7){break;}
+    }
+    // then it is not yet findus' 4th turn and there should be no winner
+    assertThat(game.getWinner(), is(nullValue()));
+  }
+
+  @Test
+  public void whenPeddersenHitsZeroHealthFindusIsWinner(){
+    // given a game where peddersens health is at 0 before turn 8
+    StandardHotStoneHero peddersenHero = (StandardHotStoneHero) game.getHero(Player.PEDDERSEN);
+    StandardHotStoneHero findusHero = (StandardHotStoneHero) game.getHero(Player.FINDUS);
+    peddersenHero.adjustHealth(-21);
+
+    // then winner should be findus
+    assertThat(peddersenHero.getHealth(), is(0));
+    assertThat(findusHero.getHealth(), is(21));
+    assertThat(game.getTurnNumber(), is(0));
+    assertThat(game.getWinner(), is(Player.FINDUS));
+    
+  }
+
+  @Test
+  public void whenFindusHitsZeroHealthPeddersenIsWinner(){
+    // given a game where peddersens health is at 0 before turn 8
+    StandardHotStoneHero findusHero = (StandardHotStoneHero) game.getHero(Player.FINDUS);
+    findusHero.adjustHealth(-21);
+
+    // then winner should be findus
+    assertThat(findusHero.getHealth(), is(0));
+    assertThat(game.getWinner(), is(Player.PEDDERSEN));
+  }
 
 }

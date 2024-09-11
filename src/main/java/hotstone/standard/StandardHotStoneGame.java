@@ -122,8 +122,7 @@ public class StandardHotStoneGame implements Game {
   // Getter method - returns hero for player "who"
   @Override
   public Hero getHero(Player who) {
-    Player p = this.getPlayerInTurn();
-    return this.heroMap.get(p);
+    return this.heroMap.get(who);
   }
 
   // Getter method - returns mana for player "who"
@@ -135,6 +134,14 @@ public class StandardHotStoneGame implements Game {
   // Getter method - returns winner of game
   @Override
   public Player getWinner() {
+    // At turn 4 Findus is automatically the winner
+    if (this.getTurnNumber()>=8) {return Player.FINDUS;}
+    
+    // If any player's hero goes to or below 0 health, the other player should win
+    if (this.getHero(Player.FINDUS).getHealth() <= 0) {return Player.PEDDERSEN;}
+    if (this.getHero(Player.PEDDERSEN).getHealth() <= 0) {return Player.FINDUS;}
+
+    // return null of the winner is not found yet
     return null;
   }
 

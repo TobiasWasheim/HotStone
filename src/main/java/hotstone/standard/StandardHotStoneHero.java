@@ -6,11 +6,18 @@ import hotstone.framework.Player;
 public class StandardHotStoneHero implements Hero {
 
     private int mana;
+    private int health;
     private boolean powerAbility;
 
     public StandardHotStoneHero() {
         this.mana = 3;
+        this.health = GameConstants.HERO_MAX_HEALTH;
         this.powerAbility = true;
+    }
+
+    // Setter method - adjust health from a delta value
+    public void adjustHealth(int value) {
+        this.health += value;
     }
 
     // Setter method - sets mana
@@ -31,8 +38,7 @@ public class StandardHotStoneHero implements Hero {
     // Getter method - gets health
     @Override
     public int getHealth() {
-        return 21;
-        // Fake-it=
+        return this.health;
     }
 
     // Getter method - gets type of hero
