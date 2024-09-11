@@ -154,7 +154,8 @@ public class StandardHotStoneGame implements Game {
   // Getter method - returns decksize
   @Override
   public int getDeckSize(Player who) {
-    return 0;
+    ArrayList<Card> deck = this.deckMap.get(who);
+    return deck.size();
   }
 
   @Override
@@ -165,12 +166,12 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Iterable<? extends Card> getHand(Player who) {
-    return null;
+    return this.handMap.get(who);
   }
 
   @Override
   public int getHandSize(Player who) {
-    ArrayList<Card> hand = handMap.get(who);
+    ArrayList<Card> hand = (ArrayList<Card>) this.getHand(who);
     return hand.size();
   }
 
@@ -183,12 +184,13 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Iterable<? extends Card> getField(Player who) {
-    return null;
+    return this.fieldMap.get(who);
   }
 
   @Override
   public int getFieldSize(Player who) {
-    return 0;
+    ArrayList<Card> field = (ArrayList<Card>) this.getField(who);
+    return field.size();
   }
 
   @Override
@@ -199,19 +201,29 @@ public class StandardHotStoneGame implements Game {
     // Initialize player, deck, and hand for player in turn
     Player p = this.getPlayerInTurn();
 
+    StandardHotStoneHero hero = this.standardHero(this.heroMap.get(p));
     ArrayList<Card> deck = this.deckMap.get(p);
     ArrayList<Card> hand = this.handMap.get(p);
+    ArrayList<Card> field = this.fieldMap.get(p);
 
     // Add card from deck to player in turn and remove it from deck
-    hand.add(0,deck.get(0));
-    deck.remove(0);
+    if (this.getDeckSize(p) > 0 ) {
+      hand.add(0,deck.get(0));
+      deck.remove(0);
+    } else {
+      hero.adjustHealth(-2);
+    }
 
-
-    StandardHotStoneHero hero = this.standardHero(this.heroMap.get(p));
+    
 
     // resets power and mana for player when turn ends
     hero.resetPower();
     hero.setMana(3);
+
+    for (Card card : field) {
+      StandardHotStoneCard stdCard = this.standardCard(card);
+      stdCard.activate();
+    }
 
   }
 
@@ -240,6 +252,11 @@ public class StandardHotStoneGame implements Game {
   @Override
   public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
     
+    // If attacking card not is active return status attack not allowed
+    if (!(attackingCard.isActive())) {
+      return Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION;
+    }
+
     // Get field of attacking and defending player
     ArrayList<Card> attackingField = fieldMap.get(playerAttacking);
     ArrayList<Card> defendingField = fieldMap.get(defendingCard.getOwner());

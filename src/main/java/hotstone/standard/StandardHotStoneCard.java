@@ -10,6 +10,7 @@ public class StandardHotStoneCard implements Card {
     private int attack;
     private int health;
     private Player owner;
+    private boolean active;
 
     public StandardHotStoneCard(String name, int manaCost, int attack, int health, Player owner){
         this.name=name;
@@ -17,6 +18,7 @@ public class StandardHotStoneCard implements Card {
         this.attack = attack;
         this.health = health; 
         this.owner = owner;
+        this.active = false;
     }
 
     // Getter method - gets name of card
@@ -61,9 +63,12 @@ public class StandardHotStoneCard implements Card {
         this.health += value;
     }
 
+    public void activate() {
+        this.active = true;
+    }
+
     @Override
     public boolean isActive() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'isActive'");
+        return this.active;
     }
 }

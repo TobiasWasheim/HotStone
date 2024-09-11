@@ -178,6 +178,41 @@ public class TestAlphaStone {
     assertThat(card.getName(), is(GameConstants.CUATRO_CARD));
   }
 
+  @Test
+  public void findusTakesTwoDamageWhenCardDeckIsEmpty() {
+    // Given a game and findus draws all cards in deck (five turns)
+
+    Player findus = game.getPlayerInTurn();
+    Hero findusHero = game.getHero(findus);
+    int findusHealth = findusHero.getHealth();
+
+    while (game.getDeckSize(findus) > 0) {
+      game.endTurn();
+    }
+
+    game.endTurn();
+    game.endTurn();
+    
+    assertThat(game.getDeckSize(findus),is(0));
+    assertThat(findusHero.getHealth(),is(findusHealth-2));
+  }
+
+  @Test
+  public void peddersenTurnDeckSizeGoDownByOne() {
+    // Given a game 
+    game.endTurn();
+    Player peddersen = game.getPlayerInTurn();
+
+    int deckSize = game.getDeckSize(peddersen);
+
+    // When it is his turn again
+    game.endTurn();
+    game.endTurn();
+
+    // Assert that peddersen decksize is one smaller
+    assertThat(game.getDeckSize(peddersen),is(deckSize-1));
+  }
+
   // Hero Mana 
 
   @Test
@@ -326,7 +361,7 @@ public class TestAlphaStone {
     Player peddersen = game.getPlayerInTurn();
     Card peddersenUno = game.getCardInHand(peddersen, 3);
     game.playCard(peddersen, peddersenUno, 0);
-
+    game.endTurn();
     // when findusTres attacks peddersenUno should remove Uno from field
     assertThat(game.attackCard(findus, findusTres, peddersenUno), is(Status.OK));
     assertThat(game.getFieldSize(peddersen), is(0));
@@ -335,6 +370,41 @@ public class TestAlphaStone {
     assertThat(tresAfter.getHealth(), is(2));
   } 
 
+  @Test
+  public void findusFieldSizeShouldBeOnePlayingUno() {
+    // Given a game where Findus plays Uno
+    Player findus = game.getPlayerInTurn();
+    Card uno = game.getCardInHand(findus, 2);
+
+    game.playCard(findus, uno, 0);
+
+    // Assert that fieldsize is one
+    assertThat(game.getFieldSize(findus), is(1));
+  }
+
+  @Test
+  public void findusPlaysUnoAndAttacksInSameTurn() {
+    // Given a game and it's Peddersen's turn
+    game.endTurn();
+    Player peddersen = game.getPlayerInTurn();
+    Card tres = game.getCardInHand(peddersen, 0);
+
+    // Peddersen plays a card
+    game.playCard(peddersen, tres, 0);
+    
+    // It becomes Findus turn
+    game.endTurn();
+    Player findus = game.getPlayerInTurn();
+    Card uno = game.getCardInHand(findus, 2);
+
+    // Findus plays Uno
+    game.playCard(findus, uno, 0);
+
+    // assert that Findus is not allowed to attack with Uno
+    assertThat(game.attackCard(findus, uno, tres),is(Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION));
+  }
+
+  // Win condition
   @Test
   public void findusWinsWhenTurnNumberHitsEight() {
     // Given a game when turn number hits 8 it is findus' 4th turn
