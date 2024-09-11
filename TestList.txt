@@ -10,6 +10,7 @@ Game deck
 [OK] - When Findus plays a card, Then Peddersen still has 3 cards in his hand.
 [OK] - When Findus plays a card, then Findus has two cards remaining in his hand.
 [OK] - Given initialized game, and Findus finished his turn, when it is his turn again he has Cuatro at index 0
+- When Findus has drawn seven cards after five turns he looses two damage on his next turn and his deck is empty
 
 Hero Mana
 [OK] - Given an initialized game, Then Findus' Hero has Mana 3 and Health 21
@@ -30,7 +31,8 @@ Field
        and Findus' Tres is on Findus' field with health 2.
 - Findus plays card Uno and tries to attack, but returns Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION
 - Given Peddersen has played Uno, and Findus has played Tres, When Peddersen attacks Tres with Uno, Then Tres and Uno does not loose health 
- 
+- Findus plays Tres and his next turn the card is active and attacks Peddersen's hero and looses 3 health.
+
 Win condition 
  - When turn counter is at 8 (Findus turn on turn number 4) Findus wins game
  - If Peddersens health is at 0, Findus wins game

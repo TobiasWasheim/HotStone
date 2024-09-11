@@ -19,26 +19,44 @@ public class StandardHotStoneCard implements Card {
         this.owner = owner;
     }
 
+    // Getter method - gets name of card
     @Override
     public String getName() {
         return this.name;
     }
 
+    // Getter method - gets manacost of card
     @Override
     public int getManaCost() {
         return this.manaCost;
     }
 
+    // Getter method - gets attackvalue of card
     @Override
     public int getAttack() {
         return this.attack;
     }
 
+    // Getter method - gets health of card
     @Override
     public int getHealth() {
         return this.health;
     }
 
+    // Getter method - gets owner of card
+    @Override
+    public Player getOwner() { 
+        return this.owner;
+    }
+
+    // Getter method - gets effect description of card
+    @Override
+    public String getEffectDescription() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getEffectDescription'");
+    }
+
+    // Adjusts health of card
     public void adjustHealth(int value) {
         this.health += value;
     }
@@ -48,16 +66,4 @@ public class StandardHotStoneCard implements Card {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'isActive'");
     }
-
-    @Override
-    public Player getOwner() {
-        return this.owner;
-    }
-
-    @Override
-    public String getEffectDescription() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getEffectDescription'");
-    }
-    
 }

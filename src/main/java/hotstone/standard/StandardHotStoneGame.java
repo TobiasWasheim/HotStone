@@ -113,32 +113,38 @@ public class StandardHotStoneGame implements Game {
     }
 
 
+  // Getter method - returns player in turn
   @Override
   public Player getPlayerInTurn() {
     return Player.values()[this.getTurnNumber()%2];
   } 
 
+  // Getter method - returns hero for player "who"
   @Override
   public Hero getHero(Player who) {
     Player p = this.getPlayerInTurn();
     return this.heroMap.get(p);
   }
 
+  // Getter method - returns mana for player "who"
   public int getMana(Player who) {
     Hero hero = this.getHero(who);
     return hero.getMana();
   }
 
+  // Getter method - returns winner of game
   @Override
   public Player getWinner() {
     return null;
   }
 
+  // Getter method - returns turn number
   @Override
   public int getTurnNumber() {
     return this.turnNumber;
   }
 
+  // Getter method - returns decksize
   @Override
   public int getDeckSize(Player who) {
     return 0;
@@ -180,15 +186,21 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public void endTurn() {
+    // Increase turn number by 1
     this.turnNumber += 1;
+
+    // Initialize player, deck, and hand for player in turn
     Player p = this.getPlayerInTurn();
+
     ArrayList<Card> deck = this.deckMap.get(p);
     ArrayList<Card> hand = this.handMap.get(p);
+
+    // Add card from deck to player in turn and remove it from deck
     hand.add(0,deck.get(0));
     deck.remove(0);
 
 
-    StandardHotStoneHero hero = (StandardHotStoneHero) this.heroMap.get(p);
+    StandardHotStoneHero hero = this.standardHero(this.heroMap.get(p));
 
     // resets power and mana for player when turn ends
     hero.resetPower();
@@ -199,7 +211,7 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status playCard(Player who, Card card, int atIndex) {
-    StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(who);
+    StandardHotStoneHero hero = this.standardHero(this.getHero(who));
     int mana = hero.getMana();
 
     // Check if mana cost is too high
@@ -220,26 +232,24 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
+    
+    // Get field of attacking and defending player
     ArrayList<Card> attackingField = fieldMap.get(playerAttacking);
     ArrayList<Card> defendingField = fieldMap.get(defendingCard.getOwner());
-    StandardHotStoneCard defStCard = this.standardCard(defendingCard);
+
+    // Get attacking and defending card
     StandardHotStoneCard attStCard = this.standardCard(attackingCard);
+    StandardHotStoneCard defStCard = this.standardCard(defendingCard);
 
     // Adjust health of cards
-    defStCard.adjustHealth(-1*attackingCard.getAttack());
-    attStCard.adjustHealth(-1* defendingCard.getAttack());
+    defStCard.adjustHealth(-attackingCard.getAttack());
+    attStCard.adjustHealth(-defendingCard.getAttack());
 
     // possibly remove from field
     if (defStCard.getHealth() <= 0) {defendingField.remove(defendingCard);}
     if (attStCard.getHealth() <= 0) {attackingField.remove(attackingCard);}
     return Status.OK;
   }
-
-  private StandardHotStoneCard standardCard(Card card) {
-    StandardHotStoneCard stdCard = (StandardHotStoneCard) card;
-    return stdCard;
-  }
-
 
   @Override
   public Status attackHero(Player playerAttacking, Card attackingCard) {
@@ -248,12 +258,27 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status usePower(Player who) {
-    StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(who);
+    StandardHotStoneHero hero = this.standardHero(this.getHero(who));
     
+    // if hero can use use power let it spend to mana and return Status.ok
     if (hero.canUsePower()) {
       hero.spendMana(2);
       return Status.OK;
     } 
     return Status.POWER_USE_NOT_ALLOWED_TWICE_PR_ROUND;
   }
+
+  // Helper method to call standardhero
+  private StandardHotStoneHero standardHero(Hero hero) {
+    StandardHotStoneHero stdhero = (StandardHotStoneHero) hero;
+    return stdhero;
+  }
+
+  // Helper method to call standardcard
+  private StandardHotStoneCard standardCard(Card card) {
+    StandardHotStoneCard stdCard = (StandardHotStoneCard) card;
+    return stdCard;
+  }
 }
+
+

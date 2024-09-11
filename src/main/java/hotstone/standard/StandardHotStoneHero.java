@@ -5,7 +5,6 @@ import hotstone.framework.Player;
 
 public class StandardHotStoneHero implements Hero {
 
-
     private int mana;
     private boolean powerAbility;
 
@@ -14,25 +13,49 @@ public class StandardHotStoneHero implements Hero {
         this.powerAbility = true;
     }
 
+    // Setter method - sets mana
     public void setMana(int value) {
         this.mana = value;
     }
-
+    // Setter method - changes the value of mana by "value" 
     public void spendMana(int value) {
         this.mana -= value;
     }
 
+    // Getter method - gets mana
     @Override
     public int getMana() {
         return this.mana;
     }
 
+    // Getter method - gets health
     @Override
     public int getHealth() {
         return 21;
         // Fake-it=
     }
 
+    // Getter method - gets type of hero
+    @Override
+    public String getType() {
+        return GameConstants.BABY_HERO_TYPE;
+    }
+    
+    // Getter method - gets owner of hero
+    @Override
+    public Player getOwner() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getOwner'");
+    }
+    
+    // Getter method - gets effect description
+     @Override
+    public String getEffectDescription() {
+        // FAKE-IT
+        return "Cute";
+    }
+
+    // returns if hero can use power (boolean)
     @Override
     public boolean canUsePower() {
         if (this.powerAbility) {
@@ -42,25 +65,8 @@ public class StandardHotStoneHero implements Hero {
         return false;
     }
     
+    // resets power - changes hero's ability to use power to true
     public void resetPower() {
         this.powerAbility = true;
     }
-
-    @Override
-    public String getType() {
-        return GameConstants.BABY_HERO_TYPE;
-    }
-
-    @Override
-    public Player getOwner() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getOwner'");
-    }
-
-    @Override
-    public String getEffectDescription() {
-        // FAKE-IT
-        return "Cute";
-    }
-
 }
