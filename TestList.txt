@@ -31,8 +31,8 @@ Field
 [OK] - Given Peddersen has played Uno, and Findus has played Tres, When Findus attacks Uno with Tres, Then Uno is removed from Peddersen's field 
        and Findus' Tres is on Findus' field with health 2.
 [OK] - When Findus plays Uno card, the size of his field should be one.
-- Findus plays card Uno and tries to attack in the same turn, but returns Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION
-- Given Peddersen has played Uno, and Findus has played Tres, When Peddersen attacks Tres with Uno, Then Tres and Uno does not loose health 
+[OK] - Findus plays card Uno and tries to attack in the same turn, but returns Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION
+[OK] - Given Peddersen has played Uno, and Findus has played Tres, When Peddersen attacks Tres with Uno, Then Tres and Uno does not loose health 
 - Findus plays Tres and his next turn the card is active and attacks Peddersen's hero and looses 3 health.
 
 Win condition 
