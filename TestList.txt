@@ -34,5 +34,7 @@ Field
 - Findus plays Tres and his next turn the card is active and attacks Peddersen's hero and looses 3 health.
 
 Win condition 
- - When turn counter is at 8 (Findus turn on turn number 4) Findus wins game
- - If Peddersens health is at 0, Findus wins game
+[OK] - When turn counter is at 8 (Findus turn on turn number 4) Findus wins game
+[OK] - When turn is not 8 Findus has not won the game. 
+[OK] - If Peddersens health is at 0, Findus wins game
+[OK] - If Findus health is at 0, Peddersen wins game
