@@ -63,6 +63,11 @@ public class StandardHotStoneCard implements Card {
         this.health += value;
     }
 
+    // Make card inactive
+    public void inactive() {
+        this.active = false;
+    }
+
     public void activate() {
         this.active = true;
     }

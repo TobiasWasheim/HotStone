@@ -40,6 +40,7 @@ import hotstone.framework.Card;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
+import hotstone.utility.TestHelper;
 
 /** Template for your own ongoing TDD process.
  * Fill it out until you have covered all
@@ -473,4 +474,47 @@ public class TestAlphaStone {
     assertThat(game.getWinner(), is(Player.PEDDERSEN));
   }
 
+  @Test
+  public void cardCannotAttackTwice() {
+    // given a game where Findus 
+    Player findus = game.getPlayerInTurn();
+    Card Uno = game.getCardInHand(findus, 2);
+    game.playCard(findus, Uno, 0);
+
+    // end turn for Findus and Peddersen plays a card
+    game.endTurn();
+    Player peddersen = game.getPlayerInTurn();
+    Card tres = game.getCardInHand(peddersen, 1);
+    game.endTurn();
+    // end turn and findus attacks card Tres and assert that status.OK
+    assertThat(game.attackCard(findus, Uno, tres),is(Status.OK));
+
+    // Assert that findus cannot attack twice
+    assertThat(game.attackCard(peddersen, Uno, tres), is(Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION));
+  }
+
+  public void cardCannotAttackCardOnOwnField() {
+    // Given a game and Findus plays Uno and Dos
+    Player findus = game.getPlayerInTurn();
+    Card Uno = game.getCardInHand(findus, 2);
+    Card Dos = game.getCardInHand(findus, 1);
+
+    game.playCard(findus, Dos, 0);
+    game.playCard(findus, Uno, 0);
+
+    assertThat(game.getCardInField(findus, 0),is(Uno));
+    assertThat(game.getCardInField(findus, 1),is(Dos));
+
+    // end turn twice
+    game.endTurn();
+    game.endTurn();
+
+    assertThat(game.getPlayerInTurn(),is(Player.FINDUS));
+    
+
+    assertThat(Uno.isActive(),is(true));
+    TestHelper.printGameState(game);
+    // Findus attacks his own card. Assert that it is not allowed
+    assertThat(game.attackCard(findus, Uno, Dos),is(Status.ATTACK_NOT_ALLOWED_ON_OWN_MINION));
+  }
 }

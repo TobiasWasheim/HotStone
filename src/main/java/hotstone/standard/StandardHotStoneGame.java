@@ -274,6 +274,10 @@ public class StandardHotStoneGame implements Game {
     // Adjust health of cards
     defStCard.adjustHealth(-attackingCard.getAttack());
     attStCard.adjustHealth(-defendingCard.getAttack());
+    
+    // Make attacking card inactive
+    attStCard.inactive();
+
 
     // possibly remove from field
     if (defStCard.getHealth() <= 0) {defendingField.remove(defendingCard);}
