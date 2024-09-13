@@ -33,6 +33,10 @@ Field
 [OK] - When Findus plays Uno card, the size of his field should be one.
 [OK] - Findus plays card Uno and tries to attack in the same turn, but returns Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION
 [OK] - Given Peddersen has played Uno, and Findus has played Tres, When Peddersen attacks Tres with Uno, Then Tres and Uno does not loose health 
+[OK] - Card cannot attack twice in same turn.
+- Findus cannot attack his own minion
+- Findus cannot attack outside his own turn
+- Findus cannot attack using peddersens minion (card on field)
 - Findus plays Tres and his next turn the card is active and attacks Peddersen's hero and looses 3 health.
 
 Win condition 
