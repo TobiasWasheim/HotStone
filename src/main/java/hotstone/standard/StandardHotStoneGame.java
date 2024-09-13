@@ -193,6 +193,21 @@ public class StandardHotStoneGame implements Game {
     return field.size();
   }
 
+  private void drawCard(Player who) {
+    StandardHotStoneHero hero = (StandardHotStoneHero) this.heroMap.get(who);
+    ArrayList<Card> deck = this.deckMap.get(who);
+    ArrayList<Card> hand = this.handMap.get(who);
+
+    if (this.getDeckSize(who) > 0 ) {
+      //Draw card
+      hand.add(0,deck.get(0));
+      deck.remove(0);
+    } else {
+      // Depletion damage
+      hero.adjustHealth(-1*GameConstants.HERO_HEALTH_PENALTY_ON_EMPTY_DECK);
+    }
+  }
+
   @Override
   public void endTurn() {
     // Increase turn number by 1
@@ -201,27 +216,18 @@ public class StandardHotStoneGame implements Game {
     // Initialize player, deck, and hand for player in turn
     Player p = this.getPlayerInTurn();
 
-    StandardHotStoneHero hero = this.standardHero(this.heroMap.get(p));
-    ArrayList<Card> deck = this.deckMap.get(p);
-    ArrayList<Card> hand = this.handMap.get(p);
-    ArrayList<Card> field = this.fieldMap.get(p);
+    StandardHotStoneHero hero = (StandardHotStoneHero) this.heroMap.get(p);
 
     // Add card from deck to player in turn and remove it from deck
-    if (this.getDeckSize(p) > 0 ) {
-      hand.add(0,deck.get(0));
-      deck.remove(0);
-    } else {
-      hero.adjustHealth(-2);
-    }
+    this.drawCard(p);
 
-    
 
     // resets power and mana for player when turn ends
     hero.resetPower();
     hero.setMana(3);
 
-    for (Card card : field) {
-      StandardHotStoneCard stdCard = this.standardCard(card);
+    for (Card card : this.getField(p)) {
+      StandardHotStoneCard stdCard = (StandardHotStoneCard) card;
       stdCard.activate();
     }
 
@@ -230,7 +236,7 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status playCard(Player who, Card card, int atIndex) {
-    StandardHotStoneHero hero = this.standardHero(this.getHero(who));
+    StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(who);
     int mana = hero.getMana();
 
     // Check if mana cost is too high
@@ -262,8 +268,8 @@ public class StandardHotStoneGame implements Game {
     ArrayList<Card> defendingField = fieldMap.get(defendingCard.getOwner());
 
     // Get attacking and defending card
-    StandardHotStoneCard attStCard = this.standardCard(attackingCard);
-    StandardHotStoneCard defStCard = this.standardCard(defendingCard);
+    StandardHotStoneCard attStCard = (StandardHotStoneCard) attackingCard;
+    StandardHotStoneCard defStCard = (StandardHotStoneCard) defendingCard;
 
     // Adjust health of cards
     defStCard.adjustHealth(-attackingCard.getAttack());
@@ -282,26 +288,14 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status usePower(Player who) {
-    StandardHotStoneHero hero = this.standardHero(this.getHero(who));
+    StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(who);
     
     // if hero can use use power let it spend to mana and return Status.ok
     if (hero.canUsePower()) {
-      hero.spendMana(2);
+      hero.spendMana(GameConstants.HERO_POWER_COST);
       return Status.OK;
     } 
     return Status.POWER_USE_NOT_ALLOWED_TWICE_PR_ROUND;
-  }
-
-  // Helper method to call standardhero
-  private StandardHotStoneHero standardHero(Hero hero) {
-    StandardHotStoneHero stdhero = (StandardHotStoneHero) hero;
-    return stdhero;
-  }
-
-  // Helper method to call standardcard
-  private StandardHotStoneCard standardCard(Card card) {
-    StandardHotStoneCard stdCard = (StandardHotStoneCard) card;
-    return stdCard;
   }
 }
 
