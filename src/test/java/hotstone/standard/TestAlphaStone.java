@@ -40,7 +40,6 @@ import hotstone.framework.Card;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
-import hotstone.utility.TestHelper;
 
 /** Template for your own ongoing TDD process.
  * Fill it out until you have covered all
@@ -490,7 +489,7 @@ public class TestAlphaStone {
     assertThat(game.attackCard(findus, Uno, tres),is(Status.OK));
 
     // Assert that findus cannot attack twice
-    assertThat(game.attackCard(peddersen, Uno, tres), is(Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION));
+    assertThat(game.attackCard(findus, Uno, tres), is(Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION));
   }
 
   @Test
@@ -509,8 +508,7 @@ public class TestAlphaStone {
     // end turn twice
     game.endTurn();
     game.endTurn();
-
-    TestHelper.printGameState(game);
+    
     // Findus attacks his own card. Assert that it is not allowed
     assertThat(game.attackCard(findus, Uno, Dos),is(Status.ATTACK_NOT_ALLOWED_ON_OWN_MINION));
   }
@@ -552,5 +550,39 @@ public class TestAlphaStone {
     game.endTurn();
     game.endTurn();
     assertThat(game.attackCard(findus, uno, dos),is(Status.NOT_OWNER));
+  }
+
+  @Test
+  public void findusPlaysTresAndOnNextTurnAttacksPeddersenHero() {
+    // given a game where findus plays tres
+    Player findus = game.getPlayerInTurn();
+    Card tres = game.getCardInHand(findus, 0);
+    game.playCard(findus, tres, 0);
+
+    // when it is findus again 
+    game.endTurn();
+    Player peddersen = game.getPlayerInTurn();
+
+    game.endTurn();
+
+    // then he attacks peddersens hero has status.OK
+    assertThat(game.attackHero(findus, tres), is(Status.OK));
+
+    // and peddersens hero has 18 health
+    assertThat(game.getHero(peddersen).getHealth(), is(18));
+  }
+
+  @Test
+  public void findusPlaysTresAndAttackHeroNotallowed() {
+    // given a game where findus plays tres
+        // given a game where findus plays tres
+    Player findus = game.getPlayerInTurn();
+    Card tres = game.getCardInHand(findus, 0);
+    game.playCard(findus, tres, 0);
+
+    // when it is findus again 
+
+    // then he attacks peddersens hero has status.OK
+    assertThat(game.attackHero(findus, tres), is(Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION));
   }
 }
