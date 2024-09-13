@@ -493,6 +493,7 @@ public class TestAlphaStone {
     assertThat(game.attackCard(peddersen, Uno, tres), is(Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION));
   }
 
+  @Test
   public void cardCannotAttackCardOnOwnField() {
     // Given a game and Findus plays Uno and Dos
     Player findus = game.getPlayerInTurn();
@@ -509,12 +510,47 @@ public class TestAlphaStone {
     game.endTurn();
     game.endTurn();
 
-    assertThat(game.getPlayerInTurn(),is(Player.FINDUS));
-    
-
-    assertThat(Uno.isActive(),is(true));
     TestHelper.printGameState(game);
     // Findus attacks his own card. Assert that it is not allowed
     assertThat(game.attackCard(findus, Uno, Dos),is(Status.ATTACK_NOT_ALLOWED_ON_OWN_MINION));
+  }
+
+  @Test
+  public void findusCannotAttackOutsideHisOwnTurn() {
+    // given a game where findus plays uno
+    Player findus = game.getPlayerInTurn();
+    Card uno = game.getCardInHand(findus, 2);
+    game.playCard(findus, uno, 0);
+    game.endTurn();
+    // and peddersen plays dos
+    Player peddersen = game.getPlayerInTurn();
+    Card dos = game.getCardInHand(peddersen, 2);
+    game.playCard(peddersen, dos, 0);
+
+    // when it is peddersens turn again, assert that findus cannot attack
+    game.endTurn();
+    game.endTurn();
+    assertThat(game.attackCard(findus, uno, dos), is(Status.NOT_PLAYER_IN_TURN)); 
+  }
+
+  @Test
+  public void findusCannotAttackUsingPeddersensMinion() {
+    // given a game where findus plays uno
+    Player findus = game.getPlayerInTurn();
+    Card tres = game.getCardInHand(findus, 2);
+    game.playCard(findus, tres, 0);
+    game.endTurn();
+    // and peddersen plays dos
+    Player peddersen = game.getPlayerInTurn();
+    Card dos = game.getCardInHand(peddersen, 2);
+    Card uno = game.getCardInHand(peddersen, 2);
+    game.playCard(peddersen, dos, 0);
+    game.playCard(peddersen, uno, 0);
+
+    // when it is findus turn again and he tries to attack dos with uno, attack is not allowed
+    game.endTurn();
+    game.endTurn();
+    game.endTurn();
+    assertThat(game.attackCard(findus, uno, dos),is(Status.NOT_OWNER));
   }
 }

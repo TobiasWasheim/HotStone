@@ -263,6 +263,15 @@ public class StandardHotStoneGame implements Game {
       return Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION;
     }
 
+    // If if playerAttacking is owner of defendingCard, attack is not allowed
+    if(defendingCard.getOwner().equals(playerAttacking)) {return Status.ATTACK_NOT_ALLOWED_ON_OWN_MINION;}
+
+    // If playerAttacking is not player in turn, attack is not allowed
+    if(!(playerAttacking.equals(this.getPlayerInTurn()))) {return Status.NOT_PLAYER_IN_TURN;}
+
+    //If playerAttacking is not owner of attackingCard, attack is not allowed
+    if(!(attackingCard.getOwner().equals(playerAttacking))) {return Status.NOT_OWNER;}
+
     // Get field of attacking and defending player
     ArrayList<Card> attackingField = fieldMap.get(playerAttacking);
     ArrayList<Card> defendingField = fieldMap.get(defendingCard.getOwner());
