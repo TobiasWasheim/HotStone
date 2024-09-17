@@ -10,7 +10,7 @@ public class StandardHotStoneCard implements Card {
     private int attack;
     private int health;
     private Player owner;
-    private boolean active;
+    private boolean active = false; // setter and getter methods, default value is cards are inactive
 
     public StandardHotStoneCard(String name, int manaCost, int attack, int health, Player owner){
         this.name=name;
@@ -18,7 +18,6 @@ public class StandardHotStoneCard implements Card {
         this.attack = attack;
         this.health = health; 
         this.owner = owner;
-        this.active = false;
     }
 
     // Getter method - gets name of card
@@ -54,8 +53,8 @@ public class StandardHotStoneCard implements Card {
     // Getter method - gets effect description of card
     @Override
     public String getEffectDescription() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getEffectDescription'");
+        // No effect descriptions in alphaStone
+        return null;
     }
 
     // Adjusts health of card
@@ -68,10 +67,12 @@ public class StandardHotStoneCard implements Card {
         this.active = false;
     }
 
+    // Activate card
     public void activate() {
         this.active = true;
     }
 
+    // Getter method - returns if card is active or not
     @Override
     public boolean isActive() {
         return this.active;
