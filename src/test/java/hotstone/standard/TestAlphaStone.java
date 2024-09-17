@@ -40,6 +40,7 @@ import hotstone.framework.Card;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
+import hotstone.utility.TestHelper;
 
 /** Template for your own ongoing TDD process.
  * Fill it out until you have covered all
@@ -76,14 +77,14 @@ public class TestAlphaStone {
 
   @Test
   public void FindusIsAtTurnAfterPeddersen() {
-        // given a game and Findus ends game
-        game.endTurn();
-        game.endTurn();
-        // when I ask for the player in turn
-  
-        Player player = game.getPlayerInTurn();
-        // that it should be Findus
-        assertThat(player, is(Player.FINDUS));
+    // given a game and Findus ends game
+    TestHelper.advanceGameNRounds(game, 1);
+
+    // when I ask for the player in turn
+
+    Player player = game.getPlayerInTurn();
+    // that it should be Findus
+    assertThat(player, is(Player.FINDUS));
   }
 
 
@@ -170,8 +171,8 @@ public class TestAlphaStone {
   @Test
   public void whenItIsFindusTurnAgainShouldHaveCuatroAtIndex0(){
     //Given a game and findus end his turn, and peddersen also ends his turn
-    game.endTurn();
-    game.endTurn();
+    TestHelper.advanceGameNRounds(game, 1);
+
     //Then Findus should have Cuatro at index 0
     Player player = game.getPlayerInTurn();
     Card card = game.getCardInHand(player, 0);
@@ -190,8 +191,7 @@ public class TestAlphaStone {
       game.endTurn();
     }
 
-    game.endTurn();
-    game.endTurn();
+    TestHelper.advanceGameNRounds(game, 1);
     
     assertThat(game.getDeckSize(findus),is(0));
     assertThat(findusHero.getHealth(),is(findusHealth-2));
@@ -206,8 +206,8 @@ public class TestAlphaStone {
     int deckSize = game.getDeckSize(peddersen);
 
     // When it is his turn again
-    game.endTurn();
-    game.endTurn();
+    TestHelper.advanceGameNRounds(game, 1);
+
 
     // Assert that peddersen decksize is one smaller
     assertThat(game.getDeckSize(peddersen),is(deckSize-1));
@@ -272,8 +272,8 @@ public class TestAlphaStone {
     Card cardDos = game.getCardInHand(player, 1);
     game.playCard(player, cardDos, 0);
     //When it is findus next turn
-    game.endTurn();
-    game.endTurn();
+    TestHelper.advanceGameNRounds(game, 1);
+
     // Then Findus should have 3 mana again
     assertThat(game.getMana(player), is(3));
   }
@@ -314,8 +314,8 @@ public class TestAlphaStone {
     // given a game
     Player findus = game.getPlayerInTurn();
     game.usePower(findus);
-    game.endTurn();
-    game.endTurn();
+    TestHelper.advanceGameNRounds(game, 1);
+
     assertThat(game.usePower(findus),is(Status.OK));
   }
 
@@ -506,8 +506,7 @@ public class TestAlphaStone {
     assertThat(game.getCardInField(findus, 1),is(Dos));
 
     // end turn twice
-    game.endTurn();
-    game.endTurn();
+    TestHelper.advanceGameNRounds(game, 1);
     
     // Findus attacks his own card. Assert that it is not allowed
     assertThat(game.attackCard(findus, Uno, Dos),is(Status.ATTACK_NOT_ALLOWED_ON_OWN_MINION));
@@ -526,8 +525,8 @@ public class TestAlphaStone {
     game.playCard(peddersen, dos, 0);
 
     // when it is peddersens turn again, assert that findus cannot attack
-    game.endTurn();
-    game.endTurn();
+    TestHelper.advanceGameNRounds(game, 1);
+
     assertThat(game.attackCard(findus, uno, dos), is(Status.NOT_PLAYER_IN_TURN)); 
   }
 
@@ -546,8 +545,7 @@ public class TestAlphaStone {
     game.playCard(peddersen, uno, 0);
 
     // when it is findus turn again and he tries to attack dos with uno, attack is not allowed
-    game.endTurn();
-    game.endTurn();
+    TestHelper.advanceGameNRounds(game, 1);
     game.endTurn();
     assertThat(game.attackCard(findus, uno, dos),is(Status.NOT_OWNER));
   }
@@ -575,14 +573,21 @@ public class TestAlphaStone {
   @Test
   public void findusPlaysTresAndAttackHeroNotallowed() {
     // given a game where findus plays tres
-        // given a game where findus plays tres
     Player findus = game.getPlayerInTurn();
     Card tres = game.getCardInHand(findus, 0);
     game.playCard(findus, tres, 0);
 
-    // when it is findus again 
-
-    // then he attacks peddersens hero has status.OK
+    // then he attacks peddersens hero but is not allowed for non active minion
     assertThat(game.attackHero(findus, tres), is(Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION));
+  }
+
+  @Test
+  public void peddersenCannotPlayFindusCards() {
+    // given a game where it is peddersens turn
+    game.endTurn();
+    // when pedderden tries to play one of findus cards, should return status.NOT_OWNER
+    Player peddersen = Player.PEDDERSEN;
+    Card findusTres = game.getCardInHand(Player.FINDUS, 0);
+    assertThat(game.playCard(peddersen, findusTres, 0),is(Status.NOT_OWNER));
   }
 }

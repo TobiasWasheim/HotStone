@@ -176,24 +176,27 @@ public class StandardHotStoneGame implements Game {
     return hand.size();
   }
 
-
+  // Return card at specific index in the ArrayList representing the field
   @Override
   public Card getCardInField(Player who, int indexInField) {
     ArrayList<Card> field = this.fieldMap.get(who);
     return field.get(indexInField);
   }
 
+  //Returns the ArrayList representing the field
   @Override
   public Iterable<? extends Card> getField(Player who) {
     return this.fieldMap.get(who);
   }
 
+  // Returns the length of the ArrayList representing the field
   @Override
   public int getFieldSize(Player who) {
     ArrayList<Card> field = (ArrayList<Card>) this.getField(who);
     return field.size();
   }
 
+  // Private helper method to draw one card to the hand of the player "who"
   private void drawCard(Player who) {
     StandardHotStoneHero hero = (StandardHotStoneHero) this.heroMap.get(who);
     ArrayList<Card> deck = this.deckMap.get(who);
@@ -209,6 +212,7 @@ public class StandardHotStoneGame implements Game {
     }
   }
 
+  // Ends the turn of the current player in turn, and carries out all associated actions
   @Override
   public void endTurn() {
     // Increase turn number by 1
@@ -234,11 +238,14 @@ public class StandardHotStoneGame implements Game {
 
   }
 
-
+  // Plays a card from the hand of the player "who" onto the field
   @Override
   public Status playCard(Player who, Card card, int atIndex) {
     StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(who);
     int mana = hero.getMana();
+
+    //Check owner of card
+    if (card.getOwner() != who) {return Status.NOT_OWNER;}
 
     // Check if mana cost is too high
     if (card.getManaCost() > mana) {return Status.NOT_ENOUGH_MANA;}
@@ -255,6 +262,7 @@ public class StandardHotStoneGame implements Game {
     return Status.OK;
   }
 
+  // Private helper method for checking the validity of attacking with a card
   private Status attackStatus(Player playerAttacking, Card attackingCard) {
     // If attacking card not is active return status attack not allowed
     if (!(attackingCard.isActive())) {
@@ -270,7 +278,7 @@ public class StandardHotStoneGame implements Game {
     return Status.OK;
   }
 
-
+  // Use a card on the field of the current player in turn to attack a card on the opposing players field
   @Override
   public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
     // If if playerAttacking is owner of defendingCard, attack is not allowed
@@ -303,6 +311,7 @@ public class StandardHotStoneGame implements Game {
     return Status.OK;
   }
 
+  // Use a card on the field of the current player in turn to attack the opposing players hero directly
   @Override
   public Status attackHero(Player playerAttacking, Card attackingCard) {
     // check staus of attacking card and player
@@ -318,6 +327,7 @@ public class StandardHotStoneGame implements Game {
     return Status.OK;
   }
 
+  // Use the Hero Power of the player "who"
   @Override
   public Status usePower(Player who) {
     StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(who);
