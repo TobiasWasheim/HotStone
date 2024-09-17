@@ -8,11 +8,13 @@ public class StandardHotStoneHero implements Hero {
     private int mana;
     private int health;
     private boolean powerAbility;
+    private Player owner;
 
-    public StandardHotStoneHero() {
+    public StandardHotStoneHero(Player owner) {
         this.mana = 3;
         this.health = GameConstants.HERO_MAX_HEALTH;
         this.powerAbility = true;
+        this.owner = owner;
     }
 
     // Setter method - adjust health from a delta value
@@ -50,8 +52,7 @@ public class StandardHotStoneHero implements Hero {
     // Getter method - gets owner of hero
     @Override
     public Player getOwner() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getOwner'");
+        return this.owner;
     }
     
     // Getter method - gets effect description
@@ -71,8 +72,8 @@ public class StandardHotStoneHero implements Hero {
         return false;
     }
     
-    // resets power - changes hero's ability to use power to true
-    public void resetPower() {
-        this.powerAbility = true;
+    // Setter method - sets power ability to true or false
+    public void setPowerAbility(boolean status) {
+        this.powerAbility = status;
     }
 }

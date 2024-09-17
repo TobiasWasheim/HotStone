@@ -108,24 +108,15 @@ public class StandardHotStoneGame implements Game {
         }
 
         // Give both players a hero
-        heroMap.put(p, new StandardHotStoneHero());
+        heroMap.put(p, new StandardHotStoneHero(p));
       }
     }
-
 
   // Getter method - returns player in turn
   @Override
   public Player getPlayerInTurn() {
     return Player.values()[this.getTurnNumber()%2];
   } 
-
-  public Player getPlayerNotInTurn() {
-    return Player.values()[this.getTurnNumber()%2+1];
-  } 
-
-  
-
-
 
   // Getter method - returns hero for player "who"
   @Override
@@ -166,6 +157,7 @@ public class StandardHotStoneGame implements Game {
     return deck.size();
   }
 
+  // Getter method - get card in hand for player X and index Y
   @Override
   public Card getCardInHand(Player who, int indexInHand) {
     ArrayList<Card> hand = handMap.get(who);
@@ -177,6 +169,7 @@ public class StandardHotStoneGame implements Game {
     return this.handMap.get(who);
   }
 
+  // Getter method - get handsize for player X
   @Override
   public int getHandSize(Player who) {
     ArrayList<Card> hand = (ArrayList<Card>) this.getHand(who);
@@ -231,7 +224,7 @@ public class StandardHotStoneGame implements Game {
 
 
     // resets power and mana for player when turn ends
-    hero.resetPower();
+    hero.setPowerAbility(true);
     hero.setMana(3);
 
     for (Card card : this.getField(p)) {
@@ -317,7 +310,7 @@ public class StandardHotStoneGame implements Game {
 
     if(!(attStatus.equals(Status.OK))) {return attStatus;}
 
-    Player defendingPlayer = this.getPlayerNotInTurn();
+    Player defendingPlayer = Player.computeOpponent(playerAttacking);
 
     StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(defendingPlayer);
 
