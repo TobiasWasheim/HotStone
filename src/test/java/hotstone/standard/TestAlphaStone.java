@@ -425,7 +425,7 @@ public class TestAlphaStone {
 
   // Win condition
   @Test
-  public void findusWinsWhenTurnNumberHitsEight() {
+  public void findusWinsWhenTurnNumberEight() {
     // Given a game when turn number hits 8 it is findus' 4th turn
     for (int i = 0; i < 10; i++) {
       game.endTurn();

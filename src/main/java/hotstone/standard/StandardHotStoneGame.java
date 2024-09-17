@@ -133,7 +133,7 @@ public class StandardHotStoneGame implements Game {
   // Getter method - returns winner of game
   @Override
   public Player getWinner() {
-    // At turn 4 Findus is automatically the winner
+    // After turn 4 Findus is automatically the winner
     if (this.getTurnNumber()>=8) {return Player.FINDUS;}
     
     // If any player's hero goes to or below 0 health, the other player should win
@@ -325,6 +325,7 @@ public class StandardHotStoneGame implements Game {
     // if hero can use use power let it spend to mana and return Status.ok
     if (hero.canUsePower()) {
       hero.spendMana(GameConstants.HERO_POWER_COST);
+      hero.setPowerAbility(false);
       return Status.OK;
     } 
     return Status.POWER_USE_NOT_ALLOWED_TWICE_PR_ROUND;

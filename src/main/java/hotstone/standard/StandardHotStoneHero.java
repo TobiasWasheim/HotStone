@@ -65,11 +65,7 @@ public class StandardHotStoneHero implements Hero {
     // returns if hero can use power (boolean)
     @Override
     public boolean canUsePower() {
-        if (this.powerAbility) {
-            this.powerAbility = false;
-            return true;
-        }
-        return false;
+        return this.powerAbility;
     }
     
     // Setter method - sets power ability to true or false
