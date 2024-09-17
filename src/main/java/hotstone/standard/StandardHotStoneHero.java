@@ -5,15 +5,12 @@ import hotstone.framework.Player;
 
 public class StandardHotStoneHero implements Hero {
 
-    private int mana;
-    private int health;
-    private boolean powerAbility;
-    private Player owner;
+    private int mana = 3; // sets default mana to 3
+    private int health = GameConstants.HERO_MAX_HEALTH; // sets default hero health
+    private boolean powerAbility = true; // sets default ability of hero to use power to true
+    private Player owner; // owner of hero - constructor method
 
     public StandardHotStoneHero(Player owner) {
-        this.mana = 3;
-        this.health = GameConstants.HERO_MAX_HEALTH;
-        this.powerAbility = true;
         this.owner = owner;
     }
 
