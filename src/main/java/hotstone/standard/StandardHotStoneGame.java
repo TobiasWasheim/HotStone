@@ -119,6 +119,14 @@ public class StandardHotStoneGame implements Game {
     return Player.values()[this.getTurnNumber()%2];
   } 
 
+  public Player getPlayerNotInTurn() {
+    return Player.values()[this.getTurnNumber()%2+1];
+  } 
+
+  
+
+
+
   // Getter method - returns hero for player "who"
   @Override
   public Hero getHero(Player who) {
@@ -254,14 +262,31 @@ public class StandardHotStoneGame implements Game {
     return Status.OK;
   }
 
-
-  @Override
-  public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
-    
+  private Status attackStatus(Player playerAttacking, Card attackingCard) {
     // If attacking card not is active return status attack not allowed
     if (!(attackingCard.isActive())) {
       return Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION;
     }
+
+    // If playerAttacking is not player in turn, attack is not allowed
+    if(!(playerAttacking.equals(this.getPlayerInTurn()))) {return Status.NOT_PLAYER_IN_TURN;}
+
+    //If playerAttacking is not owner of attackingCard, attack is not allowed
+    if(!(attackingCard.getOwner().equals(playerAttacking))) {return Status.NOT_OWNER;}
+
+    return Status.OK;
+  }
+
+
+  @Override
+  public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
+    // If if playerAttacking is owner of defendingCard, attack is not allowed
+    if(defendingCard.getOwner().equals(playerAttacking)) {return Status.ATTACK_NOT_ALLOWED_ON_OWN_MINION;}
+
+    // check staus of attacking card and player
+    Status attStatus = this.attackStatus(playerAttacking, attackingCard);
+
+    if(!(attStatus.equals(Status.OK))) {return attStatus;}
 
     // Get field of attacking and defending player
     ArrayList<Card> attackingField = fieldMap.get(playerAttacking);
@@ -287,7 +312,17 @@ public class StandardHotStoneGame implements Game {
 
   @Override
   public Status attackHero(Player playerAttacking, Card attackingCard) {
-    return null;
+    // check staus of attacking card and player
+    Status attStatus = this.attackStatus(playerAttacking, attackingCard);
+
+    if(!(attStatus.equals(Status.OK))) {return attStatus;}
+
+    Player defendingPlayer = this.getPlayerNotInTurn();
+
+    StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(defendingPlayer);
+
+    hero.adjustHealth(-1*attackingCard.getAttack());
+    return Status.OK;
   }
 
   @Override
