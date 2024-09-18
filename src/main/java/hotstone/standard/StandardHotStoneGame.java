@@ -27,8 +27,6 @@ import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.framework.WinningStrategy;
-import hotstone.variants.alphaManaStrategy;
-import hotstone.variants.alphaWinningStrategy;
 /** This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
  * of the game interface.
@@ -76,13 +74,13 @@ public class StandardHotStoneGame implements Game {
   private ManaStrategy manaStrategy;
 
 
-  public StandardHotStoneGame() {
+  public StandardHotStoneGame(WinningStrategy winningStrategy, ManaStrategy manaStrategy) {
     // Turn number
     this.turnNumber = 0;
 
     // Strategy
-    this.winningStrategy = new alphaWinningStrategy(this);
-    this.manaStrategy = new alphaManaStrategy(this);
+    this.winningStrategy = winningStrategy;
+    this.manaStrategy = manaStrategy;
 
 
     // Peddersen and Findus initial deck at game start (7 cards)
@@ -145,7 +143,7 @@ public class StandardHotStoneGame implements Game {
   // Getter method - returns winner of game
   @Override
   public Player getWinner() {
-    return this.winningStrategy.getWinner();
+    return this.winningStrategy.getWinner(this);
 
   }
 
@@ -233,7 +231,7 @@ public class StandardHotStoneGame implements Game {
 
 
     // resets power and mana for player when turn ends
-    int mana = this.manaStrategy.manaProduction();
+    int mana = this.manaStrategy.manaProduction(this);
     hero.setPowerAbility(true);
     hero.setMana(mana);
 

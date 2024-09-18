@@ -38,9 +38,13 @@ import org.junit.jupiter.api.Test;
 
 import hotstone.framework.Card;
 import hotstone.framework.Hero;
+import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
+import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
+import hotstone.variants.alphaManaStrategy;
+import hotstone.variants.alphaWinningStrategy;
 
 /** Template for your own ongoing TDD process.
  * Fill it out until you have covered all
@@ -52,7 +56,9 @@ public class TestAlphaStone {
   /** Fixture for AlphaStone testing. */
   @BeforeEach
   public void setUp() {
-    game = new StandardHotStoneGame();
+      WinningStrategy winningStrategy = new alphaWinningStrategy();
+      ManaStrategy manaStrategy = new alphaManaStrategy();
+      game = new StandardHotStoneGame(winningStrategy,manaStrategy);
   }
 
   // Turn handling

@@ -5,14 +5,8 @@ import hotstone.framework.ManaStrategy;
 
 public class alphaManaStrategy implements ManaStrategy{
 
-    private Game game;
-
-    public alphaManaStrategy(Game game) {
-        this.game = game;
-    }
-
     @Override
-    public int manaProduction() {
+    public int manaProduction(Game game) {
         return 3;
     }
 
