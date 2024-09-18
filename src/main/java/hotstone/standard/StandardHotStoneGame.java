@@ -23,6 +23,7 @@ import java.util.HashMap;
 import hotstone.framework.Card;
 import hotstone.framework.Game;
 import hotstone.framework.Hero;
+import hotstone.framework.HeroStrategy;
 import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
@@ -72,15 +73,18 @@ public class StandardHotStoneGame implements Game {
 
   private WinningStrategy winningStrategy;
   private ManaStrategy manaStrategy;
+  private HashMap<Player,HeroStrategy> heroStrategyMap;
 
 
-  public StandardHotStoneGame(WinningStrategy winningStrategy, ManaStrategy manaStrategy) {
+  public StandardHotStoneGame(WinningStrategy winningStrategy, ManaStrategy manaStrategy, 
+                              HashMap<Player,HeroStrategy> heroStrategyMap) {
     // Turn number
     this.turnNumber = 0;
 
     // Strategy
     this.winningStrategy = winningStrategy;
     this.manaStrategy = manaStrategy;
+    this.heroStrategyMap = heroStrategyMap;
 
 
     // Peddersen and Findus initial deck at game start (7 cards)
@@ -118,7 +122,8 @@ public class StandardHotStoneGame implements Game {
         }
 
         // Give both players a hero
-        heroMap.put(p, new StandardHotStoneHero(p));
+        String heroStrategyType = heroStrategyMap.get(p).getType(this);
+        heroMap.put(p, new StandardHotStoneHero(p, heroStrategyType));
       }
     }
 

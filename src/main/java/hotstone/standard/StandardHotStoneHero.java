@@ -9,9 +9,11 @@ public class StandardHotStoneHero implements Hero {
     private int health = GameConstants.HERO_MAX_HEALTH; // sets default hero health
     private boolean powerAbility = true; // sets default ability of hero to use power to true
     private Player owner; // owner of hero - constructor method
+    private String heroType; // type of the hero
 
-    public StandardHotStoneHero(Player owner) {
+    public StandardHotStoneHero(Player owner, String type) {
         this.owner = owner;
+        this.heroType = type;
     }
 
     // Setter method - adjust health from a delta value
@@ -43,7 +45,7 @@ public class StandardHotStoneHero implements Hero {
     // Getter method - gets type of hero
     @Override
     public String getType() {
-        return GameConstants.BABY_HERO_TYPE;
+        return this.heroType;
     }
     
     // Getter method - gets owner of hero

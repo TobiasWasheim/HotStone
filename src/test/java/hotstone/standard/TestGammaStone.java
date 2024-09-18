@@ -1,5 +1,7 @@
 package hotstone.standard;
 
+import java.util.HashMap;
+
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -7,12 +9,16 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import hotstone.framework.Card;
+import hotstone.framework.Hero;
+import hotstone.framework.HeroStrategy;
 import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
 import hotstone.variants.alphaManaStrategy;
+import hotstone.variants.babyHeroStrategy;
 import hotstone.variants.gammaWinningStrategy;
+import hotstone.variants.thaiChefHeroStrategy;
 
 public class TestGammaStone {
     private StandardHotStoneGame game;
@@ -22,10 +28,15 @@ public class TestGammaStone {
     public void setUp() {
         WinningStrategy winningStrategy = new gammaWinningStrategy();
         ManaStrategy manaStrategy = new alphaManaStrategy();
-        game = new StandardHotStoneGame(winningStrategy,manaStrategy);
+        HeroStrategy findusHeroStrategy = new thaiChefHeroStrategy();
+        HeroStrategy peddersenHeroStrategy = new babyHeroStrategy();
+        HashMap<Player,HeroStrategy> heroStrategyMap = new HashMap<>();
+        heroStrategyMap.put(Player.FINDUS,findusHeroStrategy);
+        heroStrategyMap.put(Player.PEDDERSEN,peddersenHeroStrategy);
+        game = new StandardHotStoneGame(winningStrategy,manaStrategy, heroStrategyMap);
     }
 
-    // WInning condition
+    // Winning condition
     @Test
     public void turnThreePeddersenWins() {
         // Given a game, after round 3
@@ -82,7 +93,13 @@ public class TestGammaStone {
 
         // Assert that no winners
         assertThat(game.getWinner(),is(nullValue()));
+    }
 
-
+    // Hero
+    @Test
+    public void findusHeroOfTypeThaiChef() {
+        // given a game, findus has hero of type ThaiChef
+        Hero hero = game.getHero(Player.FINDUS);
+        assertThat(hero.getType(), is(GameConstants.THAI_CHEF_HERO_TYPE));
     }
 }
