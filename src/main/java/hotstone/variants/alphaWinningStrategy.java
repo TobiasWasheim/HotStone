@@ -6,14 +6,8 @@ import hotstone.framework.WinningStrategy;
 
 public class alphaWinningStrategy implements WinningStrategy{
 
-    private final Game game;
-
-    public alphaWinningStrategy(Game game) {
-       this.game = game; 
-    }
-
     @Override
-    public Player getWinner() {
+    public Player getWinner(Game game) {
         // After turn 4 Findus is automatically the winner
         if (game.getTurnNumber()>=8) {return Player.FINDUS;}
         
