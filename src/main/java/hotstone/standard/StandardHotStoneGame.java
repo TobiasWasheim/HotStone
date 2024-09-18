@@ -23,8 +23,12 @@ import java.util.HashMap;
 import hotstone.framework.Card;
 import hotstone.framework.Game;
 import hotstone.framework.Hero;
+import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
+import hotstone.framework.WinningStrategy;
+import hotstone.variants.alphaManaStrategy;
+import hotstone.variants.alphaWinningStrategy;
 /** This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
  * of the game interface.
@@ -68,10 +72,18 @@ public class StandardHotStoneGame implements Game {
   // Heroes of Findus and Peddersen
   private HashMap<Player,Hero> heroMap;
 
+  private WinningStrategy winningStrategy;
+  private ManaStrategy manaStrategy;
+
 
   public StandardHotStoneGame() {
     // Turn number
     this.turnNumber = 0;
+
+    // Strategy
+    this.winningStrategy = new alphaWinningStrategy(this);
+    this.manaStrategy = new alphaManaStrategy(this);
+
 
     // Peddersen and Findus initial deck at game start (7 cards)
 
@@ -133,15 +145,8 @@ public class StandardHotStoneGame implements Game {
   // Getter method - returns winner of game
   @Override
   public Player getWinner() {
-    // After turn 4 Findus is automatically the winner
-    if (this.getTurnNumber()>=8) {return Player.FINDUS;}
-    
-    // If any player's hero goes to or below 0 health, the other player should win
-    if (this.getHero(Player.FINDUS).getHealth() <= 0) {return Player.PEDDERSEN;}
-    if (this.getHero(Player.PEDDERSEN).getHealth() <= 0) {return Player.FINDUS;}
+    return this.winningStrategy.getWinner();
 
-    // return null of the winner is not found yet
-    return null;
   }
 
   // Getter method - returns turn number
@@ -228,8 +233,9 @@ public class StandardHotStoneGame implements Game {
 
 
     // resets power and mana for player when turn ends
+    int mana = this.manaStrategy.manaProduction();
     hero.setPowerAbility(true);
-    hero.setMana(3);
+    hero.setMana(mana);
 
     for (Card card : this.getField(p)) {
       StandardHotStoneCard stdCard = (StandardHotStoneCard) card;
