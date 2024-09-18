@@ -1,4 +1,1 @@
 Future implementations
-Hero - "Baby"
-HeroPower - "Cute"
-Win-condiction - FINDUS wins at turn 4 (internally turn)

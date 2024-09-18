@@ -5,39 +5,68 @@ import hotstone.framework.Player;
 
 public class StandardHotStoneHero implements Hero {
 
+    private int mana = 3; // sets default mana to 3
+    private int health = GameConstants.HERO_MAX_HEALTH; // sets default hero health
+    private boolean powerAbility = true; // sets default ability of hero to use power to true
+    private Player owner; // owner of hero - constructor method
+
+    public StandardHotStoneHero(Player owner) {
+        this.owner = owner;
+    }
+
+    // Setter method - adjust health from a delta value
+    public void adjustHealth(int value) {
+        this.health += value;
+    }
+
+    // Setter method - sets mana
+    public void setMana(int value) {
+        this.mana = value;
+    }
+    // Setter method - changes the value of mana by "value" 
+    public void spendMana(int value) {
+        this.mana -= value;
+    }
+
+    // Getter method - gets mana
     @Override
     public int getMana() {
-        return 3;
+        return this.mana;
     }
 
+    // Getter method - gets health
     @Override
     public int getHealth() {
-        return 21;
-        // Fake-it=
+        return this.health;
     }
 
-    @Override
-    public boolean canUsePower() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'canUsePower'");
-    }
-
+    // Getter method - gets type of hero
     @Override
     public String getType() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getType'");
+        return GameConstants.BABY_HERO_TYPE;
     }
-
+    
+    // Getter method - gets owner of hero
     @Override
     public Player getOwner() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getOwner'");
+        return this.owner;
     }
-
-    @Override
+    
+    // Getter method - gets effect description
+     @Override
     public String getEffectDescription() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getEffectDescription'");
+        // FAKE-IT
+        return "Cute";
     }
 
+    // returns if hero can use power (boolean)
+    @Override
+    public boolean canUsePower() {
+        return this.powerAbility;
+    }
+    
+    // Setter method - sets power ability to true or false
+    public void setPowerAbility(boolean status) {
+        this.powerAbility = status;
+    }
 }

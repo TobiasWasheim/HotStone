@@ -10,6 +10,8 @@ Game deck
 [OK] - When Findus plays a card, Then Peddersen still has 3 cards in his hand.
 [OK] - When Findus plays a card, then Findus has two cards remaining in his hand.
 [OK] - Given initialized game, and Findus finished his turn, when it is his turn again he has Cuatro at index 0
+[OK] - When Findus has drawn seven cards after five turns he looses two damage on his next turn and his deck is empty
+[OK] - When it is peddersens turn the size of his deck should go down by one
 
 Hero Mana
 [OK] - Given an initialized game, Then Findus' Hero has Mana 3 and Health 21
@@ -18,17 +20,29 @@ Hero Mana
 [OK] - If Findus plays dos, at the start of his next turn, he has 3 mana again
 
 Hero Power
- - When Findus uses Hero Power, it is allowed (Status.OK) and "Cute" is returned
- - Given an initialized game, Findus Hero is of type "Baby"
- - Given Findus uses hero power, when it is Peddersens turn he can also use power
- - Given Findus's Hero has used power in first turn, when it is again Findus' turn, then Hero is again able to use power.
- - Given an initialized game, When Findus' Hero uses hero power then the hero has Mana 1 and is no longer able to use power.
+[OK] - When Findus uses Hero Power, it is allowed (Status.OK) and "Cute" is returned
+[OK] - Given an initialized game, Findus Hero is of type "Baby"
+[OK] - Given Findus uses hero power, when it is Peddersens turn he can also use power
+[OK] - Given Findus's Hero has used power in first turn, when it is again Findus' turn, then Hero is again able to use power.
+[OK] - Given an initialized game, When Findus' Hero uses hero power then the hero has 2 Mana less, and is no longer able to use power.
 
 Field
- - Given a game When Findus plays Uno, Then it is allowed (Status.OK), and Then minion Uno appears at index 0 on the field.
- - Given Peddersen has played Uno, and Findus has played Tres, When Findus attacks Uno with Tres, Then Uno is removed from Peddersen's field 
-   and Findus' Tres is on Findus' field with health 2.
+[OK] - Given a game When Findus plays Uno, Then it is allowed (Status.OK), and Then minion Uno appears at index 0 on the field.
+[OK] - Given Peddersen has played Uno, and Findus has played Tres, When Findus attacks Uno with Tres, Then Uno is removed from Peddersen's field 
+       and Findus' Tres is on Findus' field with health 2.
+[OK] - When Findus plays Uno card, the size of his field should be one.
+[OK] - Findus plays card Uno and tries to attack in the same turn, but returns Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION
+[OK] - Given Peddersen has played Uno, and Findus has played Tres, When Peddersen attacks Tres with Uno, Then Tres and Uno does not loose health 
+[OK] - Card cannot attack twice in same turn.
+[OK] - Findus cannot attack his own minion
+[OK] - Findus cannot attack outside his own turn
+[OK] - Findus cannot attack using peddersens minion (card on field)
+[OK] - Findus plays Tres and his next turn the card is active and attacks Peddersen's hero and looses 3 health.
+[OK] - Findus plays Tres and attacks Peddersen's hero in same turn, is not allowed
+[OK] - Peddersen cannot play Findus cards
 
-Win condition
- - When turn counter is at 8 (Findus turn on turn number 4) Findus wins game
- - If Peddersens health is at 0, Findus wins game
+Win condition 
+[OK] - When turn counter is at 8 (Findus turn on turn number 4) Findus wins game
+[OK] - When turn is not 8 Findus has not won the game. 
+[OK] - If Peddersens health is at 0, Findus wins game
+[OK] - If Findus health is at 0, Peddersen wins game
