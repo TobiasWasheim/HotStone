@@ -11,4 +11,14 @@ public class babyHeroStrategy implements HeroStrategy {
         return GameConstants.BABY_HERO_TYPE;
     }
 
+    @Override
+    public String getEffectDescription(Game game) {
+        return "Cute";
+    }
+
+    @Override
+    public void usePower(Game game) {
+        return;
+    }
+
 }

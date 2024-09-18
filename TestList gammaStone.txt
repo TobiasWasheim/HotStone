@@ -6,6 +6,10 @@ Win condition
 
 
 Hero
-[OK]- Findus is hero type ThaiChef
-- Peddersen is hero type DanshChef
+[OK] - Findus is hero type ThaiChef
+[OK] - Peddersen is hero type DanshChef
+[OK] - Findus hero power has correct description 
+[OK] - Peddersens hero power has correct description 
+[OK] - Findus uses hero power, peddersens hero takes two damage
+[OK] - Peddersen uses hero power, Sovs cards is on field
 

@@ -10,10 +10,12 @@ public class StandardHotStoneHero implements Hero {
     private boolean powerAbility = true; // sets default ability of hero to use power to true
     private Player owner; // owner of hero - constructor method
     private String heroType; // type of the hero
+    private String description;
 
-    public StandardHotStoneHero(Player owner, String type) {
+    public StandardHotStoneHero(Player owner, String type, String description) {
         this.owner = owner;
         this.heroType = type;
+        this.description = description;
     }
 
     // Setter method - adjust health from a delta value
@@ -57,8 +59,7 @@ public class StandardHotStoneHero implements Hero {
     // Getter method - gets effect description
      @Override
     public String getEffectDescription() {
-        // FAKE-IT
-        return "Cute";
+        return this.description;
     }
 
     // returns if hero can use power (boolean)

@@ -123,7 +123,8 @@ public class StandardHotStoneGame implements Game {
 
         // Give both players a hero
         String heroStrategyType = heroStrategyMap.get(p).getType(this);
-        heroMap.put(p, new StandardHotStoneHero(p, heroStrategyType));
+        String heroStrategyDescription = heroStrategyMap.get(p).getEffectDescription(this);
+        heroMap.put(p, new StandardHotStoneHero(p, heroStrategyType, heroStrategyDescription));
       }
     }
 
@@ -341,13 +342,26 @@ public class StandardHotStoneGame implements Game {
   public Status usePower(Player who) {
     StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(who);
     
-    // if hero can use use power let it spend to mana and return Status.ok
+    // if hero can use use power let it spend two mana and return Status.ok
     if (hero.canUsePower()) {
       hero.spendMana(GameConstants.HERO_POWER_COST);
       hero.setPowerAbility(false);
+
+      HeroStrategy heroStrategy = heroStrategyMap.get(who);
+      heroStrategy.usePower(this);
+
       return Status.OK;
     } 
     return Status.POWER_USE_NOT_ALLOWED_TWICE_PR_ROUND;
+  }
+
+  public void adjustHeroHealth(Player who, int amount) {
+    StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(who);
+    hero.adjustHealth(amount);
+  }
+
+  public Card makeCard(String name, int manaCost, int attack, int health, Player owner) {
+    return new StandardHotStoneCard(name, manaCost, attack, health, owner);
   }
 }
 

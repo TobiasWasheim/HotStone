@@ -16,7 +16,7 @@ import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
 import hotstone.variants.alphaManaStrategy;
-import hotstone.variants.babyHeroStrategy;
+import hotstone.variants.danishChefHeroStrategy;
 import hotstone.variants.gammaWinningStrategy;
 import hotstone.variants.thaiChefHeroStrategy;
 
@@ -29,7 +29,7 @@ public class TestGammaStone {
         WinningStrategy winningStrategy = new gammaWinningStrategy();
         ManaStrategy manaStrategy = new alphaManaStrategy();
         HeroStrategy findusHeroStrategy = new thaiChefHeroStrategy();
-        HeroStrategy peddersenHeroStrategy = new babyHeroStrategy();
+        HeroStrategy peddersenHeroStrategy = new danishChefHeroStrategy();
         HashMap<Player,HeroStrategy> heroStrategyMap = new HashMap<>();
         heroStrategyMap.put(Player.FINDUS,findusHeroStrategy);
         heroStrategyMap.put(Player.PEDDERSEN,peddersenHeroStrategy);
@@ -101,5 +101,55 @@ public class TestGammaStone {
         // given a game, findus has hero of type ThaiChef
         Hero hero = game.getHero(Player.FINDUS);
         assertThat(hero.getType(), is(GameConstants.THAI_CHEF_HERO_TYPE));
+    }
+
+    @Test
+    public void peddersenHeroOfTypeDanishChef() {
+        // given a game, findus has hero of type ThaiChef
+        Hero hero = game.getHero(Player.PEDDERSEN);
+        assertThat(hero.getType(), is(GameConstants.DANISH_CHEF_HERO_TYPE));
+    }
+
+    @Test 
+    public void findusHeroPowerHasCorrectDescription() {
+        // given findus hero
+        Hero hero = game.getHero(Player.FINDUS);
+        // hero power description should return correct string
+        assertThat(hero.getEffectDescription(), is("Deal 2 damage to opponent hero"));
+    }
+
+    @Test 
+    public void peddersenHeroPowerHasCorrectDescription() {
+        // given findus hero
+        Hero hero = game.getHero(Player.PEDDERSEN);
+        // hero power description should return correct string
+        assertThat(hero.getEffectDescription(), is("Summon Sovs card"));
+    }
+
+    @Test 
+    public void findusUsesHeroPowerAndPeddersenTakesTwoDamage() {
+        // given a game
+        Player findus = game.getPlayerInTurn();
+        Player peddersen = Player.computeOpponent(findus);
+        int peddersenHealth = game.getHero(peddersen).getHealth();
+
+        game.usePower(findus);
+        
+        // then peddersen should 2 less health
+        assertThat(game.getHero(peddersen).getHealth(), is(peddersenHealth-2));
+    }
+
+    @Test 
+    public void peddersenUsesHeroPowerAndSovsIsOnField() {
+        // given a game where peddersen uses power
+        game.endTurn();
+        Player peddersen = game.getPlayerInTurn();
+        int fieldSize = game.getFieldSize(peddersen);
+        game.usePower(peddersen);
+        
+        // then peddersens field should have Sovs card on index 0
+        assertThat(game.getCardInField(peddersen, 0).getName(), is("Sovs"));
+        // and field size should be +1
+        assertThat(game.getFieldSize(peddersen), is(fieldSize+1));
     }
 }
