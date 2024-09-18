@@ -1,0 +1,7 @@
+Winning condition
+[OK] - When Peddersen's health is set to zero getWinner() returns player Findus.
+[OK] - Winner is not Findus after round 4
+
+Mana production
+[OK]- Mana at Findus' turn 5 is 5
+[OK]- Mana at Peddersen's turn 10 is 7
