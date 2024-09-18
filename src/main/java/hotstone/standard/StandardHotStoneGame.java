@@ -125,6 +125,12 @@ public class StandardHotStoneGame implements Game {
         String heroStrategyType = heroStrategyMap.get(p).getType(this);
         String heroStrategyDescription = heroStrategyMap.get(p).getEffectDescription(this);
         heroMap.put(p, new StandardHotStoneHero(p, heroStrategyType, heroStrategyDescription));
+
+        int mana = this.manaStrategy.manaProduction(this);
+        
+        StandardHotStoneHero hero = (StandardHotStoneHero) heroMap.get(p);
+        hero.setMana(mana);
+
       }
     }
 

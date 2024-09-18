@@ -1,0 +1,10 @@
+Mana production
+[OK] - Findus has five mana in the beginning of round 1, 2, and 3.
+[OK] - Peddersen has five mana in the beginning of round 1, 2, and 3.
+
+Deck building
+- Findus has decksize 18 in the beginning of round 1
+- Findus first card is either Brown Rice or French Fries
+- Findus' second card costs two mana or less
+- Peddersen's third card costs four mana or less
+- Findus has two of the same cards for each nine cards 
