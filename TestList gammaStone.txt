@@ -4,3 +4,8 @@ Win condition
 [OK] - Findus plays Uno, after turn 3 Findus wins
 [OK] - Findus plays Uno and Peddersen plays Uno, after turn 3 no winner is found
 
+
+Hero
+[OK]- Findus is hero type ThaiChef
+- Peddersen is hero type DanshChef
+
