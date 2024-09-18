@@ -30,6 +30,8 @@ package hotstone.standard;
  *      Aarhus University
  */
 
+import java.util.HashMap;
+
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -38,6 +40,7 @@ import org.junit.jupiter.api.Test;
 
 import hotstone.framework.Card;
 import hotstone.framework.Hero;
+import hotstone.framework.HeroStrategy;
 import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
@@ -45,6 +48,7 @@ import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
 import hotstone.variants.alphaManaStrategy;
 import hotstone.variants.alphaWinningStrategy;
+import hotstone.variants.babyHeroStrategy;
 
 /** Template for your own ongoing TDD process.
  * Fill it out until you have covered all
@@ -58,7 +62,12 @@ public class TestAlphaStone {
   public void setUp() {
       WinningStrategy winningStrategy = new alphaWinningStrategy();
       ManaStrategy manaStrategy = new alphaManaStrategy();
-      game = new StandardHotStoneGame(winningStrategy,manaStrategy);
+      HeroStrategy findusHeroStrategy = new babyHeroStrategy();
+      HeroStrategy peddersenHeroStrategy = new babyHeroStrategy();
+      HashMap<Player,HeroStrategy> heroStrategyMap = new HashMap<>();
+      heroStrategyMap.put(Player.FINDUS,findusHeroStrategy);
+      heroStrategyMap.put(Player.PEDDERSEN,peddersenHeroStrategy);
+      game = new StandardHotStoneGame(winningStrategy,manaStrategy, heroStrategyMap);
   }
 
   // Turn handling
