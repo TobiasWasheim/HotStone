@@ -1,6 +1,7 @@
 Mana production
 [OK] - Findus has five mana in the beginning of round 1, 2, and 3.
 [OK] - Peddersen has five mana in the beginning of round 1, 2, and 3.
+ - Findus plays card in round 1, and has 5 mana in round 2
 
 Deck building
 - Findus has decksize 18 in the beginning of round 1

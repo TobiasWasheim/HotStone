@@ -1,1 +1,3 @@
-Future implementations
+Future implementations:
+Deck implementation for DeltaStone
+-Strategy making dekcs
