@@ -207,23 +207,13 @@ public class StandardHotStoneGame implements Game {
   // Ends the turn of the current player in turn, and carries out all associated actions
   @Override
   public void endTurn() {
-    // Increase turn number by 1
     increaseTurnNumberBy(1);
+    
+    activateCardsInHandFor(getPlayerInTurn());
+    drawCardFor(getPlayerInTurn());
 
-    // Initialize player, deck, and hand for player in turn
-    Player player = getPlayerInTurn();
-    StandardHotStoneHero hero = (StandardHotStoneHero) this.heroMap.get(player);
-
-    // Add card from deck to player in turn and remove it from deck
-    drawCardFor(player);
-
-    // resets power and mana for player when turn ends
-    int mana = this.manaStrategy.manaProduction(this);
-    hero.setPowerAbility(true);
-    hero.setMana(mana);
-
-    activateCardFor(player);
-
+    resetHeroPower();
+    resetMana();
   }
 
   // Plays a card from the hand of the player "who" onto the field
@@ -359,7 +349,7 @@ public class StandardHotStoneGame implements Game {
 
   // Helper methods for endturn() 
 
-  private void activateCardFor(Player who) {
+  private void activateCardsInHandFor(Player who) {
     for (Card card : this.getField(who)) {
       StandardHotStoneCard stdCard = (StandardHotStoneCard) card;
       stdCard.activate();
@@ -386,6 +376,19 @@ public class StandardHotStoneGame implements Game {
 
     private void increaseTurnNumberBy(int value) {
         this.turnNumber += value;
+    }
+
+    private void resetHeroPower() {
+        Player player = getPlayerInTurn();
+        StandardHotStoneHero hero = (StandardHotStoneHero) getHero(player);
+        hero.setPowerAbility(true);
+    }
+
+    private void resetMana() {
+    Player player = getPlayerInTurn();
+    StandardHotStoneHero hero = (StandardHotStoneHero) getHero(player);
+    int mana = this.manaStrategy.manaProduction(this);
+    hero.setMana(mana);
     }
 
 
