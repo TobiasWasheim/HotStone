@@ -220,7 +220,7 @@ public class StandardHotStoneGame implements Game {
   @Override
   public Status playCard(Player who, Card card, int atIndex) {
 
-    if (isPlayCardAllowed(who, card)) { return playCardStatus(who, card);}
+    if (! isPlayCardAllowed(who, card)) { return playCardStatus(who, card);}
 
     removeCardFromHand(who, card);
     changeAvailableManaFor(who, card);
@@ -235,12 +235,11 @@ public class StandardHotStoneGame implements Game {
   @Override
   public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
     // If if playerAttacking is owner of defendingCard, attack is not allowed
-    if(defendingCard.getOwner().equals(playerAttacking)) {return Status.ATTACK_NOT_ALLOWED_ON_OWN_MINION;}
-
-    // check staus of attacking card and player
-    Status attStatus = this.attackStatus(playerAttacking, attackingCard);
-
-    if(!(attStatus.equals(Status.OK))) {return attStatus;}
+    
+    if (! isAttackCardAllowed(playerAttacking, attackingCard, defendingCard)) {
+      return attackCardStatus(playerAttacking, attackingCard, defendingCard);
+    }
+    
 
     // Get field of attacking and defending player
     ArrayList<Card> attackingField = fieldMap.get(playerAttacking);
@@ -309,6 +308,30 @@ public class StandardHotStoneGame implements Game {
 
 
   // Helper methods ----------------------------------------------------------------
+  private Status attackCardStatus(Player playerAttacking, Card attackingCard, Card defendingCard) {
+    if(defendingCard.getOwner().equals(playerAttacking)) {
+      return Status.ATTACK_NOT_ALLOWED_ON_OWN_MINION;
+    }
+    if (!(attackingCard.isActive())) {
+      return Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION;
+    }
+
+    // If playerAttacking is not player in turn, attack is not allowed
+    if(!(playerAttacking.equals(this.getPlayerInTurn()))) {return Status.NOT_PLAYER_IN_TURN;}
+
+    //If playerAttacking is not owner of attackingCard, attack is not allowed
+    if(!(attackingCard.getOwner().equals(playerAttacking))) {return Status.NOT_OWNER;}
+
+  
+    return Status.OK;
+  }
+
+  private boolean isAttackCardAllowed(Player attackingPlayer, Card attackingCard, Card defendingCard) {
+    return attackCardStatus(attackingPlayer, attackingCard, defendingCard) == Status.OK;
+  }
+  
+  
+  
   private Status attackStatus(Player playerAttacking, Card attackingCard) {
     // If attacking card not is active return status attack not allowed
     if (!(attackingCard.isActive())) {
@@ -405,6 +428,6 @@ public class StandardHotStoneGame implements Game {
     }
 
     private boolean isPlayCardAllowed(Player who, Card card) {
-        return playCardStatus(who, card) != Status.OK;
+        return playCardStatus(who, card) == Status.OK;
     }
 }
