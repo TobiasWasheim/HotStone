@@ -222,11 +222,7 @@ public class StandardHotStoneGame implements Game {
     StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(who);
     int mana = hero.getMana();
 
-    //Check owner of card
-    if (card.getOwner() != who) {return Status.NOT_OWNER;}
-
-    // Check if mana cost is too high
-    if (card.getManaCost() > mana) {return Status.NOT_ENOUGH_MANA;}
+    if (isPlayCardAllowed(who, card) != Status.OK) { return isPlayCardAllowed(who, card);}
 
     // remove from hand and pay mana cost
     ArrayList<Card> hand = this.handMap.get(who);
@@ -335,6 +331,9 @@ public class StandardHotStoneGame implements Game {
 
   // Helper methods ----------------------------------------------------------------
 
+
+
+
   private void buildDeckFor(Player who, ArrayList<Card> deck) {
     deck.add(new StandardHotStoneCard(GameConstants.UNO_CARD, 1, 1, 1, who));
     deck.add(new StandardHotStoneCard(GameConstants.DOS_CARD, 2, 2, 2, who));
@@ -389,6 +388,16 @@ public class StandardHotStoneGame implements Game {
     StandardHotStoneHero hero = (StandardHotStoneHero) getHero(player);
     int mana = this.manaStrategy.manaProduction(this);
     hero.setMana(mana);
+    }
+
+    private Status isPlayCardAllowed(Player who, Card card) {
+      //Check owner of card
+      if (who != card.getOwner()) {return Status.NOT_OWNER;}
+
+      // Check if mana cost is too high
+      if (card.getManaCost() > getHero(who).getMana()) {return Status.NOT_ENOUGH_MANA;}
+        
+      return Status.OK;
     }
 
 
