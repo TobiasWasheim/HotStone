@@ -219,38 +219,17 @@ public class StandardHotStoneGame implements Game {
   // Plays a card from the hand of the player "who" onto the field
   @Override
   public Status playCard(Player who, Card card, int atIndex) {
-    StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(who);
-    int mana = hero.getMana();
 
-    if (isPlayCardAllowed(who, card) != Status.OK) { return isPlayCardAllowed(who, card);}
+    if (isPlayCardAllowed(who, card)) { return playCardStatus(who, card);}
 
-    // remove from hand and pay mana cost
-    ArrayList<Card> hand = this.handMap.get(who);
-    hand.remove(card);
-    hero.setMana(mana-card.getManaCost());
-
-    //add card to field 
-    ArrayList<Card> field = this.fieldMap.get(who);
-    field.add(0,card);
+    removeCardFromHand(who, card);
+    changeAvailableManaFor(who, card);
+    addCardToField(who, card);
 
     return Status.OK;
   }
 
-  // Private helper method for checking the validity of attacking with a card
-  private Status attackStatus(Player playerAttacking, Card attackingCard) {
-    // If attacking card not is active return status attack not allowed
-    if (!(attackingCard.isActive())) {
-      return Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION;
-    }
 
-    // If playerAttacking is not player in turn, attack is not allowed
-    if(!(playerAttacking.equals(this.getPlayerInTurn()))) {return Status.NOT_PLAYER_IN_TURN;}
-
-    //If playerAttacking is not owner of attackingCard, attack is not allowed
-    if(!(attackingCard.getOwner().equals(playerAttacking))) {return Status.NOT_OWNER;}
-
-    return Status.OK;
-  }
 
   // Use a card on the field of the current player in turn to attack a card on the opposing players field
   @Override
@@ -330,9 +309,20 @@ public class StandardHotStoneGame implements Game {
 
 
   // Helper methods ----------------------------------------------------------------
+  private Status attackStatus(Player playerAttacking, Card attackingCard) {
+    // If attacking card not is active return status attack not allowed
+    if (!(attackingCard.isActive())) {
+      return Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION;
+    }
 
+    // If playerAttacking is not player in turn, attack is not allowed
+    if(!(playerAttacking.equals(this.getPlayerInTurn()))) {return Status.NOT_PLAYER_IN_TURN;}
 
+    //If playerAttacking is not owner of attackingCard, attack is not allowed
+    if(!(attackingCard.getOwner().equals(playerAttacking))) {return Status.NOT_OWNER;}
 
+    return Status.OK;
+  }
 
   private void buildDeckFor(Player who, ArrayList<Card> deck) {
     deck.add(new StandardHotStoneCard(GameConstants.UNO_CARD, 1, 1, 1, who));
@@ -356,8 +346,6 @@ public class StandardHotStoneGame implements Game {
   }
 
 
-
-    // Private helper method to draw one card to the hand of the player "who"
   private void drawCardFor(Player who) {
     StandardHotStoneHero hero = (StandardHotStoneHero) this.heroMap.get(who);
     ArrayList<Card> deck = this.deckMap.get(who);
@@ -390,7 +378,7 @@ public class StandardHotStoneGame implements Game {
     hero.setMana(mana);
     }
 
-    private Status isPlayCardAllowed(Player who, Card card) {
+    private Status playCardStatus(Player who, Card card) {
       //Check owner of card
       if (who != card.getOwner()) {return Status.NOT_OWNER;}
 
@@ -400,8 +388,23 @@ public class StandardHotStoneGame implements Game {
       return Status.OK;
     }
 
+    private void removeCardFromHand(Player who, Card card) {
+      ArrayList<Card> hand = handMap.get(who);
+      hand.remove(card);
+    }
 
-  
+    private void changeAvailableManaFor(Player who, Card card) {
+      StandardHotStoneHero hero = (StandardHotStoneHero) getHero(who);
+
+      hero.setMana(hero.getMana()-card.getManaCost());
+    }
+
+    private void addCardToField(Player who, Card card) {
+      ArrayList<Card> field = this.fieldMap.get(who);
+      field.add(0,card);
+    }
+
+    private boolean isPlayCardAllowed(Player who, Card card) {
+        return playCardStatus(who, card) != Status.OK;
+    }
 }
-
-
