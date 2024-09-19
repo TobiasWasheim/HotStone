@@ -211,22 +211,6 @@ public class StandardHotStoneGame implements Game {
     return field.size();
   }
 
-  // Private helper method to draw one card to the hand of the player "who"
-  private void drawCard(Player who) {
-    StandardHotStoneHero hero = (StandardHotStoneHero) this.heroMap.get(who);
-    ArrayList<Card> deck = this.deckMap.get(who);
-    ArrayList<Card> hand = this.handMap.get(who);
-
-    if (this.getDeckSize(who) > 0 ) {
-      //Draw card
-      hand.add(0,deck.get(0));
-      deck.remove(0);
-    } else {
-      // Depletion damage
-      hero.adjustHealth(-1*GameConstants.HERO_HEALTH_PENALTY_ON_EMPTY_DECK);
-    }
-  }
-
   // Ends the turn of the current player in turn, and carries out all associated actions
   @Override
   public void endTurn() {
@@ -239,7 +223,7 @@ public class StandardHotStoneGame implements Game {
     StandardHotStoneHero hero = (StandardHotStoneHero) this.heroMap.get(p);
 
     // Add card from deck to player in turn and remove it from deck
-    this.drawCard(p);
+    this.drawCardFor(p);
 
 
     // resets power and mana for player when turn ends
@@ -369,6 +353,32 @@ public class StandardHotStoneGame implements Game {
   public Card makeCard(String name, int manaCost, int attack, int health, Player owner) {
     return new StandardHotStoneCard(name, manaCost, attack, health, owner);
   }
+
+
+  // Helper methods
+
+  private ArrayList<Card> buildDeckFor(Player who) {
+    return null;
+  }
+
+    // Private helper method to draw one card to the hand of the player "who"
+  private void drawCardFor(Player who) {
+    StandardHotStoneHero hero = (StandardHotStoneHero) this.heroMap.get(who);
+    ArrayList<Card> deck = this.deckMap.get(who);
+    ArrayList<Card> hand = this.handMap.get(who);
+
+    if (this.getDeckSize(who) > 0 ) {
+      //Draw card
+      hand.add(0,deck.get(0));
+      deck.remove(0);
+    } else {
+      // Depletion damage
+      hero.adjustHealth(-1*GameConstants.HERO_HEALTH_PENALTY_ON_EMPTY_DECK);
+    }
+  }
+
+
+  
 }
 
 
