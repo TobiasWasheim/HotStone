@@ -88,7 +88,6 @@ public class StandardHotStoneGame implements Game {
 
 
     // Peddersen and Findus initial deck at game start (7 cards)
-
     this.deckMap = new HashMap<>();
     this.handMap = new HashMap<>();
     this.fieldMap = new HashMap<>();
@@ -106,13 +105,7 @@ public class StandardHotStoneGame implements Game {
 
         // Make Deck with seven cards
         ArrayList<Card> deck = deckMap.get(p);
-        deck.add(new StandardHotStoneCard(GameConstants.UNO_CARD, 1, 1, 1, p));
-        deck.add(new StandardHotStoneCard(GameConstants.DOS_CARD, 2, 2, 2, p));
-        deck.add(new StandardHotStoneCard(GameConstants.TRES_CARD, 3,3,3, p));
-        deck.add(new StandardHotStoneCard(GameConstants.CUATRO_CARD, 2,3,1, p));
-        deck.add(new StandardHotStoneCard(GameConstants.CINCO_CARD, 3,5,1, p));
-        deck.add(new StandardHotStoneCard(GameConstants.SEIS_CARD, 2,1,3, p));
-        deck.add(new StandardHotStoneCard(GameConstants.SIETE_CARD,3,2,4, p));
+        buildDeckFor(p,deck);
 
         //Give both players first three cards
         ArrayList<Card> hand = handMap.get(p);
@@ -215,26 +208,21 @@ public class StandardHotStoneGame implements Game {
   @Override
   public void endTurn() {
     // Increase turn number by 1
-    this.turnNumber += 1;
+    increaseTurnNumberBy(1);
 
     // Initialize player, deck, and hand for player in turn
-    Player p = this.getPlayerInTurn();
-
-    StandardHotStoneHero hero = (StandardHotStoneHero) this.heroMap.get(p);
+    Player player = getPlayerInTurn();
+    StandardHotStoneHero hero = (StandardHotStoneHero) this.heroMap.get(player);
 
     // Add card from deck to player in turn and remove it from deck
-    this.drawCardFor(p);
-
+    drawCardFor(player);
 
     // resets power and mana for player when turn ends
     int mana = this.manaStrategy.manaProduction(this);
     hero.setPowerAbility(true);
     hero.setMana(mana);
 
-    for (Card card : this.getField(p)) {
-      StandardHotStoneCard stdCard = (StandardHotStoneCard) card;
-      stdCard.activate();
-    }
+    activateCardFor(player);
 
   }
 
@@ -355,11 +343,30 @@ public class StandardHotStoneGame implements Game {
   }
 
 
-  // Helper methods
+  // Helper methods ----------------------------------------------------------------
 
-  private ArrayList<Card> buildDeckFor(Player who) {
-    return null;
+  private void buildDeckFor(Player who, ArrayList<Card> deck) {
+    deck.add(new StandardHotStoneCard(GameConstants.UNO_CARD, 1, 1, 1, who));
+    deck.add(new StandardHotStoneCard(GameConstants.DOS_CARD, 2, 2, 2, who));
+    deck.add(new StandardHotStoneCard(GameConstants.TRES_CARD, 3,3,3, who));
+    deck.add(new StandardHotStoneCard(GameConstants.CUATRO_CARD, 2,3,1, who));
+    deck.add(new StandardHotStoneCard(GameConstants.CINCO_CARD, 3,5,1, who));
+    deck.add(new StandardHotStoneCard(GameConstants.SEIS_CARD, 2,1,3, who));
+    deck.add(new StandardHotStoneCard(GameConstants.SIETE_CARD,3,2,4, who));
   }
+
+
+
+  // Helper methods for endturn() 
+
+  private void activateCardFor(Player who) {
+    for (Card card : this.getField(who)) {
+      StandardHotStoneCard stdCard = (StandardHotStoneCard) card;
+      stdCard.activate();
+    }
+  }
+
+
 
     // Private helper method to draw one card to the hand of the player "who"
   private void drawCardFor(Player who) {
@@ -376,6 +383,10 @@ public class StandardHotStoneGame implements Game {
       hero.adjustHealth(-1*GameConstants.HERO_HEALTH_PENALTY_ON_EMPTY_DECK);
     }
   }
+
+    private void increaseTurnNumberBy(int value) {
+        this.turnNumber += value;
+    }
 
 
   
