@@ -21,7 +21,7 @@ import hotstone.variants.betaManaStrategy;
 import hotstone.variants.betaWinningStrategy;
 
 public class TestBetaStone {
-    private StandardHotStoneGame game;
+    private StandardGame game;
 
     /** Fixture for AlphaStone testing. */
     @BeforeEach
@@ -34,7 +34,7 @@ public class TestBetaStone {
         DeckBuildingStrategy deckBuildingStrategy = new alphaDeckBuildingStrategy();
         heroStrategyMap.put(Player.FINDUS,findusHeroStrategy);
         heroStrategyMap.put(Player.PEDDERSEN,peddersenHeroStrategy);
-        game = new StandardHotStoneGame(winningStrategy,manaStrategy, heroStrategyMap, deckBuildingStrategy);
+        game = new StandardGame(winningStrategy,manaStrategy, heroStrategyMap, deckBuildingStrategy);
     
     }
 
@@ -43,7 +43,7 @@ public class TestBetaStone {
     @Test
     public void whenPeddersenHitsZeroHealthFindusIsWinner() {
         // given a game where we set peddersens health to 0
-        StandardHotStoneHero hero = (StandardHotStoneHero) game.getHero(Player.PEDDERSEN);
+        StandardHero hero = (StandardHero) game.getHero(Player.PEDDERSEN);
         hero.adjustHealth(-21);
 
         // then getWinner should return Findus

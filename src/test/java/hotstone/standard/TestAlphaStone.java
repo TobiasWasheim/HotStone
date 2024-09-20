@@ -57,7 +57,7 @@ import hotstone.variants.babyHeroStrategy;
  * requirements for the alpha stone game.
  */
 public class TestAlphaStone {
-  private StandardHotStoneGame game;
+  private StandardGame game;
 
   /** Fixture for AlphaStone testing. */
   @BeforeEach
@@ -72,7 +72,7 @@ public class TestAlphaStone {
       
       heroStrategyMap.put(Player.FINDUS,findusHeroStrategy);
       heroStrategyMap.put(Player.PEDDERSEN,peddersenHeroStrategy);
-      game = new StandardHotStoneGame(winningStrategy,manaStrategy, heroStrategyMap, deckBuildingStrategy);
+      game = new StandardGame(winningStrategy,manaStrategy, heroStrategyMap, deckBuildingStrategy);
   }
 
   // Turn handling
@@ -470,8 +470,8 @@ public class TestAlphaStone {
   @Test
   public void whenPeddersenHitsZeroHealthFindusIsWinner(){
     // given a game where peddersens health is at 0 before turn 8
-    StandardHotStoneHero peddersenHero = (StandardHotStoneHero) game.getHero(Player.PEDDERSEN);
-    StandardHotStoneHero findusHero = (StandardHotStoneHero) game.getHero(Player.FINDUS);
+    StandardHero peddersenHero = (StandardHero) game.getHero(Player.PEDDERSEN);
+    StandardHero findusHero = (StandardHero) game.getHero(Player.FINDUS);
     peddersenHero.adjustHealth(-21);
 
     // then winner should be findus
@@ -485,7 +485,7 @@ public class TestAlphaStone {
   @Test
   public void whenFindusHitsZeroHealthPeddersenIsWinner(){
     // given a game where peddersens health is at 0 before turn 8
-    StandardHotStoneHero findusHero = (StandardHotStoneHero) game.getHero(Player.FINDUS);
+    StandardHero findusHero = (StandardHero) game.getHero(Player.FINDUS);
     findusHero.adjustHealth(-21);
 
     // then winner should be findus

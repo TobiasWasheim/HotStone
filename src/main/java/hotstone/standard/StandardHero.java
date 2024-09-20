@@ -3,7 +3,7 @@ package hotstone.standard;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
 
-public class StandardHotStoneHero implements Hero {
+public class StandardHero implements Hero {
 
     private int mana = 3; // sets default mana to 3
     private int health = GameConstants.HERO_MAX_HEALTH; // sets default hero health
@@ -12,7 +12,7 @@ public class StandardHotStoneHero implements Hero {
     private String heroType; // type of the hero
     private String description;
 
-    public StandardHotStoneHero(Player owner, String type, String description) {
+    public StandardHero(Player owner, String type, String description) {
         this.owner = owner;
         this.heroType = type;
         this.description = description;

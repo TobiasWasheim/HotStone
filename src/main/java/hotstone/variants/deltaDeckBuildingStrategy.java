@@ -7,14 +7,14 @@ import hotstone.framework.Card;
 import hotstone.framework.DeckBuildingStrategy;
 import hotstone.framework.Game;
 import hotstone.framework.Player;
-import hotstone.standard.StandardHotStoneGame;
+import hotstone.standard.StandardGame;
 
 public class deltaDeckBuildingStrategy implements DeckBuildingStrategy {
 
     @Override
     public ArrayList<Card> buildDeck(Game game, Player who) {
         
-        StandardHotStoneGame stdGame = (StandardHotStoneGame) game;
+        StandardGame stdGame = (StandardGame) game;
         Random random = new Random();
 
         ArrayList<Card> deck = new ArrayList<Card>();

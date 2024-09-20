@@ -23,7 +23,7 @@ import hotstone.variants.gammaWinningStrategy;
 import hotstone.variants.thaiChefHeroStrategy;
 
 public class TestGammaStone {
-    private StandardHotStoneGame game;
+    private StandardGame game;
 
     /** Fixture for AlphaStone testing. */
     @BeforeEach
@@ -36,7 +36,7 @@ public class TestGammaStone {
         heroStrategyMap.put(Player.FINDUS,findusHeroStrategy);
         heroStrategyMap.put(Player.PEDDERSEN,peddersenHeroStrategy);
         DeckBuildingStrategy deckBuildingStrategy = new alphaDeckBuildingStrategy();
-        game = new StandardHotStoneGame(winningStrategy,manaStrategy, heroStrategyMap, deckBuildingStrategy);
+        game = new StandardGame(winningStrategy,manaStrategy, heroStrategyMap, deckBuildingStrategy);
     }
 
     // Winning condition

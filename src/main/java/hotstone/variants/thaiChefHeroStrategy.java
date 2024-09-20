@@ -4,7 +4,7 @@ import hotstone.framework.Game;
 import hotstone.framework.HeroStrategy;
 import hotstone.framework.Player;
 import hotstone.standard.GameConstants;
-import hotstone.standard.StandardHotStoneGame;
+import hotstone.standard.StandardGame;
 
 public class thaiChefHeroStrategy implements HeroStrategy{
 
@@ -20,7 +20,7 @@ public class thaiChefHeroStrategy implements HeroStrategy{
 
     @Override
     public void usePower(Game game) {
-        StandardHotStoneGame stdGame = (StandardHotStoneGame) game;
+        StandardGame stdGame = (StandardGame) game;
         Player opponent = Player.computeOpponent(stdGame.getPlayerInTurn());
         stdGame.adjustHeroHealth(opponent, -2);
         return;

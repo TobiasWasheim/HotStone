@@ -55,7 +55,7 @@ import hotstone.framework.WinningStrategy;
 
 // test
 
-public class StandardHotStoneGame implements Game {
+public class StandardGame implements Game {
   
   // Player turn 
   private int turnNumber;
@@ -78,7 +78,7 @@ public class StandardHotStoneGame implements Game {
   private DeckBuildingStrategy deckBuildingStrategy;
 
 
-  public StandardHotStoneGame(WinningStrategy winningStrategy, ManaStrategy manaStrategy, 
+  public StandardGame(WinningStrategy winningStrategy, ManaStrategy manaStrategy, 
                               HashMap<Player,HeroStrategy> heroStrategyMap, DeckBuildingStrategy deckgBuildingStrategy) {
     // Turn number
     this.turnNumber = 0;
@@ -121,11 +121,11 @@ public class StandardHotStoneGame implements Game {
         // Give both players a hero
         String heroStrategyType = heroStrategyMap.get(p).getType(this);
         String heroStrategyDescription = heroStrategyMap.get(p).getEffectDescription(this);
-        heroMap.put(p, new StandardHotStoneHero(p, heroStrategyType, heroStrategyDescription));
+        heroMap.put(p, new StandardHero(p, heroStrategyType, heroStrategyDescription));
 
         int mana = this.manaStrategy.manaProduction(this);
         
-        StandardHotStoneHero hero = (StandardHotStoneHero) heroMap.get(p);
+        StandardHero hero = (StandardHero) heroMap.get(p);
         hero.setMana(mana);
 
       }
@@ -250,8 +250,8 @@ public class StandardHotStoneGame implements Game {
     ArrayList<Card> defendingField = fieldMap.get(defendingCard.getOwner());
 
     // Get attacking and defending card
-    StandardHotStoneCard attStCard = (StandardHotStoneCard) attackingCard;
-    StandardHotStoneCard defStCard = (StandardHotStoneCard) defendingCard;
+    StandardCard attStCard = (StandardCard) attackingCard;
+    StandardCard defStCard = (StandardCard) defendingCard;
 
     // Adjust health of cards
     defStCard.adjustHealth(-attackingCard.getAttack());
@@ -277,7 +277,7 @@ public class StandardHotStoneGame implements Game {
 
     Player defendingPlayer = Player.computeOpponent(playerAttacking);
 
-    StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(defendingPlayer);
+    StandardHero hero = (StandardHero) this.getHero(defendingPlayer);
 
     hero.adjustHealth(-1*attackingCard.getAttack());
     return Status.OK;
@@ -286,7 +286,7 @@ public class StandardHotStoneGame implements Game {
   // Use the Hero Power of the player "who"
   @Override
   public Status usePower(Player who) {
-    StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(who);
+    StandardHero hero = (StandardHero) this.getHero(who);
     
     // if hero can use use power let it spend two mana and return Status.ok
     if (hero.canUsePower()) {
@@ -302,7 +302,7 @@ public class StandardHotStoneGame implements Game {
   }
 
   public void adjustHeroHealth(Player who, int amount) {
-    StandardHotStoneHero hero = (StandardHotStoneHero) this.getHero(who);
+    StandardHero hero = (StandardHero) this.getHero(who);
     hero.adjustHealth(amount);
   }
 
@@ -313,7 +313,7 @@ public class StandardHotStoneGame implements Game {
   }
 
   public Card makeCard(String name, int manaCost, int attack, int health, Player owner) {
-    return new StandardHotStoneCard(name, manaCost, attack, health, owner);
+    return new StandardCard(name, manaCost, attack, health, owner);
   }
 
   public ArrayList<Card> getDeck(Player who) {
@@ -370,14 +370,14 @@ public class StandardHotStoneGame implements Game {
 
   private void activateCardsInFieldFor(Player who) {
     for (Card card : this.getField(who)) {
-      StandardHotStoneCard stdCard = (StandardHotStoneCard) card;
+      StandardCard stdCard = (StandardCard) card;
       stdCard.activate();
     }
   }
 
 
   private void drawCardFor(Player who) {
-    StandardHotStoneHero hero = (StandardHotStoneHero) this.heroMap.get(who);
+    StandardHero hero = (StandardHero) this.heroMap.get(who);
     ArrayList<Card> deck = this.deckMap.get(who);
     ArrayList<Card> hand = this.handMap.get(who);
 
@@ -397,13 +397,13 @@ public class StandardHotStoneGame implements Game {
 
     private void resetHeroPower() {
         Player player = getPlayerInTurn();
-        StandardHotStoneHero hero = (StandardHotStoneHero) getHero(player);
+        StandardHero hero = (StandardHero) getHero(player);
         hero.setPowerAbility(true);
     }
 
     private void resetMana() {
     Player player = getPlayerInTurn();
-    StandardHotStoneHero hero = (StandardHotStoneHero) getHero(player);
+    StandardHero hero = (StandardHero) getHero(player);
     int mana = this.manaStrategy.manaProduction(this);
     hero.setMana(mana);
     }
@@ -424,7 +424,7 @@ public class StandardHotStoneGame implements Game {
     }
 
     private void changeAvailableManaFor(Player who, Card card) {
-      StandardHotStoneHero hero = (StandardHotStoneHero) getHero(who);
+      StandardHero hero = (StandardHero) getHero(who);
 
       hero.setMana(hero.getMana()-card.getManaCost());
     }

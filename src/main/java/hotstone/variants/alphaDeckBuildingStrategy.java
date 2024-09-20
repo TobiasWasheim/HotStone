@@ -7,14 +7,14 @@ import hotstone.framework.DeckBuildingStrategy;
 import hotstone.framework.Game;
 import hotstone.framework.Player;
 import hotstone.standard.GameConstants;
-import hotstone.standard.StandardHotStoneGame;
+import hotstone.standard.StandardGame;
 
 public class alphaDeckBuildingStrategy implements DeckBuildingStrategy {
 
     @Override
     public ArrayList<Card> buildDeck(Game game, Player who) {
         
-        StandardHotStoneGame stdGame = (StandardHotStoneGame) game;
+        StandardGame stdGame = (StandardGame) game;
         ArrayList<Card> deck = new ArrayList<>();
 
         deck.add(stdGame.makeCard(GameConstants.UNO_CARD, 1, 1, 1, who));

@@ -23,7 +23,7 @@ import hotstone.variants.deltaManaStrategy;
 
 public class TestDeltaStone {
 
-    private StandardHotStoneGame game;
+    private StandardGame game;
 
     @BeforeEach
     public void setUp() {
@@ -35,7 +35,7 @@ public class TestDeltaStone {
       DeckBuildingStrategy deckBuildingStrategy = new deltaDeckBuildingStrategy();
       heroStrategyMap.put(Player.FINDUS,findusHeroStrategy);
       heroStrategyMap.put(Player.PEDDERSEN,peddersenHeroStrategy);
-      game = new StandardHotStoneGame(winningStrategy,manaStrategy, heroStrategyMap, deckBuildingStrategy);
+      game = new StandardGame(winningStrategy,manaStrategy, heroStrategyMap, deckBuildingStrategy);
   }
 
     @Test

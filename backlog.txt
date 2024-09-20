@@ -1,3 +1,2 @@
-Future implementations:
-Deck implementation for DeltaStone
--Strategy making dekcs
+Clean code for deltaDeckBuildingStrategy
+Clean code for StandardGame
