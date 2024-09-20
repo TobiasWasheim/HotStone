@@ -308,6 +308,16 @@ public class StandardHotStoneGame implements Game {
 
 
   // Helper methods ----------------------------------------------------------------
+  private void buildDeckFor(Player who, ArrayList<Card> deck) {
+    
+    deck.add(new StandardHotStoneCard(GameConstants.UNO_CARD, 1, 1, 1, who));
+    deck.add(new StandardHotStoneCard(GameConstants.DOS_CARD, 2, 2, 2, who));
+    deck.add(new StandardHotStoneCard(GameConstants.TRES_CARD, 3,3,3, who));
+    deck.add(new StandardHotStoneCard(GameConstants.CUATRO_CARD, 2,3,1, who));
+    deck.add(new StandardHotStoneCard(GameConstants.CINCO_CARD, 3,5,1, who));
+    deck.add(new StandardHotStoneCard(GameConstants.SEIS_CARD, 2,1,3, who));
+    deck.add(new StandardHotStoneCard(GameConstants.SIETE_CARD,3,2,4, who));
+  }
   private Status attackCardStatus(Player playerAttacking, Card attackingCard, Card defendingCard) {
     if(defendingCard.getOwner().equals(playerAttacking)) {
       return Status.ATTACK_NOT_ALLOWED_ON_OWN_MINION;
@@ -347,15 +357,7 @@ public class StandardHotStoneGame implements Game {
     return Status.OK;
   }
 
-  private void buildDeckFor(Player who, ArrayList<Card> deck) {
-    deck.add(new StandardHotStoneCard(GameConstants.UNO_CARD, 1, 1, 1, who));
-    deck.add(new StandardHotStoneCard(GameConstants.DOS_CARD, 2, 2, 2, who));
-    deck.add(new StandardHotStoneCard(GameConstants.TRES_CARD, 3,3,3, who));
-    deck.add(new StandardHotStoneCard(GameConstants.CUATRO_CARD, 2,3,1, who));
-    deck.add(new StandardHotStoneCard(GameConstants.CINCO_CARD, 3,5,1, who));
-    deck.add(new StandardHotStoneCard(GameConstants.SEIS_CARD, 2,1,3, who));
-    deck.add(new StandardHotStoneCard(GameConstants.SIETE_CARD,3,2,4, who));
-  }
+
 
 
 
