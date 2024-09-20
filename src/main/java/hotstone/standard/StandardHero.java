@@ -3,15 +3,19 @@ package hotstone.standard;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
 
-public class StandardHotStoneHero implements Hero {
+public class StandardHero implements Hero {
 
     private int mana = 3; // sets default mana to 3
     private int health = GameConstants.HERO_MAX_HEALTH; // sets default hero health
     private boolean powerAbility = true; // sets default ability of hero to use power to true
     private Player owner; // owner of hero - constructor method
+    private String heroType; // type of the hero
+    private String description;
 
-    public StandardHotStoneHero(Player owner) {
+    public StandardHero(Player owner, String type, String description) {
         this.owner = owner;
+        this.heroType = type;
+        this.description = description;
     }
 
     // Setter method - adjust health from a delta value
@@ -43,7 +47,7 @@ public class StandardHotStoneHero implements Hero {
     // Getter method - gets type of hero
     @Override
     public String getType() {
-        return GameConstants.BABY_HERO_TYPE;
+        return this.heroType;
     }
     
     // Getter method - gets owner of hero
@@ -55,8 +59,7 @@ public class StandardHotStoneHero implements Hero {
     // Getter method - gets effect description
      @Override
     public String getEffectDescription() {
-        // FAKE-IT
-        return "Cute";
+        return this.description;
     }
 
     // returns if hero can use power (boolean)

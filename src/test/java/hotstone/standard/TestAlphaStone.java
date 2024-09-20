@@ -30,6 +30,8 @@ package hotstone.standard;
  *      Aarhus University
  */
 
+import java.util.HashMap;
+
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -37,22 +39,40 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import hotstone.framework.Card;
+import hotstone.framework.DeckBuildingStrategy;
 import hotstone.framework.Hero;
+import hotstone.framework.HeroStrategy;
+import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
+import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
+import hotstone.variants.alphaDeckBuildingStrategy;
+import hotstone.variants.alphaManaStrategy;
+import hotstone.variants.alphaWinningStrategy;
+import hotstone.variants.babyHeroStrategy;
 
 /** Template for your own ongoing TDD process.
  * Fill it out until you have covered all
  * requirements for the alpha stone game.
  */
 public class TestAlphaStone {
-  private StandardHotStoneGame game;
+  private StandardGame game;
 
   /** Fixture for AlphaStone testing. */
   @BeforeEach
   public void setUp() {
-    game = new StandardHotStoneGame();
+      WinningStrategy winningStrategy = new alphaWinningStrategy();
+      ManaStrategy manaStrategy = new alphaManaStrategy();
+      HeroStrategy findusHeroStrategy = new babyHeroStrategy();
+      HeroStrategy peddersenHeroStrategy = new babyHeroStrategy();
+      HashMap<Player,HeroStrategy> heroStrategyMap = new HashMap<>();
+      DeckBuildingStrategy deckBuildingStrategy = new alphaDeckBuildingStrategy();
+
+      
+      heroStrategyMap.put(Player.FINDUS,findusHeroStrategy);
+      heroStrategyMap.put(Player.PEDDERSEN,peddersenHeroStrategy);
+      game = new StandardGame(winningStrategy,manaStrategy, heroStrategyMap, deckBuildingStrategy);
   }
 
   // Turn handling
@@ -450,8 +470,8 @@ public class TestAlphaStone {
   @Test
   public void whenPeddersenHitsZeroHealthFindusIsWinner(){
     // given a game where peddersens health is at 0 before turn 8
-    StandardHotStoneHero peddersenHero = (StandardHotStoneHero) game.getHero(Player.PEDDERSEN);
-    StandardHotStoneHero findusHero = (StandardHotStoneHero) game.getHero(Player.FINDUS);
+    StandardHero peddersenHero = (StandardHero) game.getHero(Player.PEDDERSEN);
+    StandardHero findusHero = (StandardHero) game.getHero(Player.FINDUS);
     peddersenHero.adjustHealth(-21);
 
     // then winner should be findus
@@ -465,7 +485,7 @@ public class TestAlphaStone {
   @Test
   public void whenFindusHitsZeroHealthPeddersenIsWinner(){
     // given a game where peddersens health is at 0 before turn 8
-    StandardHotStoneHero findusHero = (StandardHotStoneHero) game.getHero(Player.FINDUS);
+    StandardHero findusHero = (StandardHero) game.getHero(Player.FINDUS);
     findusHero.adjustHealth(-21);
 
     // then winner should be findus

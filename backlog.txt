@@ -1,1 +1,2 @@
-Future implementations
+Clean code for deltaDeckBuildingStrategy
+Clean code for StandardGame

@@ -3,7 +3,7 @@ package hotstone.standard;
 import hotstone.framework.Card;
 import hotstone.framework.Player;
 
-public class StandardHotStoneCard implements Card {
+public class StandardCard implements Card {
 
     private String name;
     private int manaCost;
@@ -12,7 +12,7 @@ public class StandardHotStoneCard implements Card {
     private Player owner;
     private boolean active = false; // setter and getter methods, default value is cards are inactive
 
-    public StandardHotStoneCard(String name, int manaCost, int attack, int health, Player owner){
+    public StandardCard(String name, int manaCost, int attack, int health, Player owner){
         this.name=name;
         this.manaCost = manaCost;
         this.attack = attack;
