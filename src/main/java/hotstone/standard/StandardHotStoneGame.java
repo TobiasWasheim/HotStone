@@ -98,14 +98,15 @@ public class StandardHotStoneGame implements Game {
         this.handMap.put(p,new ArrayList<>());
 
         //Add Player -> Deck
-        this.deckMap.put(p,new ArrayList<>());
+        this.deckMap.put(p,buildDeckFor(p));
+
+
 
         // Add Player -> Field
         this.fieldMap.put(p,new ArrayList<>());
 
         // Make Deck with seven cards
         ArrayList<Card> deck = deckMap.get(p);
-        buildDeckFor(p,deck);
 
         //Give both players first three cards
         ArrayList<Card> hand = handMap.get(p);
@@ -209,7 +210,7 @@ public class StandardHotStoneGame implements Game {
   public void endTurn() {
     increaseTurnNumberBy(1);
     
-    activateCardsInHandFor(getPlayerInTurn());
+    activateCardsInFieldFor(getPlayerInTurn());
     drawCardFor(getPlayerInTurn());
 
     resetHeroPower();
@@ -302,14 +303,10 @@ public class StandardHotStoneGame implements Game {
     hero.adjustHealth(amount);
   }
 
-  public Card makeCard(String name, int manaCost, int attack, int health, Player owner) {
-    return new StandardHotStoneCard(name, manaCost, attack, health, owner);
-  }
-
 
   // Helper methods ----------------------------------------------------------------
-  private void buildDeckFor(Player who, ArrayList<Card> deck) {
-    
+  private ArrayList<Card> buildDeckFor(Player who) {
+    ArrayList<Card> deck = new ArrayList<>();
     deck.add(new StandardHotStoneCard(GameConstants.UNO_CARD, 1, 1, 1, who));
     deck.add(new StandardHotStoneCard(GameConstants.DOS_CARD, 2, 2, 2, who));
     deck.add(new StandardHotStoneCard(GameConstants.TRES_CARD, 3,3,3, who));
@@ -317,7 +314,18 @@ public class StandardHotStoneGame implements Game {
     deck.add(new StandardHotStoneCard(GameConstants.CINCO_CARD, 3,5,1, who));
     deck.add(new StandardHotStoneCard(GameConstants.SEIS_CARD, 2,1,3, who));
     deck.add(new StandardHotStoneCard(GameConstants.SIETE_CARD,3,2,4, who));
+    return deck;
   }
+
+  public Card makeCard(String name, int manaCost, int attack, int health, Player owner) {
+    return new StandardHotStoneCard(name, manaCost, attack, health, owner);
+  }
+
+
+
+
+
+
   private Status attackCardStatus(Player playerAttacking, Card attackingCard, Card defendingCard) {
     if(defendingCard.getOwner().equals(playerAttacking)) {
       return Status.ATTACK_NOT_ALLOWED_ON_OWN_MINION;
@@ -363,7 +371,7 @@ public class StandardHotStoneGame implements Game {
 
   // Helper methods for endturn() 
 
-  private void activateCardsInHandFor(Player who) {
+  private void activateCardsInFieldFor(Player who) {
     for (Card card : this.getField(who)) {
       StandardHotStoneCard stdCard = (StandardHotStoneCard) card;
       stdCard.activate();
