@@ -316,7 +316,9 @@ public class StandardHotStoneGame implements Game {
     return new StandardHotStoneCard(name, manaCost, attack, health, owner);
   }
 
-
+  public ArrayList<Card> getDeck(Player who) {
+    return deckMap.get(who);
+  }
 
 
 

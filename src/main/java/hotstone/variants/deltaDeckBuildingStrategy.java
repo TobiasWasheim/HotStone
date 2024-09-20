@@ -25,8 +25,7 @@ public class deltaDeckBuildingStrategy implements DeckBuildingStrategy {
         }
 
         int index = random.nextInt(0,helperDeck.size());
-
-        // deck.add(helperDeck.remove(index));
+        deck.add(helperDeck.remove(index));
 
         for (int i = 0; i < 2; i++) {
             helperDeck.add(stdGame.makeCard("Green Salad", 2, 2, 3, who));
@@ -36,7 +35,7 @@ public class deltaDeckBuildingStrategy implements DeckBuildingStrategy {
 
 
         index = random.nextInt(0,helperDeck.size());
-        // deck.add(helperDeck.remove(index));
+        deck.add(helperDeck.remove(index));
 
         for (int i = 0; i < 2; i++) {
             helperDeck.add(stdGame.makeCard("Poke Bowl", 3, 2, 4, who));
@@ -45,20 +44,19 @@ public class deltaDeckBuildingStrategy implements DeckBuildingStrategy {
         }
 
         index = random.nextInt(0,helperDeck.size());
-        // deck.add(helperDeck.remove(index));
+        deck.add(helperDeck.remove(index));
 
         for (int i = 0; i < 2; i++) {
             helperDeck.add(stdGame.makeCard("Spring Rolls", 5, 3, 7, who));
             helperDeck.add(stdGame.makeCard("Baked Salmon", 5, 8, 2, who));
         }
 
-        return helperDeck;
         
-        // while (!helperDeck.isEmpty()) {
-        //     index = random.nextInt(0,helperDeck.size());
-        //     deck.add(helperDeck.remove(index));
-        // }
-        // return deck;
+        while (!helperDeck.isEmpty()) {
+            index = random.nextInt(0,helperDeck.size());
+            deck.add(helperDeck.remove(index));
+        }
+        return deck;
     }
 
 }
