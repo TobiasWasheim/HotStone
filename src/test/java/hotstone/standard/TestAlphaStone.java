@@ -39,6 +39,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import hotstone.framework.Card;
+import hotstone.framework.DeckBuildingStrategy;
 import hotstone.framework.Hero;
 import hotstone.framework.HeroStrategy;
 import hotstone.framework.ManaStrategy;
@@ -46,6 +47,7 @@ import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
+import hotstone.variants.alphaDeckBuildingStrategy;
 import hotstone.variants.alphaManaStrategy;
 import hotstone.variants.alphaWinningStrategy;
 import hotstone.variants.babyHeroStrategy;
@@ -65,9 +67,12 @@ public class TestAlphaStone {
       HeroStrategy findusHeroStrategy = new babyHeroStrategy();
       HeroStrategy peddersenHeroStrategy = new babyHeroStrategy();
       HashMap<Player,HeroStrategy> heroStrategyMap = new HashMap<>();
+      DeckBuildingStrategy deckBuildingStrategy = new alphaDeckBuildingStrategy();
+
+      
       heroStrategyMap.put(Player.FINDUS,findusHeroStrategy);
       heroStrategyMap.put(Player.PEDDERSEN,peddersenHeroStrategy);
-      game = new StandardHotStoneGame(winningStrategy,manaStrategy, heroStrategyMap);
+      game = new StandardHotStoneGame(winningStrategy,manaStrategy, heroStrategyMap, deckBuildingStrategy);
   }
 
   // Turn handling

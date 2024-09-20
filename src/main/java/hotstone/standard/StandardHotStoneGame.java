@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import hotstone.framework.Card;
+import hotstone.framework.DeckBuildingStrategy;
 import hotstone.framework.Game;
 import hotstone.framework.Hero;
 import hotstone.framework.HeroStrategy;
@@ -74,10 +75,11 @@ public class StandardHotStoneGame implements Game {
   private WinningStrategy winningStrategy;
   private ManaStrategy manaStrategy;
   private HashMap<Player,HeroStrategy> heroStrategyMap;
+  private DeckBuildingStrategy deckBuildingStrategy;
 
 
   public StandardHotStoneGame(WinningStrategy winningStrategy, ManaStrategy manaStrategy, 
-                              HashMap<Player,HeroStrategy> heroStrategyMap) {
+                              HashMap<Player,HeroStrategy> heroStrategyMap, DeckBuildingStrategy deckgBuildingStrategy) {
     // Turn number
     this.turnNumber = 0;
 
@@ -85,6 +87,7 @@ public class StandardHotStoneGame implements Game {
     this.winningStrategy = winningStrategy;
     this.manaStrategy = manaStrategy;
     this.heroStrategyMap = heroStrategyMap;
+    this.deckBuildingStrategy = deckgBuildingStrategy;
 
 
     // Peddersen and Findus initial deck at game start (7 cards)
@@ -306,15 +309,7 @@ public class StandardHotStoneGame implements Game {
 
   // Helper methods ----------------------------------------------------------------
   private ArrayList<Card> buildDeckFor(Player who) {
-    ArrayList<Card> deck = new ArrayList<>();
-    deck.add(new StandardHotStoneCard(GameConstants.UNO_CARD, 1, 1, 1, who));
-    deck.add(new StandardHotStoneCard(GameConstants.DOS_CARD, 2, 2, 2, who));
-    deck.add(new StandardHotStoneCard(GameConstants.TRES_CARD, 3,3,3, who));
-    deck.add(new StandardHotStoneCard(GameConstants.CUATRO_CARD, 2,3,1, who));
-    deck.add(new StandardHotStoneCard(GameConstants.CINCO_CARD, 3,5,1, who));
-    deck.add(new StandardHotStoneCard(GameConstants.SEIS_CARD, 2,1,3, who));
-    deck.add(new StandardHotStoneCard(GameConstants.SIETE_CARD,3,2,4, who));
-    return deck;
+    return this.deckBuildingStrategy.buildDeck(this, who);
   }
 
   public Card makeCard(String name, int manaCost, int attack, int health, Player owner) {

@@ -9,12 +9,14 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import hotstone.framework.Card;
+import hotstone.framework.DeckBuildingStrategy;
 import hotstone.framework.Hero;
 import hotstone.framework.HeroStrategy;
 import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
+import hotstone.variants.alphaDeckBuildingStrategy;
 import hotstone.variants.alphaManaStrategy;
 import hotstone.variants.danishChefHeroStrategy;
 import hotstone.variants.gammaWinningStrategy;
@@ -33,7 +35,8 @@ public class TestGammaStone {
         HashMap<Player,HeroStrategy> heroStrategyMap = new HashMap<>();
         heroStrategyMap.put(Player.FINDUS,findusHeroStrategy);
         heroStrategyMap.put(Player.PEDDERSEN,peddersenHeroStrategy);
-        game = new StandardHotStoneGame(winningStrategy,manaStrategy, heroStrategyMap);
+        DeckBuildingStrategy deckBuildingStrategy = new alphaDeckBuildingStrategy();
+        game = new StandardHotStoneGame(winningStrategy,manaStrategy, heroStrategyMap, deckBuildingStrategy);
     }
 
     // Winning condition
