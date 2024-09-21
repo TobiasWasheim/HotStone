@@ -1,2 +1,2 @@
-Clean code for deltaDeckBuildingStrategy
+Clean code for deltaDeckBuildingStrategy - remove duplicate code
 Clean code for StandardGame

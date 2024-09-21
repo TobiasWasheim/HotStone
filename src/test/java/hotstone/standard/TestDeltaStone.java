@@ -113,7 +113,7 @@ public class TestDeltaStone {
     }
 
     @Test
-    public void findusHasTwoCopiesOfEveryCard() {
+    public void findusHasTwoCopiesOfBakedSalmonAndFrenchFries() {
         // Given findus entire hand (after drawing all cards)
         TestHelper.advanceGameNRounds(game, 15);
         ArrayList<Card> findusHand = (ArrayList<Card>) game.getHand(Player.FINDUS);
