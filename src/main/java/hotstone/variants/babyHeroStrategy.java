@@ -18,7 +18,6 @@ public class BabyHeroStrategy implements HeroStrategy {
 
     @Override
     public void usePower(Game game) {
-        return;
     }
 
 }
