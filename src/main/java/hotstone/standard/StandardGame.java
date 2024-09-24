@@ -216,8 +216,8 @@ public class StandardGame implements Game {
     activateCardsInFieldFor(getPlayerInTurn());
     drawCardFor(getPlayerInTurn());
 
-    resetHeroPower();
-    resetMana();
+    resetHeroPowerFor(getPlayerInTurn());
+    resetManaFor(getPlayerInTurn());
   }
 
   // Plays a card from the hand of the player "who" onto the field
@@ -264,6 +264,8 @@ public class StandardGame implements Game {
     // possibly remove from field
     if (defStCard.getHealth() <= 0) {defendingField.remove(defendingCard);}
     if (attStCard.getHealth() <= 0) {attackingField.remove(attackingCard);}
+    
+    
     return Status.OK;
   }
 
@@ -308,6 +310,15 @@ public class StandardGame implements Game {
 
 
   // Helper methods ----------------------------------------------------------------
+  
+  private void executeAttackOnCards() {
+  }
+
+  private void executeAttackOnHero() {
+    
+  }
+  
+  
   private ArrayList<Card> buildDeckFor(Player who) {
     return this.deckBuildingStrategy.buildDeck(this, who);
   }
@@ -395,15 +406,13 @@ public class StandardGame implements Game {
         this.turnNumber += value;
     }
 
-    private void resetHeroPower() {
-        Player player = getPlayerInTurn();
-        StandardHero hero = (StandardHero) getHero(player);
+    private void resetHeroPowerFor(Player who) {
+        StandardHero hero = (StandardHero) getHero(who);
         hero.setPowerAbility(true);
     }
 
-    private void resetMana() {
-    Player player = getPlayerInTurn();
-    StandardHero hero = (StandardHero) getHero(player);
+    private void resetManaFor(Player who) {
+    StandardHero hero = (StandardHero) getHero(who);
     int mana = this.manaStrategy.manaProduction(getTurnNumber());
     hero.setMana(mana);
     }
