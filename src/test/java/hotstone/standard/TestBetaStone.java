@@ -15,10 +15,10 @@ import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
-import hotstone.variants.SpanishDeckBuildingStrategy;
 import hotstone.variants.BabyHeroStrategy;
-import hotstone.variants.LinearManaStrategy;
 import hotstone.variants.HealthZeroWinningStrategy;
+import hotstone.variants.LinearManaStrategy;
+import hotstone.variants.SpanishDeckBuildingStrategy;
 
 public class TestBetaStone {
     private StandardGame game;
@@ -43,9 +43,7 @@ public class TestBetaStone {
     @Test
     public void whenPeddersenHitsZeroHealthFindusIsWinner() {
         // given a game where we set peddersens health to 0
-        StandardHero hero = (StandardHero) game.getHero(Player.PEDDERSEN);
-        hero.adjustHealth(-21);
-
+        game.adjustHeroHealth(Player.PEDDERSEN, -21);
         // then getWinner should return Findus
         assertThat(game.getWinner(), is(Player.FINDUS));
     }
