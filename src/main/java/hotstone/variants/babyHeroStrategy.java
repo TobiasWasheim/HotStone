@@ -7,12 +7,12 @@ import hotstone.standard.GameConstants;
 public class BabyHeroStrategy implements HeroStrategy {
 
     @Override
-    public String getType(Game game) {
+    public String getType() {
         return GameConstants.BABY_HERO_TYPE;
     }
 
     @Override
-    public String getEffectDescription(Game game) {
+    public String getEffectDescription() {
         return "Cute";
     }
 

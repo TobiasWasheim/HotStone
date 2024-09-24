@@ -9,12 +9,12 @@ import hotstone.standard.StandardGame;
 public class ThaiChefHeroStrategy implements HeroStrategy{
 
     @Override
-    public String getType(Game game) {
+    public String getType() {
         return GameConstants.THAI_CHEF_HERO_TYPE;
     }
 
     @Override
-    public String getEffectDescription(Game game) {
+    public String getEffectDescription() {
         return "Deal 2 damage to opponent hero";
     }
 

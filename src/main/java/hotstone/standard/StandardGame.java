@@ -119,11 +119,11 @@ public class StandardGame implements Game {
         }
 
         // Give both players a hero
-        String heroStrategyType = heroStrategyMap.get(p).getType(this);
-        String heroStrategyDescription = heroStrategyMap.get(p).getEffectDescription(this);
+        String heroStrategyType = heroStrategyMap.get(p).getType();
+        String heroStrategyDescription = heroStrategyMap.get(p).getEffectDescription();
         heroMap.put(p, new StandardHero(p, heroStrategyType, heroStrategyDescription));
 
-        int mana = this.manaStrategy.manaProduction(this);
+        int mana = this.manaStrategy.manaProduction(getTurnNumber());
         
         StandardHero hero = (StandardHero) heroMap.get(p);
         hero.setMana(mana);
@@ -404,7 +404,7 @@ public class StandardGame implements Game {
     private void resetMana() {
     Player player = getPlayerInTurn();
     StandardHero hero = (StandardHero) getHero(player);
-    int mana = this.manaStrategy.manaProduction(this);
+    int mana = this.manaStrategy.manaProduction(getTurnNumber());
     hero.setMana(mana);
     }
 

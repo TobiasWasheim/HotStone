@@ -10,12 +10,12 @@ import hotstone.standard.StandardGame;
 public class DanishChefHeroStrategy implements HeroStrategy {
 
     @Override
-    public String getType(Game game) {
+    public String getType() {
         return GameConstants.DANISH_CHEF_HERO_TYPE;
     }
 
     @Override
-    public String getEffectDescription(Game game) {
+    public String getEffectDescription() {
         return "Summon Sovs card";
     }
 
