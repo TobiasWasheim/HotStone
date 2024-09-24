@@ -183,7 +183,7 @@ public interface Game {
    */
   Status attackCard(Player playerAttacking,
                     Card attackingCard, Card defendingCard);
-
+  
   /** Attack a hero with a card in the field.
    *
    * PRECONDITION: 'who' is never null.

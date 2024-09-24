@@ -47,8 +47,8 @@ import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
-import hotstone.variants.alphaDeckBuildingStrategy;
-import hotstone.variants.alphaManaStrategy;
+import hotstone.variants.ConstantThreeManaStrategy;
+import hotstone.variants.SpanishDeckBuildingStrategy;
 import hotstone.variants.alphaWinningStrategy;
 import hotstone.variants.babyHeroStrategy;
 
@@ -63,11 +63,11 @@ public class TestAlphaStone {
   @BeforeEach
   public void setUp() {
       WinningStrategy winningStrategy = new alphaWinningStrategy();
-      ManaStrategy manaStrategy = new alphaManaStrategy();
+      ManaStrategy manaStrategy = new ConstantThreeManaStrategy();
       HeroStrategy findusHeroStrategy = new babyHeroStrategy();
       HeroStrategy peddersenHeroStrategy = new babyHeroStrategy();
       HashMap<Player,HeroStrategy> heroStrategyMap = new HashMap<>();
-      DeckBuildingStrategy deckBuildingStrategy = new alphaDeckBuildingStrategy();
+      DeckBuildingStrategy deckBuildingStrategy = new SpanishDeckBuildingStrategy();
 
       
       heroStrategyMap.put(Player.FINDUS,findusHeroStrategy);

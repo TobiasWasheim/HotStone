@@ -9,7 +9,7 @@ import hotstone.framework.Player;
 import hotstone.standard.GameConstants;
 import hotstone.standard.StandardGame;
 
-public class alphaDeckBuildingStrategy implements DeckBuildingStrategy {
+public class SpanishDeckBuildingStrategy implements DeckBuildingStrategy {
 
     @Override
     public ArrayList<Card> buildDeck(Game game, Player who) {

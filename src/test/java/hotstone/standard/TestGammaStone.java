@@ -16,8 +16,8 @@ import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
-import hotstone.variants.alphaDeckBuildingStrategy;
-import hotstone.variants.alphaManaStrategy;
+import hotstone.variants.ConstantThreeManaStrategy;
+import hotstone.variants.SpanishDeckBuildingStrategy;
 import hotstone.variants.danishChefHeroStrategy;
 import hotstone.variants.gammaWinningStrategy;
 import hotstone.variants.thaiChefHeroStrategy;
@@ -29,13 +29,13 @@ public class TestGammaStone {
     @BeforeEach
     public void setUp() {
         WinningStrategy winningStrategy = new gammaWinningStrategy();
-        ManaStrategy manaStrategy = new alphaManaStrategy();
+        ManaStrategy manaStrategy = new ConstantThreeManaStrategy();
         HeroStrategy findusHeroStrategy = new thaiChefHeroStrategy();
         HeroStrategy peddersenHeroStrategy = new danishChefHeroStrategy();
         HashMap<Player,HeroStrategy> heroStrategyMap = new HashMap<>();
         heroStrategyMap.put(Player.FINDUS,findusHeroStrategy);
         heroStrategyMap.put(Player.PEDDERSEN,peddersenHeroStrategy);
-        DeckBuildingStrategy deckBuildingStrategy = new alphaDeckBuildingStrategy();
+        DeckBuildingStrategy deckBuildingStrategy = new SpanishDeckBuildingStrategy();
         game = new StandardGame(winningStrategy,manaStrategy, heroStrategyMap, deckBuildingStrategy);
     }
 
