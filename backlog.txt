@@ -1,2 +1,8 @@
 Clean code for DishDeckBuildingStrategy - remove duplicate code
+
 Clean code for StandardGame
+    - Refactor the constructor
+    - Refactor attackCard method
+    - Refactor attackHero method
+    - Refactor usePower method
+    -

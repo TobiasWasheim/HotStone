@@ -243,27 +243,10 @@ public class StandardGame implements Game {
     if (! isAttackCardAllowed(playerAttacking, attackingCard, defendingCard)) {
       return attackCardStatus(playerAttacking, attackingCard, defendingCard);
     }
+    executeAttackOnCard(attackingCard, defendingCard);
+    deactivateCard(attackingCard);
     
-
-    // Get field of attacking and defending player
-    ArrayList<Card> attackingField = fieldMap.get(playerAttacking);
-    ArrayList<Card> defendingField = fieldMap.get(defendingCard.getOwner());
-
-    // Get attacking and defending card
-    StandardCard attStCard = (StandardCard) attackingCard;
-    StandardCard defStCard = (StandardCard) defendingCard;
-
-    // Adjust health of cards
-    defStCard.adjustHealth(-attackingCard.getAttack());
-    attStCard.adjustHealth(-defendingCard.getAttack());
-    
-    // Make attacking card inactive
-    attStCard.inactive();
-
-
-    // possibly remove from field
-    if (defStCard.getHealth() <= 0) {defendingField.remove(defendingCard);}
-    if (attStCard.getHealth() <= 0) {attackingField.remove(attackingCard);}
+    updateField();
     
     
     return Status.OK;
@@ -311,8 +294,31 @@ public class StandardGame implements Game {
 
   // Helper methods ----------------------------------------------------------------
   
-  private void executeAttackOnCards() {
+  private void executeAttackOnCard(Card attackingCard, Card defendingCard) {
+    adjustHealthOf(defendingCard, -attackingCard.getAttack());
+    adjustHealthOf(attackingCard, -defendingCard.getAttack());
+
   }
+
+  private void adjustHealthOf(Card card, int amount) {
+    StandardCard stdCard = (StandardCard) card;
+    stdCard.adjustHealth(amount);
+  }
+
+  private void deactivateCard(Card card) {
+    StandardCard stdCard = (StandardCard) card;
+    stdCard.inactive();
+  }
+
+  private void updateField() {
+    for (Player p : Player.values()) {
+      ArrayList<Card> field = (ArrayList<Card>) getField(p);
+      for (Card card : field) {
+        if (card.getHealth() <= 0) {field.remove(card);}
+      }
+    }
+  }
+
 
   private void executeAttackOnHero() {
     
