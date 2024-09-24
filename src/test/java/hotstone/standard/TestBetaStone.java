@@ -16,9 +16,9 @@ import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
 import hotstone.variants.SpanishDeckBuildingStrategy;
-import hotstone.variants.babyHeroStrategy;
-import hotstone.variants.betaManaStrategy;
-import hotstone.variants.betaWinningStrategy;
+import hotstone.variants.BabyHeroStrategy;
+import hotstone.variants.LinearManaStrategy;
+import hotstone.variants.HealthZeroWinningStrategy;
 
 public class TestBetaStone {
     private StandardGame game;
@@ -26,10 +26,10 @@ public class TestBetaStone {
     /** Fixture for AlphaStone testing. */
     @BeforeEach
     public void setUp() {
-        WinningStrategy winningStrategy = new betaWinningStrategy();
-        ManaStrategy manaStrategy = new betaManaStrategy();
-        HeroStrategy findusHeroStrategy = new babyHeroStrategy();
-        HeroStrategy peddersenHeroStrategy = new babyHeroStrategy();
+        WinningStrategy winningStrategy = new HealthZeroWinningStrategy();
+        ManaStrategy manaStrategy = new LinearManaStrategy();
+        HeroStrategy findusHeroStrategy = new BabyHeroStrategy();
+        HeroStrategy peddersenHeroStrategy = new BabyHeroStrategy();
         HashMap<Player,HeroStrategy> heroStrategyMap = new HashMap<>();
         DeckBuildingStrategy deckBuildingStrategy = new SpanishDeckBuildingStrategy();
         heroStrategyMap.put(Player.FINDUS,findusHeroStrategy);

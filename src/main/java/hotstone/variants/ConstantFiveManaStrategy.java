@@ -3,7 +3,7 @@ package hotstone.variants;
 import hotstone.framework.Game;
 import hotstone.framework.ManaStrategy;
 
-public class deltaManaStrategy implements ManaStrategy{
+public class ConstantFiveManaStrategy implements ManaStrategy{
 
     @Override
     public int manaProduction(Game game) {

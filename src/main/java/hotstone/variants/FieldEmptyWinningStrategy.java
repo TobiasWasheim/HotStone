@@ -4,7 +4,7 @@ import hotstone.framework.Game;
 import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
 
-public class gammaWinningStrategy implements WinningStrategy{
+public class FieldEmptyWinningStrategy implements WinningStrategy{
 
     @Override
     public Player getWinner(Game game) {

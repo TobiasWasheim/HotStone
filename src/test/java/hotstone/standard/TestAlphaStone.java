@@ -49,8 +49,8 @@ import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
 import hotstone.variants.ConstantThreeManaStrategy;
 import hotstone.variants.SpanishDeckBuildingStrategy;
-import hotstone.variants.alphaWinningStrategy;
-import hotstone.variants.babyHeroStrategy;
+import hotstone.variants.FindusTurnFourWinningStrategy;
+import hotstone.variants.BabyHeroStrategy;
 
 /** Template for your own ongoing TDD process.
  * Fill it out until you have covered all
@@ -62,10 +62,10 @@ public class TestAlphaStone {
   /** Fixture for AlphaStone testing. */
   @BeforeEach
   public void setUp() {
-      WinningStrategy winningStrategy = new alphaWinningStrategy();
+      WinningStrategy winningStrategy = new FindusTurnFourWinningStrategy();
       ManaStrategy manaStrategy = new ConstantThreeManaStrategy();
-      HeroStrategy findusHeroStrategy = new babyHeroStrategy();
-      HeroStrategy peddersenHeroStrategy = new babyHeroStrategy();
+      HeroStrategy findusHeroStrategy = new BabyHeroStrategy();
+      HeroStrategy peddersenHeroStrategy = new BabyHeroStrategy();
       HashMap<Player,HeroStrategy> heroStrategyMap = new HashMap<>();
       DeckBuildingStrategy deckBuildingStrategy = new SpanishDeckBuildingStrategy();
 

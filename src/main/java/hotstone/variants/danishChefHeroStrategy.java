@@ -7,7 +7,7 @@ import hotstone.framework.Player;
 import hotstone.standard.GameConstants;
 import hotstone.standard.StandardGame;
 
-public class danishChefHeroStrategy implements HeroStrategy {
+public class DanishChefHeroStrategy implements HeroStrategy {
 
     @Override
     public String getType(Game game) {

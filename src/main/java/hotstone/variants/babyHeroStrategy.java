@@ -4,7 +4,7 @@ import hotstone.framework.Game;
 import hotstone.framework.HeroStrategy;
 import hotstone.standard.GameConstants;
 
-public class babyHeroStrategy implements HeroStrategy {
+public class BabyHeroStrategy implements HeroStrategy {
 
     @Override
     public String getType(Game game) {
