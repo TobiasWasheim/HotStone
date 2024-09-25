@@ -1,8 +1,3 @@
-Clean code for DishDeckBuildingStrategy - remove duplicate code
-
-Clean code for StandardGame
-    - Refactor the constructor
-    - Refactor attackCard method
-    - Refactor attackHero method
-    - Refactor usePower method
-    -
+Refactor usePower() in StandardGame
+Refactor DishDeckBuildingStrateg
+code tests for alphaStone that is not completed on testlist alphaStone

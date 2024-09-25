@@ -42,6 +42,7 @@ Field
 [OK] - Findus plays Tres and his next turn the card is active and attacks Peddersen's hero and looses 3 health.
 [OK] - Findus plays Tres and attacks Peddersen's hero in same turn, is not allowed
 [OK] - Peddersen cannot play Findus cards
+- Findus plays Tres and Uno. Tres is at field index 0 and Uno is at index 1
 
 Win condition 
 [OK] - When turn counter is at 8 (Findus turn on turn number 4) Findus wins game
