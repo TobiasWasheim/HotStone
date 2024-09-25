@@ -218,7 +218,7 @@ public class StandardGame implements Game {
 
     removeCardFromHand(who, card);
     changeAvailableManaFor(who, card);
-    addCardToField(who, card);
+    addCardToField(who, card, atIndex);
 
     return Status.OK;
   }
@@ -423,9 +423,9 @@ public class StandardGame implements Game {
     hero.setMana(hero.getMana()-card.getManaCost());
   }
 
-  private void addCardToField(Player who, Card card) {
+  private void addCardToField(Player who, Card card, int index) {
     ArrayList<Card> field = this.fieldMap.get(who);
-    field.add(0,card);
+    field.add(index,card);
   }
 
   private boolean isPlayCardAllowed(Player who, Card card) {

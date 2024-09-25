@@ -47,10 +47,10 @@ import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
-import hotstone.variants.ConstantThreeManaStrategy;
-import hotstone.variants.SpanishDeckBuildingStrategy;
-import hotstone.variants.FindusTurnFourWinningStrategy;
 import hotstone.variants.BabyHeroStrategy;
+import hotstone.variants.ConstantThreeManaStrategy;
+import hotstone.variants.FindusTurnFourWinningStrategy;
+import hotstone.variants.SpanishDeckBuildingStrategy;
 
 /** Template for your own ongoing TDD process.
  * Fill it out until you have covered all
@@ -470,26 +470,24 @@ public class TestAlphaStone {
   @Test
   public void whenPeddersenHitsZeroHealthFindusIsWinner(){
     // given a game where peddersens health is at 0 before turn 8
-    StandardHero peddersenHero = (StandardHero) game.getHero(Player.PEDDERSEN);
-    StandardHero findusHero = (StandardHero) game.getHero(Player.FINDUS);
-    peddersenHero.adjustHealth(-21);
+    StandardGame stdGame = (StandardGame) game;
+    stdGame.adjustHeroHealth(Player.PEDDERSEN, -21);
 
     // then winner should be findus
-    assertThat(peddersenHero.getHealth(), is(0));
-    assertThat(findusHero.getHealth(), is(21));
+    assertThat(stdGame.getHero(Player.PEDDERSEN).getHealth(), is(0));
+    assertThat(stdGame.getHero(Player.FINDUS).getHealth(), is(21));
     assertThat(game.getTurnNumber(), is(0));
     assertThat(game.getWinner(), is(Player.FINDUS));
-    
   }
 
   @Test
   public void whenFindusHitsZeroHealthPeddersenIsWinner(){
     // given a game where peddersens health is at 0 before turn 8
-    StandardHero findusHero = (StandardHero) game.getHero(Player.FINDUS);
-    findusHero.adjustHealth(-21);
+    StandardGame stdGame = (StandardGame) game;
+    stdGame.adjustHeroHealth(Player.FINDUS, -21);
 
     // then winner should be findus
-    assertThat(findusHero.getHealth(), is(0));
+    assertThat(game.getHero(Player.FINDUS).getHealth(), is(0));
     assertThat(game.getWinner(), is(Player.PEDDERSEN));
   }
 
