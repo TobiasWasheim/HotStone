@@ -1,0 +1,6 @@
+Winning Condition
+[OK] - If turn is 2 and Findus' and Peddersen's board is empty no winner is found
+[OK] - If turn is 4 and Findus' board is empty and Peddersen board has Uno Peddersen is winner
+[OK] - If turn is 5 and both players' board has Uno on field no winer is found
+[OK] - If turn is 7 and Peddersen's health is zero Findus is winner
+[OK] - If turn is 7 and Findus' board is empty and Peddersen has uno minion on field no winner is found
