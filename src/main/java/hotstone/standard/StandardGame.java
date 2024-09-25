@@ -246,8 +246,8 @@ public class StandardGame implements Game {
     executeAttackOnCard(attackingCard, defendingCard);
     deactivateCard(attackingCard);
     
-    updateField();
-    
+    updateCardInFieldFor(attackingCard);
+    updateCardInFieldFor(defendingCard);
     
     return Status.OK;
   }
@@ -310,14 +310,11 @@ public class StandardGame implements Game {
     stdCard.inactive();
   }
 
-  private void updateField() {
-    for (Player p : Player.values()) {
-      ArrayList<Card> field = (ArrayList<Card>) getField(p);
-      for (Card card : field) {
-        if (card.getHealth() <= 0) {field.remove(card);}
-      }
-    }
+  private void updateCardInFieldFor(Card card) {
+    ArrayList<Card> field = (ArrayList<Card>) getField(card.getOwner());
+    if (card.getHealth() <= 0) {field.remove(card);}
   }
+
 
 
   private void executeAttackOnHero() {
