@@ -240,9 +240,10 @@ public class StandardGame implements Game {
   public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
     // If if playerAttacking is owner of defendingCard, attack is not allowed
     
-    if (! isAttackCardAllowed(playerAttacking, attackingCard, defendingCard)) {
-      return attackCardStatus(playerAttacking, attackingCard, defendingCard);
-    }
+    Status status = attackCardStatus(playerAttacking, attackingCard, defendingCard);
+    if (status != Status.OK) {return status;}
+
+    
     executeAttackOnCard(attackingCard, defendingCard);
     deactivateCard(attackingCard);
     
@@ -255,16 +256,11 @@ public class StandardGame implements Game {
   // Use a card on the field of the current player in turn to attack the opposing players hero directly
   @Override
   public Status attackHero(Player playerAttacking, Card attackingCard) {
-    // check staus of attacking card and player
-    Status attStatus = this.attackStatus(playerAttacking, attackingCard);
 
-    if(!(attStatus.equals(Status.OK))) {return attStatus;}
+    Status status = attackHeroStatus(playerAttacking, attackingCard);
+    if( status != Status.OK) {return status;}
 
-    Player defendingPlayer = Player.computeOpponent(playerAttacking);
-
-    StandardHero hero = (StandardHero) this.getHero(defendingPlayer);
-
-    hero.adjustHealth(-1*attackingCard.getAttack());
+    executeAttackOnHero(attackingCard);
     return Status.OK;
   }
 
@@ -317,8 +313,11 @@ public class StandardGame implements Game {
 
 
 
-  private void executeAttackOnHero() {
-    
+  private void executeAttackOnHero(Card card) {
+    Player defendingPlayer = Player.computeOpponent(card.getOwner());
+    StandardHero defendingHero = (StandardHero) this.getHero(defendingPlayer);
+
+    defendingHero.adjustHealth(-1*card.getAttack());
   }
   
   
@@ -361,7 +360,7 @@ public class StandardGame implements Game {
   
   
   
-  private Status attackStatus(Player playerAttacking, Card attackingCard) {
+  private Status attackHeroStatus(Player playerAttacking, Card attackingCard) {
     // If attacking card not is active return status attack not allowed
     if (!(attackingCard.isActive())) {
       return Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION;
@@ -449,4 +448,6 @@ public class StandardGame implements Game {
     private boolean isPlayCardAllowed(Player who, Card card) {
         return playCardStatus(who, card) == Status.OK;
     }
+
+
 }
