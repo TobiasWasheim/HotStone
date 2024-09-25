@@ -238,7 +238,6 @@ public class StandardGame implements Game {
   // Use a card on the field of the current player in turn to attack a card on the opposing players field
   @Override
   public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
-    // If if playerAttacking is owner of defendingCard, attack is not allowed
     
     Status status = attackCardStatus(playerAttacking, attackingCard, defendingCard);
     if (status != Status.OK) {return status;}
@@ -261,6 +260,8 @@ public class StandardGame implements Game {
     if( status != Status.OK) {return status;}
 
     executeAttackOnHero(attackingCard);
+    deactivateCard(attackingCard);
+
     return Status.OK;
   }
 
