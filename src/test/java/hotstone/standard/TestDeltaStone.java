@@ -15,10 +15,10 @@ import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
-import hotstone.variants.DishDeckBuildingStrategy;
-import hotstone.variants.FindusTurnFourWinningStrategy;
 import hotstone.variants.BabyHeroStrategy;
 import hotstone.variants.ConstantFiveManaStrategy;
+import hotstone.variants.DishDeckBuildingStrategy;
+import hotstone.variants.FindusTurnFourWinningStrategy;
 
 
 public class TestDeltaStone {

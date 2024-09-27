@@ -1,2 +1,0 @@
-Clean code for DishDeckBuildingStrategy - remove duplicate code
-Clean code for StandardGame

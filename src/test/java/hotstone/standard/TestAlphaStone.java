@@ -47,10 +47,10 @@ import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
-import hotstone.variants.ConstantThreeManaStrategy;
-import hotstone.variants.SpanishDeckBuildingStrategy;
-import hotstone.variants.FindusTurnFourWinningStrategy;
 import hotstone.variants.BabyHeroStrategy;
+import hotstone.variants.ConstantThreeManaStrategy;
+import hotstone.variants.FindusTurnFourWinningStrategy;
+import hotstone.variants.SpanishDeckBuildingStrategy;
 
 /** Template for your own ongoing TDD process.
  * Fill it out until you have covered all
@@ -443,6 +443,51 @@ public class TestAlphaStone {
     assertThat(tres.getHealth(), is(3));
   }
 
+ @Test
+ public void  findusUnoCannotAttackHeroTwiceInOneTurn(){
+  // Given a game where findus plays uno
+  Card card = game.getCardInHand(Player.FINDUS, 2);
+  game.playCard(Player.FINDUS, card, 0);
+  // On his next turn he attacks Peddersens hero
+  TestHelper.advanceGameNRounds(game, 1);
+  game.attackHero(Player.FINDUS, card);
+  // Attacking the second time should not be allowed
+  assertThat(game.attackHero(Player.FINDUS, card),is(Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION));
+ }
+
+ @Test
+ public void  findusUnoCannotAttackHeroAndAttackCardInSameTurn(){
+  // Given a game where findus plays uno and peddersen plays Dos
+  Card uno = game.getCardInHand(Player.FINDUS, 2);
+  game.playCard(Player.FINDUS, uno, 0);
+  game.endTurn();
+  Card dos = game.getCardInHand(Player.PEDDERSEN, 3);
+  game.playCard(Player.PEDDERSEN, dos, 0);
+
+  // On his next turn he attacks Peddersens hero
+  game.endTurn();
+  game.attackHero(Player.FINDUS, uno);
+
+  // Attacking a card should then not be allowed
+  assertThat(game.attackCard(Player.FINDUS, uno, dos),is(Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION));
+ }
+
+ @Test
+ public void findusPlaysTresAtIndexZeroAndUnoAtIndexOne(){
+  //given a game where findus plays tres at index 0
+  Card tres = game.getCardInHand(Player.FINDUS, 0);
+  game.playCard(Player.FINDUS, tres, 0);
+
+  // when he plays uno at index 1
+  TestHelper.advanceGameNRounds(game, 1);
+  Card uno = game.getCardInHand(Player.FINDUS, 2);
+  game.playCard(Player.FINDUS, uno, 1);
+
+  // then uno should be at index 1 in field, and tres at index 0
+  assertThat(game.getCardInField(Player.FINDUS, 1).getName(),is(GameConstants.UNO_CARD));
+  assertThat(game.getCardInField(Player.FINDUS, 0).getName(),is(GameConstants.TRES_CARD));
+ }
+
   // Win condition
   @Test
   public void findusWinsWhenTurnNumberEight() {
@@ -470,26 +515,24 @@ public class TestAlphaStone {
   @Test
   public void whenPeddersenHitsZeroHealthFindusIsWinner(){
     // given a game where peddersens health is at 0 before turn 8
-    StandardHero peddersenHero = (StandardHero) game.getHero(Player.PEDDERSEN);
-    StandardHero findusHero = (StandardHero) game.getHero(Player.FINDUS);
-    peddersenHero.adjustHealth(-21);
+    StandardGame stdGame = (StandardGame) game;
+    stdGame.adjustHeroHealth(Player.PEDDERSEN, -21);
 
     // then winner should be findus
-    assertThat(peddersenHero.getHealth(), is(0));
-    assertThat(findusHero.getHealth(), is(21));
+    assertThat(stdGame.getHero(Player.PEDDERSEN).getHealth(), is(0));
+    assertThat(stdGame.getHero(Player.FINDUS).getHealth(), is(21));
     assertThat(game.getTurnNumber(), is(0));
     assertThat(game.getWinner(), is(Player.FINDUS));
-    
   }
 
   @Test
   public void whenFindusHitsZeroHealthPeddersenIsWinner(){
     // given a game where peddersens health is at 0 before turn 8
-    StandardHero findusHero = (StandardHero) game.getHero(Player.FINDUS);
-    findusHero.adjustHealth(-21);
+    StandardGame stdGame = (StandardGame) game;
+    stdGame.adjustHeroHealth(Player.FINDUS, -21);
 
     // then winner should be findus
-    assertThat(findusHero.getHealth(), is(0));
+    assertThat(game.getHero(Player.FINDUS).getHealth(), is(0));
     assertThat(game.getWinner(), is(Player.PEDDERSEN));
   }
 

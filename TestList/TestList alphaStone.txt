@@ -34,12 +34,15 @@ Field
 [OK] - Findus plays card Uno and tries to attack in the same turn, but returns Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION
 [OK] - Given Peddersen has played Uno, and Findus has played Tres, When Peddersen attacks Tres with Uno, Then Tres and Uno does not loose health 
 [OK] - Card cannot attack twice in same turn.
+[OK] - Card cannot attack hero and then attack hero again
+[OK]- Card cannot attack hero and then attack Peddersen card
 [OK] - Findus cannot attack his own minion
 [OK] - Findus cannot attack outside his own turn
 [OK] - Findus cannot attack using peddersens minion (card on field)
 [OK] - Findus plays Tres and his next turn the card is active and attacks Peddersen's hero and looses 3 health.
 [OK] - Findus plays Tres and attacks Peddersen's hero in same turn, is not allowed
 [OK] - Peddersen cannot play Findus cards
+[OK]- Findus plays Tres and Uno. Tres is at field index 0 and Uno is at index 1
 
 Win condition 
 [OK] - When turn counter is at 8 (Findus turn on turn number 4) Findus wins game

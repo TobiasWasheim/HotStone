@@ -29,6 +29,9 @@ import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.framework.WinningStrategy;
+import static hotstone.standard.StandardHero.powerAbilityActivation.ACTIVE;
+import static hotstone.standard.StandardHero.powerAbilityActivation.INACTIVE;
+
 /** This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
  * of the game interface.
@@ -58,7 +61,7 @@ import hotstone.framework.WinningStrategy;
 public class StandardGame implements Game {
   
   // Player turn 
-  private int turnNumber;
+  private int turnNumber = 0;
   
   // Decks of Findus and Peddersen
   private HashMap<Player,ArrayList<Card>> deckMap;
@@ -72,6 +75,7 @@ public class StandardGame implements Game {
   // Heroes of Findus and Peddersen
   private HashMap<Player,Hero> heroMap;
 
+  //Strategies
   private WinningStrategy winningStrategy;
   private ManaStrategy manaStrategy;
   private HashMap<Player,HeroStrategy> heroStrategyMap;
@@ -79,16 +83,13 @@ public class StandardGame implements Game {
 
 
   public StandardGame(WinningStrategy winningStrategy, ManaStrategy manaStrategy, 
-                              HashMap<Player,HeroStrategy> heroStrategyMap, DeckBuildingStrategy deckgBuildingStrategy) {
-    // Turn number
-    this.turnNumber = 0;
+                              HashMap<Player,HeroStrategy> heroStrategyMap, DeckBuildingStrategy deckBuildingStrategy) {
 
     // Strategy
     this.winningStrategy = winningStrategy;
     this.manaStrategy = manaStrategy;
     this.heroStrategyMap = heroStrategyMap;
-    this.deckBuildingStrategy = deckgBuildingStrategy;
-
+    this.deckBuildingStrategy = deckBuildingStrategy;
 
     // Peddersen and Findus initial deck at game start (7 cards)
     this.deckMap = new HashMap<>();
@@ -96,38 +97,30 @@ public class StandardGame implements Game {
     this.fieldMap = new HashMap<>();
     this.heroMap = new HashMap<>();
 
+
     for (Player p : Player.values()) {
         // Add Player -> Hand
         this.handMap.put(p,new ArrayList<>());
 
         //Add Player -> Deck
+        ArrayList<Card> deck = buildDeckFor(p);
         this.deckMap.put(p,buildDeckFor(p));
-
-
 
         // Add Player -> Field
         this.fieldMap.put(p,new ArrayList<>());
-
-        // Make Deck with seven cards
-        ArrayList<Card> deck = deckMap.get(p);
-
-        //Give both players first three cards
-        ArrayList<Card> hand = handMap.get(p);
-        for (int i = 0; i < 3; i++) {
-          hand.add(0,deck.get(0));
-          deck.remove(0);
-        }
 
         // Give both players a hero
         String heroStrategyType = heroStrategyMap.get(p).getType();
         String heroStrategyDescription = heroStrategyMap.get(p).getEffectDescription();
         heroMap.put(p, new StandardHero(p, heroStrategyType, heroStrategyDescription));
-
-        int mana = this.manaStrategy.manaProduction(getTurnNumber());
         
-        StandardHero hero = (StandardHero) heroMap.get(p);
-        hero.setMana(mana);
-
+        
+        //Give both players first three cards
+        for (int i = 0; i < 3; i++) {
+          drawCardFor(p);
+        }
+        //Give starting mana
+        resetManaFor(p);
       }
     }
 
@@ -216,8 +209,8 @@ public class StandardGame implements Game {
     activateCardsInFieldFor(getPlayerInTurn());
     drawCardFor(getPlayerInTurn());
 
-    resetHeroPower();
-    resetMana();
+    resetHeroPowerFor(getPlayerInTurn());
+    resetManaFor(getPlayerInTurn());
   }
 
   // Plays a card from the hand of the player "who" onto the field
@@ -228,7 +221,7 @@ public class StandardGame implements Game {
 
     removeCardFromHand(who, card);
     changeAvailableManaFor(who, card);
-    addCardToField(who, card);
+    addCardToField(who, card, atIndex);
 
     return Status.OK;
   }
@@ -238,67 +231,42 @@ public class StandardGame implements Game {
   // Use a card on the field of the current player in turn to attack a card on the opposing players field
   @Override
   public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
-    // If if playerAttacking is owner of defendingCard, attack is not allowed
     
-    if (! isAttackCardAllowed(playerAttacking, attackingCard, defendingCard)) {
-      return attackCardStatus(playerAttacking, attackingCard, defendingCard);
-    }
+    Status status = attackCardStatus(playerAttacking, attackingCard, defendingCard);
+    if (status != Status.OK) {return status;}
+
     
-
-    // Get field of attacking and defending player
-    ArrayList<Card> attackingField = fieldMap.get(playerAttacking);
-    ArrayList<Card> defendingField = fieldMap.get(defendingCard.getOwner());
-
-    // Get attacking and defending card
-    StandardCard attStCard = (StandardCard) attackingCard;
-    StandardCard defStCard = (StandardCard) defendingCard;
-
-    // Adjust health of cards
-    defStCard.adjustHealth(-attackingCard.getAttack());
-    attStCard.adjustHealth(-defendingCard.getAttack());
+    executeAttackOnCard(attackingCard, defendingCard);
+    deactivateCard(attackingCard);
     
-    // Make attacking card inactive
-    attStCard.inactive();
-
-
-    // possibly remove from field
-    if (defStCard.getHealth() <= 0) {defendingField.remove(defendingCard);}
-    if (attStCard.getHealth() <= 0) {attackingField.remove(attackingCard);}
+    updateCardInFieldFor(attackingCard);
+    updateCardInFieldFor(defendingCard);
+    
     return Status.OK;
   }
 
   // Use a card on the field of the current player in turn to attack the opposing players hero directly
   @Override
   public Status attackHero(Player playerAttacking, Card attackingCard) {
-    // check staus of attacking card and player
-    Status attStatus = this.attackStatus(playerAttacking, attackingCard);
 
-    if(!(attStatus.equals(Status.OK))) {return attStatus;}
+    Status status = attackHeroStatus(playerAttacking, attackingCard);
+    if( status != Status.OK) {return status;}
 
-    Player defendingPlayer = Player.computeOpponent(playerAttacking);
+    executeAttackOnHero(attackingCard);
+    deactivateCard(attackingCard);
 
-    StandardHero hero = (StandardHero) this.getHero(defendingPlayer);
-
-    hero.adjustHealth(-1*attackingCard.getAttack());
     return Status.OK;
   }
 
   // Use the Hero Power of the player "who"
   @Override
   public Status usePower(Player who) {
-    StandardHero hero = (StandardHero) this.getHero(who);
     
-    // if hero can use use power let it spend two mana and return Status.ok
-    if (hero.canUsePower()) {
-      hero.spendMana(GameConstants.HERO_POWER_COST);
-      hero.setPowerAbility(false);
-
-      HeroStrategy heroStrategy = heroStrategyMap.get(who);
-      heroStrategy.usePower(this);
-
-      return Status.OK;
-    } 
-    return Status.POWER_USE_NOT_ALLOWED_TWICE_PR_ROUND;
+    Status status = usePowerStatus(who);
+    if (status != Status.OK) {return status;}
+ 
+    executeUsePower(who);
+    return Status.OK;
   }
 
   public void adjustHeroHealth(Player who, int amount) {
@@ -308,6 +276,57 @@ public class StandardGame implements Game {
 
 
   // Helper methods ----------------------------------------------------------------
+  
+    private void executeUsePower(Player who) {
+      StandardHero hero = (StandardHero) this.getHero(who);
+      HeroStrategy heroStrategy = heroStrategyMap.get(who);
+      
+      hero.spendMana(GameConstants.HERO_POWER_COST);
+      hero.setPowerAbility(INACTIVE);
+      heroStrategy.usePower(this);
+    }
+
+  private Status usePowerStatus(Player who) {
+    StandardHero hero = (StandardHero) this.getHero(who);
+
+    if (! who.equals(getPlayerInTurn())) {return Status.NOT_PLAYER_IN_TURN;}
+
+    if (! hero.canUsePower()) {return Status.POWER_USE_NOT_ALLOWED_TWICE_PR_ROUND;}
+
+    return Status.OK;
+  }
+
+  private void executeAttackOnCard(Card attackingCard, Card defendingCard) {
+    adjustHealthOf(defendingCard, -attackingCard.getAttack());
+    adjustHealthOf(attackingCard, -defendingCard.getAttack());
+
+  }
+
+  private void adjustHealthOf(Card card, int amount) {
+    StandardCard stdCard = (StandardCard) card;
+    stdCard.adjustHealth(amount);
+  }
+
+  private void deactivateCard(Card card) {
+    StandardCard stdCard = (StandardCard) card;
+    stdCard.inactive();
+  }
+
+  private void updateCardInFieldFor(Card card) {
+    ArrayList<Card> field = (ArrayList<Card>) getField(card.getOwner());
+    if (card.getHealth() <= 0) {field.remove(card);}
+  }
+
+
+
+  private void executeAttackOnHero(Card card) {
+    Player defendingPlayer = Player.computeOpponent(card.getOwner());
+    StandardHero defendingHero = (StandardHero) this.getHero(defendingPlayer);
+
+    defendingHero.adjustHealth(-1*card.getAttack());
+  }
+  
+  
   private ArrayList<Card> buildDeckFor(Player who) {
     return this.deckBuildingStrategy.buildDeck(this, who);
   }
@@ -337,17 +356,12 @@ public class StandardGame implements Game {
     //If playerAttacking is not owner of attackingCard, attack is not allowed
     if(!(attackingCard.getOwner().equals(playerAttacking))) {return Status.NOT_OWNER;}
 
-  
-    return Status.OK;
-  }
 
-  private boolean isAttackCardAllowed(Player attackingPlayer, Card attackingCard, Card defendingCard) {
-    return attackCardStatus(attackingPlayer, attackingCard, defendingCard) == Status.OK;
-  }
+    return Status.OK;
+  }  
+
   
-  
-  
-  private Status attackStatus(Player playerAttacking, Card attackingCard) {
+  private Status attackHeroStatus(Player playerAttacking, Card attackingCard) {
     // If attacking card not is active return status attack not allowed
     if (!(attackingCard.isActive())) {
       return Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION;
@@ -361,9 +375,6 @@ public class StandardGame implements Game {
 
     return Status.OK;
   }
-
-
-
 
 
   // Helper methods for endturn() 
@@ -391,50 +402,48 @@ public class StandardGame implements Game {
     }
   }
 
-    private void increaseTurnNumberBy(int value) {
-        this.turnNumber += value;
-    }
+  private void increaseTurnNumberBy(int value) {
+      this.turnNumber += value;
+  }
 
-    private void resetHeroPower() {
-        Player player = getPlayerInTurn();
-        StandardHero hero = (StandardHero) getHero(player);
-        hero.setPowerAbility(true);
-    }
+  private void resetHeroPowerFor(Player who) {
+      StandardHero hero = (StandardHero) getHero(who);
+      hero.setPowerAbility(ACTIVE);
+  }
 
-    private void resetMana() {
-    Player player = getPlayerInTurn();
-    StandardHero hero = (StandardHero) getHero(player);
+  private void resetManaFor(Player who) {
+    StandardHero hero = (StandardHero) getHero(who);
     int mana = this.manaStrategy.manaProduction(getTurnNumber());
     hero.setMana(mana);
-    }
+  }
 
-    private Status playCardStatus(Player who, Card card) {
-      //Check owner of card
-      if (who != card.getOwner()) {return Status.NOT_OWNER;}
+  private Status playCardStatus(Player who, Card card) {
+    //Check owner of card
+    if (who != card.getOwner()) {return Status.NOT_OWNER;}
 
-      // Check if mana cost is too high
-      if (card.getManaCost() > getHero(who).getMana()) {return Status.NOT_ENOUGH_MANA;}
-        
-      return Status.OK;
-    }
+    // Check if mana cost is too high
+    if (card.getManaCost() > getHero(who).getMana()) {return Status.NOT_ENOUGH_MANA;}
+      
+    return Status.OK;
+  }
 
-    private void removeCardFromHand(Player who, Card card) {
-      ArrayList<Card> hand = handMap.get(who);
-      hand.remove(card);
-    }
+  private void removeCardFromHand(Player who, Card card) {
+    ArrayList<Card> hand = handMap.get(who);
+    hand.remove(card);
+  }
 
-    private void changeAvailableManaFor(Player who, Card card) {
-      StandardHero hero = (StandardHero) getHero(who);
+  private void changeAvailableManaFor(Player who, Card card) {
+    StandardHero hero = (StandardHero) getHero(who);
 
-      hero.setMana(hero.getMana()-card.getManaCost());
-    }
+    hero.setMana(hero.getMana()-card.getManaCost());
+  }
 
-    private void addCardToField(Player who, Card card) {
-      ArrayList<Card> field = this.fieldMap.get(who);
-      field.add(0,card);
-    }
+  private void addCardToField(Player who, Card card, int index) {
+    ArrayList<Card> field = this.fieldMap.get(who);
+    field.add(index,card);
+  }
 
-    private boolean isPlayCardAllowed(Player who, Card card) {
-        return playCardStatus(who, card) == Status.OK;
-    }
+  private boolean isPlayCardAllowed(Player who, Card card) {
+      return playCardStatus(who, card) == Status.OK;
+  }
 }
