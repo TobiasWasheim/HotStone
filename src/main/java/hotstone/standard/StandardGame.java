@@ -261,19 +261,12 @@ public class StandardGame implements Game {
   // Use the Hero Power of the player "who"
   @Override
   public Status usePower(Player who) {
-    StandardHero hero = (StandardHero) this.getHero(who);
     
-    // if hero can use use power let it spend two mana and return Status.ok
-    if (hero.canUsePower()) {
-      hero.spendMana(GameConstants.HERO_POWER_COST);
-      hero.setPowerAbility(INACTIVE);
-
-      HeroStrategy heroStrategy = heroStrategyMap.get(who);
-      heroStrategy.usePower(this);
-
-      return Status.OK;
-    } 
-    return Status.POWER_USE_NOT_ALLOWED_TWICE_PR_ROUND;
+    Status status = usePowerStatus(who);
+    if (status != Status.OK) {return status;}
+ 
+    executeUsePower(who);
+    return Status.OK;
   }
 
   public void adjustHeroHealth(Player who, int amount) {
@@ -284,6 +277,25 @@ public class StandardGame implements Game {
 
   // Helper methods ----------------------------------------------------------------
   
+    private void executeUsePower(Player who) {
+      StandardHero hero = (StandardHero) this.getHero(who);
+      HeroStrategy heroStrategy = heroStrategyMap.get(who);
+      
+      hero.spendMana(GameConstants.HERO_POWER_COST);
+      hero.setPowerAbility(INACTIVE);
+      heroStrategy.usePower(this);
+    }
+
+  private Status usePowerStatus(Player who) {
+    StandardHero hero = (StandardHero) this.getHero(who);
+
+    if (! who.equals(getPlayerInTurn())) {return Status.NOT_PLAYER_IN_TURN;}
+
+    if (! hero.canUsePower()) {return Status.POWER_USE_NOT_ALLOWED_TWICE_PR_ROUND;}
+
+    return Status.OK;
+  }
+
   private void executeAttackOnCard(Card attackingCard, Card defendingCard) {
     adjustHealthOf(defendingCard, -attackingCard.getAttack());
     adjustHealthOf(attackingCard, -defendingCard.getAttack());
@@ -434,6 +446,4 @@ public class StandardGame implements Game {
   private boolean isPlayCardAllowed(Player who, Card card) {
       return playCardStatus(who, card) == Status.OK;
   }
-
-
 }
