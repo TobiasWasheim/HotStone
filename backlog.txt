@@ -1,3 +1,1 @@
 Refactor usePower() in StandardGame
-Refactor DishDeckBuildingStrateg
-code tests for alphaStone that is not completed on testlist alphaStone

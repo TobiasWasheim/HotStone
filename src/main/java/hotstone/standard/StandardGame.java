@@ -397,9 +397,9 @@ public class StandardGame implements Game {
   }
 
   private void resetManaFor(Player who) {
-  StandardHero hero = (StandardHero) getHero(who);
-  int mana = this.manaStrategy.manaProduction(getTurnNumber());
-  hero.setMana(mana);
+    StandardHero hero = (StandardHero) getHero(who);
+    int mana = this.manaStrategy.manaProduction(getTurnNumber());
+    hero.setMana(mana);
   }
 
   private Status playCardStatus(Player who, Card card) {
