@@ -5,6 +5,8 @@ import hotstone.framework.Player;
 
 public class StandardHero implements Hero {
 
+    public enum powerAbilityActivation {ACTIVE, INACTIVE};
+
     private int mana = 3; // sets default mana to 3
     private int health = GameConstants.HERO_MAX_HEALTH; // sets default hero health
     private boolean powerAbility = true; // sets default ability of hero to use power to true
@@ -69,7 +71,10 @@ public class StandardHero implements Hero {
     }
     
     // Setter method - sets power ability to true or false
-    public void setPowerAbility(boolean status) {
-        this.powerAbility = status;
+    public void setPowerAbility(Enum status) {
+        
+        if (status == powerAbilityActivation.ACTIVE) {this.powerAbility = true;}
+
+        else if (status == powerAbilityActivation.INACTIVE) {this.powerAbility = false;}
     }
 }

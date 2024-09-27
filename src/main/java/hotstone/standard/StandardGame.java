@@ -29,6 +29,9 @@ import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.framework.WinningStrategy;
+import static hotstone.standard.StandardHero.powerAbilityActivation.ACTIVE;
+import static hotstone.standard.StandardHero.powerAbilityActivation.INACTIVE;
+
 /** This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
  * of the game interface.
@@ -263,7 +266,7 @@ public class StandardGame implements Game {
     // if hero can use use power let it spend two mana and return Status.ok
     if (hero.canUsePower()) {
       hero.spendMana(GameConstants.HERO_POWER_COST);
-      hero.setPowerAbility(false);
+      hero.setPowerAbility(INACTIVE);
 
       HeroStrategy heroStrategy = heroStrategyMap.get(who);
       heroStrategy.usePower(this);
@@ -393,7 +396,7 @@ public class StandardGame implements Game {
 
   private void resetHeroPowerFor(Player who) {
       StandardHero hero = (StandardHero) getHero(who);
-      hero.setPowerAbility(true);
+      hero.setPowerAbility(ACTIVE);
   }
 
   private void resetManaFor(Player who) {
