@@ -443,6 +443,51 @@ public class TestAlphaStone {
     assertThat(tres.getHealth(), is(3));
   }
 
+ @Test
+ public void  findusUnoCannotAttackHeroTwiceInOneTurn(){
+  // Given a game where findus plays uno
+  Card card = game.getCardInHand(Player.FINDUS, 2);
+  game.playCard(Player.FINDUS, card, 0);
+  // On his next turn he attacks Peddersens hero
+  TestHelper.advanceGameNRounds(game, 1);
+  game.attackHero(Player.FINDUS, card);
+  // Attacking the second time should not be allowed
+  assertThat(game.attackHero(Player.FINDUS, card),is(Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION));
+ }
+
+ @Test
+ public void  findusUnoCannotAttackHeroAndAttackCardInSameTurn(){
+  // Given a game where findus plays uno and peddersen plays Dos
+  Card uno = game.getCardInHand(Player.FINDUS, 2);
+  game.playCard(Player.FINDUS, uno, 0);
+  game.endTurn();
+  Card dos = game.getCardInHand(Player.PEDDERSEN, 3);
+  game.playCard(Player.PEDDERSEN, dos, 0);
+
+  // On his next turn he attacks Peddersens hero
+  game.endTurn();
+  game.attackHero(Player.FINDUS, uno);
+
+  // Attacking a card should then not be allowed
+  assertThat(game.attackCard(Player.FINDUS, uno, dos),is(Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION));
+ }
+
+ @Test
+ public void findusPlaysTresAtIndexZeroAndUnoAtIndexOne(){
+  //given a game where findus plays tres at index 0
+  Card tres = game.getCardInHand(Player.FINDUS, 0);
+  game.playCard(Player.FINDUS, tres, 0);
+
+  // when he plays uno at index 1
+  TestHelper.advanceGameNRounds(game, 1);
+  Card uno = game.getCardInHand(Player.FINDUS, 2);
+  game.playCard(Player.FINDUS, uno, 1);
+
+  // then uno should be at index 1 in field, and tres at index 0
+  assertThat(game.getCardInField(Player.FINDUS, 1).getName(),is(GameConstants.UNO_CARD));
+  assertThat(game.getCardInField(Player.FINDUS, 0).getName(),is(GameConstants.TRES_CARD));
+ }
+
   // Win condition
   @Test
   public void findusWinsWhenTurnNumberEight() {
