@@ -232,15 +232,10 @@ public class StandardGame implements Game {
   @Override
   public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
     
-    Status status = attackCardStatus(playerAttacking, attackingCard, defendingCard);
-    if (status != Status.OK) {return status;}
-
+    Status attackAllowed = attackCardStatus(playerAttacking, attackingCard, defendingCard);
+    if (attackAllowed != Status.OK) {return attackAllowed;}
     
     executeAttackOnCard(attackingCard, defendingCard);
-    deactivateCard(attackingCard);
-    
-    updateCardInFieldFor(attackingCard);
-    updateCardInFieldFor(defendingCard);
     
     return Status.OK;
   }
@@ -249,8 +244,8 @@ public class StandardGame implements Game {
   @Override
   public Status attackHero(Player playerAttacking, Card attackingCard) {
 
-    Status status = attackHeroStatus(playerAttacking, attackingCard);
-    if( status != Status.OK) {return status;}
+    Status attackAllowed = attackHeroStatus(playerAttacking, attackingCard);
+    if( attackAllowed != Status.OK) {return attackAllowed;}
 
     executeAttackOnHero(attackingCard);
     deactivateCard(attackingCard);
@@ -300,6 +295,10 @@ public class StandardGame implements Game {
     adjustHealthOf(defendingCard, -attackingCard.getAttack());
     adjustHealthOf(attackingCard, -defendingCard.getAttack());
 
+    deactivateCard(attackingCard);
+    
+    removeCardFromFieldIfDead(attackingCard);
+    removeCardFromFieldIfDead(defendingCard);
   }
 
   private void adjustHealthOf(Card card, int amount) {
@@ -312,7 +311,7 @@ public class StandardGame implements Game {
     stdCard.inactive();
   }
 
-  private void updateCardInFieldFor(Card card) {
+  private void removeCardFromFieldIfDead(Card card) {
     ArrayList<Card> field = (ArrayList<Card>) getField(card.getOwner());
     if (card.getHealth() <= 0) {field.remove(card);}
   }
@@ -362,7 +361,7 @@ public class StandardGame implements Game {
 
   
   private Status attackHeroStatus(Player playerAttacking, Card attackingCard) {
-    // If attacking card not is active return status attack not allowed
+    // If attacking card not is active return attackAllowed attack not allowed
     if (!(attackingCard.isActive())) {
       return Status.ATTACK_NOT_ALLOWED_FOR_NON_ACTIVE_MINION;
     }

@@ -71,10 +71,10 @@ public class StandardHero implements Hero {
     }
     
     // Setter method - sets power ability to true or false
-    public void setPowerAbility(Enum status) {
+    public void setPowerAbility(powerAbilityActivation AbilityStatus) {
         
-        if (status == powerAbilityActivation.ACTIVE) {this.powerAbility = true;}
+        if (AbilityStatus == powerAbilityActivation.ACTIVE) {this.powerAbility = true;}
 
-        else if (status == powerAbilityActivation.INACTIVE) {this.powerAbility = false;}
+        else if (AbilityStatus == powerAbilityActivation.INACTIVE) {this.powerAbility = false;}
     }
 }
