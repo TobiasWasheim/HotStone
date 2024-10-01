@@ -23,7 +23,7 @@ import hotstone.variants.SpanishDeckBuildingStrategy;
 public class TestBetaStone {
     private StandardGame game;
 
-    /** Fixture for AlphaStone testing. */
+    /** Fixture for BetaStone testing. */
     @BeforeEach
     public void setUp() {
         WinningStrategy winningStrategy = new HealthZeroWinningStrategy();

@@ -25,7 +25,7 @@ import hotstone.variants.SpanishDeckBuildingStrategy;
 public class TestZetaStone {
     private StandardGame game;
 
-    /** Fixture for AlphaStone testing. */
+    /** Fixture for ZetaStone testing. */
     @BeforeEach
     public void setUp() {
         WinningStrategy healthWinningStrategy = new HealthZeroWinningStrategy();

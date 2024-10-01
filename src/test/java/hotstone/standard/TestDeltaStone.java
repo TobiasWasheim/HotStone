@@ -25,6 +25,7 @@ public class TestDeltaStone {
 
     private StandardGame game;
 
+    // Fixture for DeltaStone testing
     @BeforeEach
     public void setUp() {
       WinningStrategy winningStrategy = new FindusTurnFourWinningStrategy();

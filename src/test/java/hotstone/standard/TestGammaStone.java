@@ -17,15 +17,15 @@ import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
 import hotstone.variants.ConstantThreeManaStrategy;
-import hotstone.variants.SpanishDeckBuildingStrategy;
 import hotstone.variants.DanishChefHeroStrategy;
 import hotstone.variants.FieldEmptyWinningStrategy;
+import hotstone.variants.SpanishDeckBuildingStrategy;
 import hotstone.variants.ThaiChefHeroStrategy;
 
 public class TestGammaStone {
     private StandardGame game;
 
-    /** Fixture for AlphaStone testing. */
+    /** Fixture for GammaStone testing. */
     @BeforeEach
     public void setUp() {
         WinningStrategy winningStrategy = new FieldEmptyWinningStrategy();
