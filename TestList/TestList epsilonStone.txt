@@ -3,7 +3,6 @@ Hero
 -[OK] Peddersen is Italian Chef
 -[OK] FrenchChef's description of heropower is "Deal 2 damage to opponent minion."
 -[OK] ItalianChef's description of heropower is: "Add 2 attack to minion."
-- Peddersen plays uno and tres. Findus uses French Chef's ability and Uno is damaged by 2 health points
-- Italianchef's hero power is pasta
-- Peddersen plays tres and uno. Peddersen uses heropower and gives to attack to tres
+-[OK] Peddersen plays dos and uno. Findus uses French Chef's ability and dos is damaged by 2 health points
+- Peddersen plays dos and uno. Peddersen uses heropower and gives to attack to tres
 

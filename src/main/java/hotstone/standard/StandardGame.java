@@ -274,6 +274,11 @@ public class StandardGame implements Game {
     stdCard.adjustHealth(amount);
   }
 
+  public void adjustCardAttack(Card card, int amount) {
+    StandardCard stdCard = (StandardCard) card;
+    stdCard.adjustAttack(amount);
+  }
+
 
   // Helper methods ----------------------------------------------------------------
   
