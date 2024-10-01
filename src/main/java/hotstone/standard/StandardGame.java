@@ -269,6 +269,11 @@ public class StandardGame implements Game {
     hero.adjustHealth(amount);
   }
 
+  public void adjustCardHealth(Card card, int amount) {
+    StandardCard stdCard = (StandardCard) card;
+    stdCard.adjustHealth(amount);
+  }
+
 
   // Helper methods ----------------------------------------------------------------
   
