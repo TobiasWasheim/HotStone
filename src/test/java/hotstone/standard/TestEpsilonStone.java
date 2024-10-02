@@ -1,51 +1,36 @@
 package hotstone.standard;
 
-import java.util.HashMap;
-
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import hotstone.factories.EpsilonStoneFactory;
 import hotstone.framework.Card;
-import hotstone.framework.DeckBuildingStrategy;
+import hotstone.framework.GameFactory;
 import hotstone.framework.Hero;
-import hotstone.framework.HeroStrategy;
-import hotstone.framework.ManaStrategy;
+import hotstone.framework.HeroPowerIndexStrategy;
 import hotstone.framework.Player;
-import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
-import hotstone.variants.DeckBuildingStrategy.SpanishDeckBuildingStrategy;
 import hotstone.variants.HeroPowerIndexStrategy.DeterminedHeroPowerIndexStrategy;
-import hotstone.variants.HeroStrategy.FrenchChefHeroStrategy;
-import hotstone.variants.HeroStrategy.ItalianChefHeroStrategy;
-import hotstone.variants.ManaStrategy.ConstantThreeManaStrategy;
-import hotstone.variants.WinningStrategy.FindusTurnFourWinningStrategy;
 
 public class TestEpsilonStone {
     private StandardGame game;
-    private DeterminedHeroPowerIndexStrategy findusIndexStrategy;
-    private DeterminedHeroPowerIndexStrategy peddersenIndexStrategy;
-
+    private DeterminedHeroPowerIndexStrategy testIndexStrategy;
 
     /** Fixture for EpsilonStone testing. */
     @BeforeEach
     public void setUp() {
+        this.testIndexStrategy = new DeterminedHeroPowerIndexStrategy();
 
-        this.findusIndexStrategy = new DeterminedHeroPowerIndexStrategy();
-        this.peddersenIndexStrategy = new DeterminedHeroPowerIndexStrategy();
+        GameFactory testFactory = new EpsilonStoneFactory(){
+            @Override
+            public HeroPowerIndexStrategy createHeroPowerIndexStrategy() {
+                return testIndexStrategy;
+            }
+        };
 
-        WinningStrategy winningStrategy = new FindusTurnFourWinningStrategy();
-        ManaStrategy manaStrategy = new ConstantThreeManaStrategy();
-        HeroStrategy findusHeroStrategy = new FrenchChefHeroStrategy(findusIndexStrategy);
-        HeroStrategy peddersenHeroStrategy = new ItalianChefHeroStrategy(peddersenIndexStrategy);
-        HashMap<Player,HeroStrategy> heroStrategyMap = new HashMap<>();
-        DeckBuildingStrategy deckBuildingStrategy = new SpanishDeckBuildingStrategy();
-
-      
-        heroStrategyMap.put(Player.FINDUS,findusHeroStrategy);
-        heroStrategyMap.put(Player.PEDDERSEN,peddersenHeroStrategy);
-        game = new StandardGame(winningStrategy,manaStrategy, heroStrategyMap, deckBuildingStrategy);
+        game = new StandardGame(testFactory);
     }
 
     @Test
@@ -88,7 +73,7 @@ public class TestEpsilonStone {
         // when findus uses hero power
         game.endTurn();
     
-        findusIndexStrategy.setIndex(1);
+        testIndexStrategy.setIndex(1);
         game.usePower(Player.FINDUS);
 
         // then uno should have 2 less health
@@ -106,7 +91,7 @@ public class TestEpsilonStone {
 
         // when peddersen uses hero power
         TestHelper.advanceGameNRounds(game, 1);
-        peddersenIndexStrategy.setIndex(1);
+        testIndexStrategy.setIndex(1);
         game.usePower(Player.PEDDERSEN);
 
         // then dos should have 4 attack

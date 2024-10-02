@@ -1,26 +1,15 @@
 package hotstone.standard;
 
-import java.util.HashMap;
-
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import hotstone.factories.ZetaStoneFactory;
 import hotstone.framework.Card;
-import hotstone.framework.DeckBuildingStrategy;
-import hotstone.framework.HeroStrategy;
-import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
-import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
-import hotstone.variants.DeckBuildingStrategy.SpanishDeckBuildingStrategy;
-import hotstone.variants.HeroStrategy.BabyHeroStrategy;
-import hotstone.variants.ManaStrategy.ConstantThreeManaStrategy;
-import hotstone.variants.WinningStrategy.AlternatingWinningStrategy;
-import hotstone.variants.WinningStrategy.FieldEmptyWinningStrategy;
-import hotstone.variants.WinningStrategy.HealthZeroWinningStrategy;
 
 public class TestZetaStone {
     private StandardGame game;
@@ -28,17 +17,7 @@ public class TestZetaStone {
     /** Fixture for ZetaStone testing. */
     @BeforeEach
     public void setUp() {
-        WinningStrategy healthWinningStrategy = new HealthZeroWinningStrategy();
-        WinningStrategy fieldWinningStrategy = new FieldEmptyWinningStrategy();
-        WinningStrategy winningStrategy = new AlternatingWinningStrategy(healthWinningStrategy, fieldWinningStrategy);
-        ManaStrategy manaStrategy = new ConstantThreeManaStrategy();
-        HeroStrategy findusHeroStrategy = new BabyHeroStrategy();
-        HeroStrategy peddersenHeroStrategy = new BabyHeroStrategy();
-        HashMap<Player,HeroStrategy> heroStrategyMap = new HashMap<>();
-        heroStrategyMap.put(Player.FINDUS,findusHeroStrategy);
-        heroStrategyMap.put(Player.PEDDERSEN,peddersenHeroStrategy);
-        DeckBuildingStrategy deckBuildingStrategy = new SpanishDeckBuildingStrategy();
-        game = new StandardGame(winningStrategy,manaStrategy, heroStrategyMap, deckBuildingStrategy);
+        game = new StandardGame(new ZetaStoneFactory());
     }
 
     // Winning condition

@@ -23,6 +23,7 @@ import java.util.HashMap;
 import hotstone.framework.Card;
 import hotstone.framework.DeckBuildingStrategy;
 import hotstone.framework.Game;
+import hotstone.framework.GameFactory;
 import hotstone.framework.Hero;
 import hotstone.framework.HeroStrategy;
 import hotstone.framework.ManaStrategy;
@@ -82,14 +83,13 @@ public class StandardGame implements Game {
   private DeckBuildingStrategy deckBuildingStrategy;
 
 
-  public StandardGame(WinningStrategy winningStrategy, ManaStrategy manaStrategy, 
-                              HashMap<Player,HeroStrategy> heroStrategyMap, DeckBuildingStrategy deckBuildingStrategy) {
+  public StandardGame(GameFactory gameFactory) {
 
     // Strategy
-    this.winningStrategy = winningStrategy;
-    this.manaStrategy = manaStrategy;
-    this.heroStrategyMap = heroStrategyMap;
-    this.deckBuildingStrategy = deckBuildingStrategy;
+    this.winningStrategy = gameFactory.createWinningStrategy();
+    this.manaStrategy = gameFactory.createManaStrategy();
+    this.heroStrategyMap = gameFactory.createHeroStrategy(Player.FINDUS, Player.PEDDERSEN);
+    this.deckBuildingStrategy = gameFactory.createDeckBuildingStrategy();
 
     // Peddersen and Findus initial deck at game start (7 cards)
     this.deckMap = new HashMap<>();
