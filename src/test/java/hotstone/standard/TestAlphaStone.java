@@ -47,10 +47,10 @@ import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
-import hotstone.variants.BabyHeroStrategy;
-import hotstone.variants.ConstantThreeManaStrategy;
-import hotstone.variants.FindusTurnFourWinningStrategy;
-import hotstone.variants.SpanishDeckBuildingStrategy;
+import hotstone.variants.DeckBuildingStrategy.SpanishDeckBuildingStrategy;
+import hotstone.variants.HeroStrategy.BabyHeroStrategy;
+import hotstone.variants.ManaStrategy.ConstantThreeManaStrategy;
+import hotstone.variants.WinningStrategy.FindusTurnFourWinningStrategy;
 
 /** Template for your own ongoing TDD process.
  * Fill it out until you have covered all

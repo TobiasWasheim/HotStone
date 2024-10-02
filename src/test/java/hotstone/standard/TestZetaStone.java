@@ -15,12 +15,12 @@ import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
-import hotstone.variants.AlternatingWinningStrategy;
-import hotstone.variants.BabyHeroStrategy;
-import hotstone.variants.ConstantThreeManaStrategy;
-import hotstone.variants.FieldEmptyWinningStrategy;
-import hotstone.variants.HealthZeroWinningStrategy;
-import hotstone.variants.SpanishDeckBuildingStrategy;
+import hotstone.variants.DeckBuildingStrategy.SpanishDeckBuildingStrategy;
+import hotstone.variants.HeroStrategy.BabyHeroStrategy;
+import hotstone.variants.ManaStrategy.ConstantThreeManaStrategy;
+import hotstone.variants.WinningStrategy.AlternatingWinningStrategy;
+import hotstone.variants.WinningStrategy.FieldEmptyWinningStrategy;
+import hotstone.variants.WinningStrategy.HealthZeroWinningStrategy;
 
 public class TestZetaStone {
     private StandardGame game;

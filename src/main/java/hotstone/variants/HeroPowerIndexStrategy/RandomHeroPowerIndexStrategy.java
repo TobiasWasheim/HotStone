@@ -1,4 +1,4 @@
-package hotstone.variants;
+package hotstone.variants.HeroPowerIndexStrategy;
 
 import java.util.Random;
 

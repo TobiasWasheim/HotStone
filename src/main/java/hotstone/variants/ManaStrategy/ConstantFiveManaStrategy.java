@@ -1,4 +1,4 @@
-package hotstone.variants;
+package hotstone.variants.ManaStrategy;
 
 import hotstone.framework.ManaStrategy;
 

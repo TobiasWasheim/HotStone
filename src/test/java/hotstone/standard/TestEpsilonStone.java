@@ -15,12 +15,12 @@ import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
-import hotstone.variants.ConstantThreeManaStrategy;
-import hotstone.variants.DeterminedHeroPowerIndexStrategy;
-import hotstone.variants.FindusTurnFourWinningStrategy;
-import hotstone.variants.FrenchChefHeroStrategy;
-import hotstone.variants.ItalianChefHeroStrategy;
-import hotstone.variants.SpanishDeckBuildingStrategy;
+import hotstone.variants.DeckBuildingStrategy.SpanishDeckBuildingStrategy;
+import hotstone.variants.HeroPowerIndexStrategy.DeterminedHeroPowerIndexStrategy;
+import hotstone.variants.HeroStrategy.FrenchChefHeroStrategy;
+import hotstone.variants.HeroStrategy.ItalianChefHeroStrategy;
+import hotstone.variants.ManaStrategy.ConstantThreeManaStrategy;
+import hotstone.variants.WinningStrategy.FindusTurnFourWinningStrategy;
 
 public class TestEpsilonStone {
     private StandardGame game;

@@ -15,10 +15,10 @@ import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
-import hotstone.variants.BabyHeroStrategy;
-import hotstone.variants.HealthZeroWinningStrategy;
-import hotstone.variants.LinearManaStrategy;
-import hotstone.variants.SpanishDeckBuildingStrategy;
+import hotstone.variants.DeckBuildingStrategy.SpanishDeckBuildingStrategy;
+import hotstone.variants.HeroStrategy.BabyHeroStrategy;
+import hotstone.variants.ManaStrategy.LinearManaStrategy;
+import hotstone.variants.WinningStrategy.HealthZeroWinningStrategy;
 
 public class TestBetaStone {
     private StandardGame game;

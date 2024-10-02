@@ -1,4 +1,4 @@
-package hotstone.variants;
+package hotstone.variants.DeckBuildingStrategy;
 
 import java.util.ArrayList;
 import java.util.Collection;

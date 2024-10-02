@@ -16,11 +16,11 @@ import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
-import hotstone.variants.ConstantThreeManaStrategy;
-import hotstone.variants.DanishChefHeroStrategy;
-import hotstone.variants.FieldEmptyWinningStrategy;
-import hotstone.variants.SpanishDeckBuildingStrategy;
-import hotstone.variants.ThaiChefHeroStrategy;
+import hotstone.variants.DeckBuildingStrategy.SpanishDeckBuildingStrategy;
+import hotstone.variants.HeroStrategy.DanishChefHeroStrategy;
+import hotstone.variants.HeroStrategy.ThaiChefHeroStrategy;
+import hotstone.variants.ManaStrategy.ConstantThreeManaStrategy;
+import hotstone.variants.WinningStrategy.FieldEmptyWinningStrategy;
 
 public class TestGammaStone {
     private StandardGame game;
