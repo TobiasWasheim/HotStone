@@ -1,42 +1,24 @@
 package hotstone.standard;
 
-import java.util.HashMap;
-
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import hotstone.factories.GammaStoneFactory;
 import hotstone.framework.Card;
-import hotstone.framework.DeckBuildingStrategy;
 import hotstone.framework.Hero;
-import hotstone.framework.HeroStrategy;
-import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
-import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
-import hotstone.variants.ConstantThreeManaStrategy;
-import hotstone.variants.SpanishDeckBuildingStrategy;
-import hotstone.variants.DanishChefHeroStrategy;
-import hotstone.variants.FieldEmptyWinningStrategy;
-import hotstone.variants.ThaiChefHeroStrategy;
 
 public class TestGammaStone {
     private StandardGame game;
 
-    /** Fixture for AlphaStone testing. */
+    /** Fixture for GammaStone testing. */
     @BeforeEach
     public void setUp() {
-        WinningStrategy winningStrategy = new FieldEmptyWinningStrategy();
-        ManaStrategy manaStrategy = new ConstantThreeManaStrategy();
-        HeroStrategy findusHeroStrategy = new ThaiChefHeroStrategy();
-        HeroStrategy peddersenHeroStrategy = new DanishChefHeroStrategy();
-        HashMap<Player,HeroStrategy> heroStrategyMap = new HashMap<>();
-        heroStrategyMap.put(Player.FINDUS,findusHeroStrategy);
-        heroStrategyMap.put(Player.PEDDERSEN,peddersenHeroStrategy);
-        DeckBuildingStrategy deckBuildingStrategy = new SpanishDeckBuildingStrategy();
-        game = new StandardGame(winningStrategy,manaStrategy, heroStrategyMap, deckBuildingStrategy);
+        game = new StandardGame(new GammaStoneFactory());
     }
 
     // Winning condition

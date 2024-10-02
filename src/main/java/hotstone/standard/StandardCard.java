@@ -62,6 +62,10 @@ public class StandardCard implements Card {
         this.health += value;
     }
 
+    public void adjustAttack(int value) {
+        this.attack += value;
+    }
+
     // Make card inactive
     public void inactive() {
         this.active = false;

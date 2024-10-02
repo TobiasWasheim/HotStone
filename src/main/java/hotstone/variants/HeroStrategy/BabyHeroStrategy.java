@@ -1,4 +1,4 @@
-package hotstone.variants;
+package hotstone.variants.HeroStrategy;
 
 import hotstone.framework.Game;
 import hotstone.framework.HeroStrategy;

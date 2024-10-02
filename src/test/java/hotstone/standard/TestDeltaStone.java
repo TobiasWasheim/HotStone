@@ -1,41 +1,26 @@
 package hotstone.standard;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import hotstone.factories.DeltaStoneFactory;
 import hotstone.framework.Card;
-import hotstone.framework.DeckBuildingStrategy;
-import hotstone.framework.HeroStrategy;
-import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
-import hotstone.framework.WinningStrategy;
 import hotstone.utility.TestHelper;
-import hotstone.variants.BabyHeroStrategy;
-import hotstone.variants.ConstantFiveManaStrategy;
-import hotstone.variants.DishDeckBuildingStrategy;
-import hotstone.variants.FindusTurnFourWinningStrategy;
 
 
 public class TestDeltaStone {
 
     private StandardGame game;
 
+    // Fixture for DeltaStone testing
     @BeforeEach
     public void setUp() {
-      WinningStrategy winningStrategy = new FindusTurnFourWinningStrategy();
-      ManaStrategy manaStrategy = new ConstantFiveManaStrategy();
-      HeroStrategy findusHeroStrategy = new BabyHeroStrategy();
-      HeroStrategy peddersenHeroStrategy = new BabyHeroStrategy();
-      HashMap<Player,HeroStrategy> heroStrategyMap = new HashMap<>();
-      DeckBuildingStrategy deckBuildingStrategy = new DishDeckBuildingStrategy();
-      heroStrategyMap.put(Player.FINDUS,findusHeroStrategy);
-      heroStrategyMap.put(Player.PEDDERSEN,peddersenHeroStrategy);
-      game = new StandardGame(winningStrategy,manaStrategy, heroStrategyMap, deckBuildingStrategy);
+      game = new StandardGame(new DeltaStoneFactory());
   }
 
     @Test
