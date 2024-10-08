@@ -81,6 +81,25 @@ public class TestEpsilonStone {
     }
 
     @Test
+    public void peddersenPlaysUnoAndDosFindusUsesPowerAndDosLosesTwoHealth(){
+        // Given a game where peddersen plays uno and tres
+        game.endTurn();
+        Card uno = game.getCardInHand(Player.PEDDERSEN, 3);
+        Card dos = game.getCardInHand(Player.PEDDERSEN, 2);
+        game.playCard(Player.PEDDERSEN, dos, 0);
+        game.playCard(Player.PEDDERSEN, uno, 1);
+
+        // when findus uses hero power
+        game.endTurn();
+    
+        testIndexStrategy.setIndex(0);
+        game.usePower(Player.FINDUS);
+
+        // then uno should have 2 less health
+        assertThat(dos.getHealth(),is(0));
+    }
+
+    @Test
     public void peddersenPlaysUnoAndUsesHeroPowerThenUnoShouldHaveThreeAttack() {
         // given a game where peddersen plays uno
         game.endTurn();
@@ -96,5 +115,23 @@ public class TestEpsilonStone {
 
         // then dos should have 4 attack
         assertThat(dos.getAttack(),is(4));
+    }
+
+    @Test
+    public void peddersenPlaysUnoAndUsesHeroPowerThenDosShouldHaveThreeAttack() {
+        // given a game where peddersen plays uno
+        game.endTurn();
+        Card uno = game.getCardInHand(Player.PEDDERSEN, 3);
+        Card dos = game.getCardInHand(Player.PEDDERSEN, 2);
+        game.playCard(Player.PEDDERSEN, uno, 0);
+        game.playCard(Player.PEDDERSEN, dos, 1);
+
+        // when peddersen uses hero power
+        TestHelper.advanceGameNRounds(game, 1);
+        testIndexStrategy.setIndex(0);
+        game.usePower(Player.PEDDERSEN);
+
+        // then dos should have 4 attack
+        assertThat(uno.getAttack(),is(3));
     }
 }
