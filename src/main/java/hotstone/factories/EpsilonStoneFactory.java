@@ -23,7 +23,6 @@ public class EpsilonStoneFactory implements GameFactory{
         return new SpanishDeckBuildingStrategy();
     }
 
-    @Override
     public HeroPowerIndexStrategy createHeroPowerIndexStrategy() {
         return new RandomHeroPowerIndexStrategy();
     }

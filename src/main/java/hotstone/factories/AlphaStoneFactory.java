@@ -4,7 +4,6 @@ import java.util.HashMap;
 
 import hotstone.framework.DeckBuildingStrategy;
 import hotstone.framework.GameFactory;
-import hotstone.framework.HeroPowerIndexStrategy;
 import hotstone.framework.HeroStrategy;
 import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
@@ -19,11 +18,6 @@ public class AlphaStoneFactory implements GameFactory{
     @Override
     public DeckBuildingStrategy createDeckBuildingStrategy() {
         return new SpanishDeckBuildingStrategy();
-    }
-
-    @Override
-    public HeroPowerIndexStrategy createHeroPowerIndexStrategy() {
-        return null;
     }
 
     @Override
