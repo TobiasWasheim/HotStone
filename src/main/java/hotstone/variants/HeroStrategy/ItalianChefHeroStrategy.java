@@ -34,8 +34,14 @@ public class ItalianChefHeroStrategy implements HeroStrategy{
         Player player = stdGame.getPlayerInTurn();
         int fieldSize = stdGame.getFieldSize(player);
 
-        if(fieldSize < 1){return;}
+        boolean targetMinionAvaliable = fieldSize > 0;
 
+        if(!targetMinionAvaliable){return;}
+
+        executePower(fieldSize, stdGame, player);
+    }
+
+    private void executePower(int fieldSize, StandardGame stdGame, Player player) {
         int index = this.heroPowerIndexStrategy.getIndex(fieldSize);
 
         // execute power on card
