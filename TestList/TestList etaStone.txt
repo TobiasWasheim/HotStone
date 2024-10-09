@@ -1,0 +1,14 @@
+Deck building
+[OK] - Findus has decksize 18 in the beginning of round 1
+[OK]- Findus first card is either Brown Rice or French Fries
+[OK]- Findus' second card costs two mana or less
+[OK]- Peddersen's third card costs four mana or less
+[OK] - Findus has two of the same cards for each nine cards 
+
+Card Effects
+[OK] - Brown Rice has correct effect
+ - Tomato Salad has correct effect
+ - Poke Bowl has correct effect
+ - Noodle Soup has correct effect
+ - Spring Roll has correct effect
+ - Baked Salmon has correct effect
