@@ -7,23 +7,37 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import hotstone.factories.DeltaStoneFactory;
+import hotstone.factories.EtaStoneFactory;
 import hotstone.framework.Card;
+import hotstone.framework.IndexStrategy;
 import hotstone.framework.Player;
+import hotstone.testClasses.DeterminedIndexStrategy;
 import hotstone.testClasses.SpyGame;
 import hotstone.utility.TestHelper;
+import hotstone.variants.CardEffectStrategy.EffectDishDeckCardEffectStrategy;
 
 
 public class TestEtaStone {
 
     private StandardGame game;
     private SpyGame spyGame;
+    private EffectDishDeckCardEffectStrategy cardEffectStrategy;
+    private DeterminedIndexStrategy testIndexStrategy;
 
     // Fixture for DeltaStone testing
     @BeforeEach
     public void setUp() {
-      game = new StandardGame(new DeltaStoneFactory());
-      spyGame = new SpyGame();
+        this.testIndexStrategy = new DeterminedIndexStrategy();
+        
+        game = new StandardGame(new EtaStoneFactory() {
+            @Override
+            public IndexStrategy createIndexStrategy() {
+                return testIndexStrategy;
+            }
+        });
+        spyGame = new SpyGame();
+
+        cardEffectStrategy = new EffectDishDeckCardEffectStrategy(spyGame, testIndexStrategy);
   }
 
     // Deck Building
@@ -88,13 +102,30 @@ public class TestEtaStone {
                     is(2L));
 
     }
-
+    // Card effects
     @Test
-    public void findusPlaysBrownRiceAndPeddersenHeroTakesOneDamage(){
+    public void BrownRiceHasCorrectEffect(){
         // given the card BrownRice
         // when the effect is executed
+        cardEffectStrategy.executeBrownRice(Player.FINDUS);
 
         // the last call to game is adjustHeroHealth(Player.PEDDERSEN,-1)
-        assertThat(spyGame.lastCall(), is("adjustHeroHealth(Player.PEDDERSEN,-1)"));
+        assertThat(spyGame.lastCall(), is("adjustHeroHealth(PEDDERSEN,-1)"));
     }
+
+    @Test
+    public void TomatSaladHasCorrectEffect() {
+        // given the card TomatSalad
+        // when the effect is executed
+        this.testIndexStrategy.setIndex(0);
+        ArrayList<Card> field = new ArrayList<>();
+
+        field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
+        field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
+        cardEffectStrategy.executeTomatoSalad(field);
+        // the last call to game is adjustCardAttack(Brown Rice,1)
+        assertThat(spyGame.lastCall(),is("adjustCardAttack(Brown Rice,1)"));
+    }
+
+
 }

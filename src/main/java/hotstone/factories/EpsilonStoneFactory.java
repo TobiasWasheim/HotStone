@@ -4,15 +4,15 @@ import java.util.HashMap;
 
 import hotstone.framework.DeckBuildingStrategy;
 import hotstone.framework.GameFactory;
-import hotstone.framework.HeroPowerIndexStrategy;
 import hotstone.framework.HeroStrategy;
+import hotstone.framework.IndexStrategy;
 import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
 import hotstone.variants.DeckBuildingStrategy.SpanishDeckBuildingStrategy;
-import hotstone.variants.HeroPowerIndexStrategy.RandomHeroPowerIndexStrategy;
 import hotstone.variants.HeroStrategy.FrenchChefHeroStrategy;
 import hotstone.variants.HeroStrategy.ItalianChefHeroStrategy;
+import hotstone.variants.IndexStrategy.RandomIndexStrategy;
 import hotstone.variants.ManaStrategy.ConstantThreeManaStrategy;
 import hotstone.variants.WinningStrategy.FindusTurnFourWinningStrategy;
 
@@ -23,8 +23,8 @@ public class EpsilonStoneFactory implements GameFactory{
         return new SpanishDeckBuildingStrategy();
     }
 
-    public HeroPowerIndexStrategy createHeroPowerIndexStrategy() {
-        return new RandomHeroPowerIndexStrategy();
+    public IndexStrategy createHeroPowerIndexStrategy() {
+        return new RandomIndexStrategy();
     }
 
     @Override

@@ -2,17 +2,17 @@ package hotstone.variants.HeroStrategy;
 
 import hotstone.framework.Card;
 import hotstone.framework.Game;
-import hotstone.framework.HeroPowerIndexStrategy;
 import hotstone.framework.HeroStrategy;
+import hotstone.framework.IndexStrategy;
 import hotstone.framework.Player;
 import hotstone.standard.GameConstants;
 import hotstone.standard.StandardGame;
 
 public class ItalianChefHeroStrategy implements HeroStrategy{
 
-    private final HeroPowerIndexStrategy heroPowerIndexStrategy;
+    private final IndexStrategy heroPowerIndexStrategy;
 
-    public ItalianChefHeroStrategy(HeroPowerIndexStrategy heroPowerIndexStrategy) {
+    public ItalianChefHeroStrategy(IndexStrategy heroPowerIndexStrategy) {
         this.heroPowerIndexStrategy = heroPowerIndexStrategy;
     }
 
