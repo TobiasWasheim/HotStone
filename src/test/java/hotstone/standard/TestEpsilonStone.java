@@ -11,8 +11,8 @@ import hotstone.framework.GameFactory;
 import hotstone.framework.Hero;
 import hotstone.framework.HeroPowerIndexStrategy;
 import hotstone.framework.Player;
+import hotstone.testClasses.DeterminedHeroPowerIndexStrategy;
 import hotstone.utility.TestHelper;
-import hotstone.variants.HeroPowerIndexStrategy.DeterminedHeroPowerIndexStrategy;
 
 public class TestEpsilonStone {
     private StandardGame game;

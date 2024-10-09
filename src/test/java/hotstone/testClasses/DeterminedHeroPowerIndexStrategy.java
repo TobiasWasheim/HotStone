@@ -1,4 +1,4 @@
-package hotstone.variants.HeroPowerIndexStrategy;
+package hotstone.testClasses;
 
 import hotstone.framework.HeroPowerIndexStrategy;
 

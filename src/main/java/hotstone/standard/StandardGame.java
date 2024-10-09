@@ -344,8 +344,8 @@ public class StandardGame implements Game, MutableGame {
     return this.deckBuildingStrategy.buildDeck(this, who);
   }
 
-  public Card makeCard(String name, int manaCost, int attack, int health, Player owner) {
-    return new StandardCard(name, manaCost, attack, health, owner);
+  public Card makeCard(String name, int manaCost, int attack, int health, Player owner, String effectDescription) {
+    return new StandardCard(name, manaCost, attack, health, owner, effectDescription);
   }
 
   public ArrayList<Card> getDeck(Player who) {
