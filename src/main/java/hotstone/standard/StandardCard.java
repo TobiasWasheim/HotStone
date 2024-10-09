@@ -2,8 +2,9 @@ package hotstone.standard;
 
 import hotstone.framework.Card;
 import hotstone.framework.Player;
+import hotstone.privateinterfaces.MutableCard;
 
-public class StandardCard implements Card {
+public class StandardCard implements Card, MutableCard {
 
     private String name;
     private int manaCost;
@@ -58,20 +59,24 @@ public class StandardCard implements Card {
     }
 
     // Adjusts health of card
+    @Override
     public void adjustHealth(int value) {
         this.health += value;
     }
 
+    @Override
     public void adjustAttack(int value) {
         this.attack += value;
     }
 
     // Make card inactive
+    @Override
     public void inactive() {
         this.active = false;
     }
 
     // Activate card
+    @Override
     public void activate() {
         this.active = true;
     }

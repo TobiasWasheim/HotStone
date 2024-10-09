@@ -30,6 +30,7 @@ import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.framework.WinningStrategy;
+import hotstone.privateinterfaces.MutableGame;
 import static hotstone.standard.StandardHero.powerAbilityActivation.ACTIVE;
 import static hotstone.standard.StandardHero.powerAbilityActivation.INACTIVE;
 
@@ -59,7 +60,7 @@ import static hotstone.standard.StandardHero.powerAbilityActivation.INACTIVE;
 
 // test
 
-public class StandardGame implements Game {
+public class StandardGame implements Game, MutableGame {
   
   // Player turn 
   private int turnNumber = 0;
@@ -311,17 +312,20 @@ public class StandardGame implements Game {
     removeCardFromFieldIfDead(defendingCard);
   }
 
-  private void adjustHealthOf(Card card, int amount) {
+
+  @Override
+  public void adjustHealthOf(Card card, int amount) {
     StandardCard stdCard = (StandardCard) card;
     stdCard.adjustHealth(amount);
   }
-
-  private void deactivateCard(Card card) {
+  @Override
+  public void deactivateCard(Card card) {
     StandardCard stdCard = (StandardCard) card;
     stdCard.inactive();
   }
-
-  private void removeCardFromFieldIfDead(Card card) {
+  
+  @Override
+  public void removeCardFromFieldIfDead(Card card) {
     ArrayList<Card> field = (ArrayList<Card>) getField(card.getOwner());
     if (card.getHealth() <= 0) {field.remove(card);}
   }
@@ -388,7 +392,8 @@ public class StandardGame implements Game {
 
   // Helper methods for endturn() 
 
-  private void activateCardsInFieldFor(Player who) {
+  @Override
+  public void activateCardsInFieldFor(Player who) {
     for (Card card : this.getField(who)) {
       StandardCard stdCard = (StandardCard) card;
       stdCard.activate();
@@ -396,7 +401,8 @@ public class StandardGame implements Game {
   }
 
 
-  private void drawCardFor(Player who) {
+  @Override
+  public void drawCardFor(Player who) {
     StandardHero hero = (StandardHero) this.heroMap.get(who);
     ArrayList<Card> deck = this.deckMap.get(who);
     ArrayList<Card> hand = this.handMap.get(who);
@@ -411,16 +417,19 @@ public class StandardGame implements Game {
     }
   }
 
-  private void increaseTurnNumberBy(int value) {
+  @Override
+  public void increaseTurnNumberBy(int value) {
       this.turnNumber += value;
   }
 
-  private void resetHeroPowerFor(Player who) {
+  @Override
+  public void resetHeroPowerFor(Player who) {
       StandardHero hero = (StandardHero) getHero(who);
       hero.setPowerAbility(ACTIVE);
   }
 
-  private void resetManaFor(Player who) {
+  @Override
+  public void resetManaFor(Player who) {
     StandardHero hero = (StandardHero) getHero(who);
     int mana = this.manaStrategy.manaProduction(getTurnNumber());
     hero.setMana(mana);
@@ -436,18 +445,21 @@ public class StandardGame implements Game {
     return Status.OK;
   }
 
-  private void removeCardFromHand(Player who, Card card) {
+  @Override
+  public void removeCardFromHand(Player who, Card card) {
     ArrayList<Card> hand = handMap.get(who);
     hand.remove(card);
   }
 
-  private void changeAvailableManaFor(Player who, Card card) {
+  @Override
+  public void changeAvailableManaFor(Player who, Card card) {
     StandardHero hero = (StandardHero) getHero(who);
 
     hero.setMana(hero.getMana()-card.getManaCost());
   }
 
-  private void addCardToField(Player who, Card card, int index) {
+  @Override
+  public void addCardToField(Player who, Card card, int index) {
     ArrayList<Card> field = this.fieldMap.get(who);
     field.add(index,card);
   }
