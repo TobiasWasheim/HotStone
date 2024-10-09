@@ -8,13 +8,13 @@ public class SpyGame implements MutableGame{
     private String lastCall = "";
 
     @Override
-    public void adjustHeroHealth(Player player, int amount) {
-        lastCall = String.format("adjustHeroHealth(%s,%s)",player.toString(),amount);
+    public void adjustHeroHealth(Player who, int amount) {
+        lastCall = String.format("adjustHeroHealth(%s,%s)",who.toString(),amount);
     }
 
     @Override
     public void adjustCardHealth(Card card, int amount) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        lastCall = String.format("adjustCardHealth(%s,%s)", card.getName(), amount);
     }
 
     @Override
@@ -24,57 +24,57 @@ public class SpyGame implements MutableGame{
 
     @Override
     public void adjustHealthOf(Card card, int amount) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        // Not implemented
     }
 
     @Override
     public void deactivateCard(Card card) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        // Not implemented
     }
 
     @Override
     public void removeCardFromFieldIfDead(Card card) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        lastCall = String.format("removeCardFromFieldIfDead(%s)", card.getName());
     }
 
     @Override
     public void activateCardsInFieldFor(Player who) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        // Not implemented
     }
 
     @Override
     public void drawCardFor(Player who) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        lastCall = String.format("drawCardFor(%s)",who.toString());
     }
 
     @Override
     public void increaseTurnNumberBy(int value) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        // Not implemented
     }
 
     @Override
     public void resetHeroPowerFor(Player who) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        // Not implemented
     }
 
     @Override
     public void resetManaFor(Player who) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        // Not implemented
     }
 
     @Override
     public void removeCardFromHand(Player who, Card card) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        // Not implemented
     }
 
     @Override
     public void changeAvailableManaFor(Player who, Card card) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        // Not implemented
     }
 
     @Override
     public void addCardToField(Player who, Card card, int index) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        // Not implemented
     }
 
     public String lastCall(){

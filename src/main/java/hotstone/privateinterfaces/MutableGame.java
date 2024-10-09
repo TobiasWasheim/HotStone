@@ -5,7 +5,7 @@ import hotstone.framework.Player;
 
 public interface MutableGame {
 
-void adjustHeroHealth(Player player, int amount);
+void adjustHeroHealth(Player who, int amount);
 
 void adjustCardHealth(Card card, int amount);
 

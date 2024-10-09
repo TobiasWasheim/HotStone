@@ -30,12 +30,15 @@ public class EffectDishDeckCardEffectStrategy implements CardEffectStrategy{
 
     @Override
     public void drawCards(Player who, int amount) {
-        
+        for (int i = 0; i < amount; i++) {
+            game.drawCardFor(who);
+        }
     }
 
     @Override
-    public void destroyRandomMinion(Player who) {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public void destroyMinion(Card card) {
+        game.adjustCardHealth(card, card.getHealth());
+        game.removeCardFromFieldIfDead(card);
     }
 
     public void executeBrownRice(Player owner) {
@@ -49,4 +52,25 @@ public class EffectDishDeckCardEffectStrategy implements CardEffectStrategy{
         addAttackToMinion(field.get(index), 1);
     }
 
+    public void executePokeBowl(Player owner){
+        adjustHeroHealth(owner, 2);
+    }
+
+    public void executeNoodleSoup(Player owner) {
+        drawCards(owner, 1);
+    }
+
+    public void executeSpringRoll(ArrayList<Card> field) {
+        int bound = field.size();
+        int index = indexStrategy.getIndex(bound);
+
+        destroyMinion(field.get(index));
+    }
+
+    public void executeBakedSalmon(ArrayList<Card> field) {
+        int bound = field.size();
+        int index = indexStrategy.getIndex(bound);
+
+        addAttackToMinion(field.get(index), 2);
+    }
 }

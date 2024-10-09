@@ -104,7 +104,7 @@ public class TestEtaStone {
     }
     // Card effects
     @Test
-    public void BrownRiceHasCorrectEffect(){
+    public void brownRiceHasCorrectEffect(){
         // given the card BrownRice
         // when the effect is executed
         cardEffectStrategy.executeBrownRice(Player.FINDUS);
@@ -114,7 +114,7 @@ public class TestEtaStone {
     }
 
     @Test
-    public void TomatSaladHasCorrectEffect() {
+    public void tomatSaladHasCorrectEffectForIndexZero() {
         // given the card TomatSalad
         // when the effect is executed
         this.testIndexStrategy.setIndex(0);
@@ -127,5 +127,98 @@ public class TestEtaStone {
         assertThat(spyGame.lastCall(),is("adjustCardAttack(Brown Rice,1)"));
     }
 
+     @Test
+    public void tomatSaladHasCorrectEffectForIndexOne() {
+        // given the card TomatSalad
+        // when the effect is executed
+        this.testIndexStrategy.setIndex(1);
+        ArrayList<Card> field = new ArrayList<>();
 
+        field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
+        field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
+        cardEffectStrategy.executeTomatoSalad(field);
+        // the last call to game is adjustCardAttack(Tomato Salad,1)
+        assertThat(spyGame.lastCall(),is("adjustCardAttack(Tomato Salad,1)"));
+    }
+
+    @Test
+    public void pokeBowlHasCorrectEffect() {
+        // given the card PokeBowl
+        // when the effect is executed
+        cardEffectStrategy.executePokeBowl(Player.FINDUS);
+
+        // the last call to game is adjustHeroHealth(Player.FINDUS,2)
+        assertThat(spyGame.lastCall(), is("adjustHeroHealth(FINDUS,2)"));
+    }
+
+    @Test
+    public void noodleSoupHasCorrectEffect() {
+        // given the card Noodle Soup
+        // when the effect is executed
+        cardEffectStrategy.executeNoodleSoup(Player.FINDUS);
+
+        // the last call to game is drawCardFor(FINDUS)
+        assertThat(spyGame.lastCall(), is("drawCardFor(FINDUS)"));
+    }
+
+    @Test
+    public void springRollHasCorrectEffectForIndexZero() {
+        // given the card spring roll
+        this.testIndexStrategy.setIndex(0);
+        ArrayList<Card> field = new ArrayList<>();
+
+        field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
+        field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
+
+        // when the effect is executed
+        cardEffectStrategy.executeSpringRoll(field);
+
+        // the last call to game is removeCardFromFieldIfDead(Brown Rice)
+        assertThat(spyGame.lastCall(), is("removeCardFromFieldIfDead(Brown Rice)"));
+    }
+
+    @Test
+    public void springRollHasCorrectEffectForIndexOne() {
+        // given the card spring roll
+        this.testIndexStrategy.setIndex(1);
+        ArrayList<Card> field = new ArrayList<>();
+
+        field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
+        field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
+
+        // when the effect is executed
+        cardEffectStrategy.executeSpringRoll(field);
+
+        // the last call to game is removeCardFromFieldIfDead(Tomato Salad)
+        assertThat(spyGame.lastCall(), is("removeCardFromFieldIfDead(Tomato Salad)"));
+    }
+
+    @Test
+    public void bakedSalmonHasCorrectEffectForIndexZero() {
+        // given the card Baked Salmon
+        // when the effect is executed
+        this.testIndexStrategy.setIndex(0);
+        ArrayList<Card> field = new ArrayList<>();
+
+        field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
+        field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
+
+        cardEffectStrategy.executeBakedSalmon(field);
+        // the last call to game is adjustCardAttack(Brown Rice,2)
+        assertThat(spyGame.lastCall(),is("adjustCardAttack(Brown Rice,2)"));
+    }
+
+     @Test
+    public void bakedSalmonHasCorrectEffectForIndexOne() {
+        // given the card Baked Salmon
+        // when the effect is executed
+        this.testIndexStrategy.setIndex(1);
+        ArrayList<Card> field = new ArrayList<>();
+
+        field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
+        field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
+        cardEffectStrategy.executeBakedSalmon(field);
+        // the last call to game is adjustCardAttack(Tomato Salad,2)
+        assertThat(spyGame.lastCall(),is("adjustCardAttack(Tomato Salad,2)"));
+    }
 }

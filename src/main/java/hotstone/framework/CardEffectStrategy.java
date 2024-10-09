@@ -8,6 +8,6 @@ void adjustHeroHealth(Player who, int amount);
 
 void drawCards(Player who, int amount);
 
-void destroyRandomMinion(Player who);
+void destroyMinion(Card card);
 
 }
