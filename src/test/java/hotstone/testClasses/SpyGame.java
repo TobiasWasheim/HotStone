@@ -19,7 +19,7 @@ public class SpyGame implements MutableGame{
 
     @Override
     public void adjustCardAttack(Card card, int amount) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        lastCall = String.format("adjustCardAttack(%s,%s)",card.getName(),amount);
     }
 
     @Override

@@ -23,7 +23,7 @@ public class DanishChefHeroStrategy implements HeroStrategy {
     public void usePower(Game game) {
         StandardGame stdGame = (StandardGame) game;
         Player player = stdGame.getPlayerInTurn();
-        Card sovs = stdGame.makeCard("Sovs", 1, 1, 1, player);
+        Card sovs = stdGame.makeCard("Sovs", 1, 1, 1, player, null);
         game.playCard(player, sovs, 0);
         return;
     }

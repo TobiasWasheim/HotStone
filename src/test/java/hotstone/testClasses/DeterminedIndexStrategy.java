@@ -1,8 +1,8 @@
 package hotstone.testClasses;
 
-import hotstone.framework.HeroPowerIndexStrategy;
+import hotstone.framework.IndexStrategy;
 
-public class DeterminedHeroPowerIndexStrategy implements HeroPowerIndexStrategy{
+public class DeterminedIndexStrategy implements IndexStrategy{
 
     private int value;
 
