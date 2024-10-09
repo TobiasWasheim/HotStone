@@ -1,0 +1,5 @@
+- Implement spy
+- Implement EtaStone
+    - Implement a deck called "Effect Dish Deck"
+    - Cards from Dish deck are modified and augemented with card effects
+- Implement SemiStone
