@@ -10,4 +10,6 @@ void drawCards(Player who, int amount);
 
 void destroyMinion(Card card);
 
+void executeCardEffect(Card card);
+
 }
