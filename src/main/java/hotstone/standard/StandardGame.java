@@ -31,7 +31,9 @@ import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.framework.WinningStrategy;
+import hotstone.privateinterfaces.MutableCard;
 import hotstone.privateinterfaces.MutableGame;
+import hotstone.privateinterfaces.MutableHero;
 import static hotstone.standard.StandardHero.powerAbilityActivation.ACTIVE;
 import static hotstone.standard.StandardHero.powerAbilityActivation.INACTIVE;
 import hotstone.variants.CardEffectStrategy.EffectDishDeckCardEffectStrategy;
@@ -272,19 +274,19 @@ public class StandardGame implements Game, MutableGame {
 
   @Override
   public void adjustHeroHealth(Player who, int amount) {
-    StandardHero hero = (StandardHero) this.getHero(who);
+    MutableHero hero = (MutableHero) this.getHero(who);
     hero.adjustHealth(amount);
   }
 
   @Override
   public void adjustCardHealth(Card card, int amount) {
-    StandardCard stdCard = (StandardCard) card;
+    MutableCard stdCard = (MutableCard) card;
     stdCard.adjustHealth(amount);
   }
 
   @Override
   public void adjustCardAttack(Card card, int amount) {
-    StandardCard stdCard = (StandardCard) card;
+    MutableCard stdCard = (MutableCard) card;
     stdCard.adjustAttack(amount);
   }
 
@@ -292,7 +294,7 @@ public class StandardGame implements Game, MutableGame {
   // Helper methods ----------------------------------------------------------------
   
     private void executeUsePower(Player who) {
-      StandardHero hero = (StandardHero) this.getHero(who);
+      MutableHero hero = (MutableHero) this.getHero(who);
       HeroStrategy heroStrategy = heroStrategyMap.get(who);
       
       hero.spendMana(GameConstants.HERO_POWER_COST);
@@ -323,12 +325,12 @@ public class StandardGame implements Game, MutableGame {
 
   @Override
   public void adjustHealthOf(Card card, int amount) {
-    StandardCard stdCard = (StandardCard) card;
+    MutableCard stdCard = (MutableCard) card;
     stdCard.adjustHealth(amount);
   }
   @Override
   public void deactivateCard(Card card) {
-    StandardCard stdCard = (StandardCard) card;
+    MutableCard stdCard = (MutableCard) card;
     stdCard.inactive();
   }
   
@@ -342,7 +344,7 @@ public class StandardGame implements Game, MutableGame {
 
   private void executeAttackOnHero(Card card) {
     Player defendingPlayer = Player.computeOpponent(card.getOwner());
-    StandardHero defendingHero = (StandardHero) this.getHero(defendingPlayer);
+    MutableHero defendingHero = (MutableHero) this.getHero(defendingPlayer);
 
     defendingHero.adjustHealth(-1*card.getAttack());
   }
@@ -403,7 +405,7 @@ public class StandardGame implements Game, MutableGame {
   @Override
   public void activateCardsInFieldFor(Player who) {
     for (Card card : this.getField(who)) {
-      StandardCard stdCard = (StandardCard) card;
+      MutableCard stdCard = (MutableCard) card;
       stdCard.activate();
     }
   }
@@ -411,7 +413,7 @@ public class StandardGame implements Game, MutableGame {
 
   @Override
   public void drawCardFor(Player who) {
-    StandardHero hero = (StandardHero) this.heroMap.get(who);
+    MutableHero hero = (MutableHero) this.heroMap.get(who);
     ArrayList<Card> deck = this.deckMap.get(who);
     ArrayList<Card> hand = this.handMap.get(who);
 
@@ -432,13 +434,13 @@ public class StandardGame implements Game, MutableGame {
 
   @Override
   public void resetHeroPowerFor(Player who) {
-      StandardHero hero = (StandardHero) getHero(who);
+      MutableHero hero = (MutableHero) getHero(who);
       hero.setPowerAbility(ACTIVE);
   }
 
   @Override
   public void resetManaFor(Player who) {
-    StandardHero hero = (StandardHero) getHero(who);
+    MutableHero hero = (MutableHero) getHero(who);
     int mana = this.manaStrategy.manaProduction(getTurnNumber());
     hero.setMana(mana);
   }
