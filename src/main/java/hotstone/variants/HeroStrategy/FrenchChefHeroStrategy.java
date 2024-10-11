@@ -1,16 +1,20 @@
 package hotstone.variants.HeroStrategy;
 
+import java.util.ArrayList;
+
 import hotstone.framework.Card;
-import hotstone.framework.Game;
+import hotstone.framework.GameEffectsStrategy;
 import hotstone.framework.HeroStrategy;
 import hotstone.framework.IndexStrategy;
 import hotstone.framework.Player;
 import hotstone.standard.GameConstants;
-import hotstone.standard.StandardGame;
 
 public class FrenchChefHeroStrategy implements HeroStrategy{
 
     private final IndexStrategy heroPowerIndexStrategy;
+    private Player owner;
+    private ArrayList<Card> ownerField;
+    private ArrayList<Card> enemyField;
 
     public FrenchChefHeroStrategy(IndexStrategy heroPowerIndexStrategy) {
         this.heroPowerIndexStrategy = heroPowerIndexStrategy;
@@ -27,24 +31,20 @@ public class FrenchChefHeroStrategy implements HeroStrategy{
         }
 
     @Override
-    public void usePower(Game game) {
-        StandardGame stdGame = (StandardGame) game;
-        
-        Player player = Player.computeOpponent(stdGame.getPlayerInTurn());
-        int fieldSize = stdGame.getFieldSize(player);
-
-        boolean targetMinionAvaliable = fieldSize > 0;
-
+    public void usePower(GameEffectsStrategy effectsStrategy) {
+        boolean targetMinionAvaliable = enemyField.size() > 0;
         if(!targetMinionAvaliable){return;}
 
-        executePower(fieldSize, stdGame, player);
+        int bound = enemyField.size();
+        int index = heroPowerIndexStrategy.getIndex(bound);
+
+        effectsStrategy.adjustMinionHealth(enemyField.get(index), -2);
     }
 
-    private void executePower(int fieldSize, StandardGame stdGame, Player player) {  
-        int index = this.heroPowerIndexStrategy.getIndex(fieldSize);
-
-        // execute power on card
-        Card card = stdGame.getCardInField(player, index);
-        stdGame.adjustCardHealth(card, -2);
+    @Override
+    public void setGameState(Player owner, ArrayList<Card> ownerField, ArrayList<Card> enemyField) {
+        this.owner = owner;
+        this.ownerField = ownerField;
+        this.enemyField = enemyField;
     }
 }

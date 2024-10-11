@@ -1,12 +1,18 @@
 package hotstone.variants.HeroStrategy;
 
-import hotstone.framework.Game;
+import java.util.ArrayList;
+
+import hotstone.framework.Card;
+import hotstone.framework.GameEffectsStrategy;
 import hotstone.framework.HeroStrategy;
 import hotstone.framework.Player;
 import hotstone.standard.GameConstants;
-import hotstone.standard.StandardGame;
 
 public class ThaiChefHeroStrategy implements HeroStrategy{
+
+    private Player owner;
+    private ArrayList<Card> ownerField;
+    private ArrayList<Card> enemyField;
 
     @Override
     public String getType() {
@@ -19,11 +25,15 @@ public class ThaiChefHeroStrategy implements HeroStrategy{
     }
 
     @Override
-    public void usePower(Game game) {
-        StandardGame stdGame = (StandardGame) game;
-        Player opponent = Player.computeOpponent(stdGame.getPlayerInTurn());
-        stdGame.adjustHeroHealth(opponent, -2);
-        return;
+    public void usePower(GameEffectsStrategy effectsStrategy) {
+        effectsStrategy.adjustHeroHealth(Player.computeOpponent(owner), -2);
+    }
+
+    @Override
+    public void setGameState(Player owner, ArrayList<Card> ownerField, ArrayList<Card> enemyField) {
+        this.owner = owner;
+        this.ownerField = ownerField;
+        this.enemyField = enemyField;
     }
     
 }

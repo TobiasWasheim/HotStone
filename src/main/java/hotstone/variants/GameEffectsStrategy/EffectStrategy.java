@@ -3,6 +3,7 @@ package hotstone.variants.GameEffectsStrategy;
 import hotstone.framework.Card;
 import hotstone.framework.Player;
 import hotstone.privateinterfaces.MutableGame;
+import hotstone.standard.StandardGame;
 
 public class EffectStrategy implements hotstone.framework.GameEffectsStrategy{
 
@@ -20,7 +21,7 @@ public class EffectStrategy implements hotstone.framework.GameEffectsStrategy{
 
     @Override
     public void adjustMinionHealth(Card card, int amount) {
-        
+        game.adjustCardHealth(card, amount);
     }
 
     @Override
@@ -42,8 +43,10 @@ public class EffectStrategy implements hotstone.framework.GameEffectsStrategy{
     }
 
     @Override 
-    public void summonMinion(Player who, Card card) {
-
+    public void summonMinion(Player who, String cardName, int mana, int attack, int health, Player owner, String description) {
+        StandardGame stdGame = (StandardGame) game;
+        Card card = stdGame.makeCard(cardName, mana, attack, health, owner, description);
+        stdGame.playCard(who, card, 0);
     }
 
 }

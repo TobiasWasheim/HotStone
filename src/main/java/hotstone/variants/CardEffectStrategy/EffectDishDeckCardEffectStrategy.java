@@ -45,6 +45,9 @@ public class EffectDishDeckCardEffectStrategy implements CardEffectStrategy{
     }
 
     public void executeTomatoSalad() {
+        boolean targetMinionAvaliable = ownerField.size() > 0;
+        if(!targetMinionAvaliable){return;}
+        
         int bound = ownerField.size();
         int index = indexStrategy.getIndex(bound);
 
@@ -60,6 +63,9 @@ public class EffectDishDeckCardEffectStrategy implements CardEffectStrategy{
     }
 
     public void executeSpringRolls() {
+    boolean targetMinionAvaliable = enemyField.size() > 0;
+        if(!targetMinionAvaliable){return;}
+
         int bound = enemyField.size();
         int index = indexStrategy.getIndex(bound);
 
@@ -67,6 +73,9 @@ public class EffectDishDeckCardEffectStrategy implements CardEffectStrategy{
     }
 
     public void executeBakedSalmon() {
+        boolean targetMinionAvaliable = enemyField.size() > 0;
+        if(!targetMinionAvaliable){return;}
+
         int bound = enemyField.size();
         int index = indexStrategy.getIndex(bound);
 

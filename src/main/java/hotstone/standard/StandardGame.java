@@ -88,6 +88,7 @@ public class StandardGame implements Game, MutableGame {
   private HashMap<Player,HeroStrategy> heroStrategyMap;
   private DeckBuildingStrategy deckBuildingStrategy;
   private CardEffectStrategy cardEffectStrategy;
+  private final EffectStrategy effectStrategy;
 
 
   public StandardGame(GameFactory gameFactory) {
@@ -97,7 +98,8 @@ public class StandardGame implements Game, MutableGame {
     this.manaStrategy = gameFactory.createManaStrategy();
     this.heroStrategyMap = gameFactory.createHeroStrategy(Player.FINDUS, Player.PEDDERSEN);
     this.deckBuildingStrategy = gameFactory.createDeckBuildingStrategy();
-    this.cardEffectStrategy = gameFactory.createCardEffectStrategy(new EffectStrategy(this));
+    this.effectStrategy = new EffectStrategy(this);
+    this.cardEffectStrategy = gameFactory.createCardEffectStrategy(effectStrategy);
 
     // Peddersen and Findus initial deck at game start (7 cards)
     this.deckMap = new HashMap<>();
@@ -300,7 +302,11 @@ public class StandardGame implements Game, MutableGame {
       
       hero.spendMana(GameConstants.HERO_POWER_COST);
       hero.setPowerAbility(INACTIVE);
-      heroStrategy.usePower(this);
+
+      ArrayList<Card> ownerField = (ArrayList<Card>) getField(who);
+      ArrayList<Card> enemyField = (ArrayList<Card>) getField(Player.computeOpponent(who));
+      heroStrategy.setGameState(who, ownerField, enemyField);
+      heroStrategy.usePower(this.effectStrategy);
     }
 
   private Status usePowerStatus(Player who) {
