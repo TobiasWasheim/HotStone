@@ -2,6 +2,7 @@ package hotstone.factories;
 
 import java.util.HashMap;
 
+import hotstone.framework.CardEffectStrategy;
 import hotstone.framework.DeckBuildingStrategy;
 import hotstone.framework.GameFactory;
 import hotstone.framework.HeroStrategy;
@@ -9,6 +10,8 @@ import hotstone.framework.IndexStrategy;
 import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
+import hotstone.privateinterfaces.MutableGame;
+import hotstone.variants.CardEffectStrategy.EffectDishDeckCardEffectStrategy;
 import hotstone.variants.DeckBuildingStrategy.EffectDishDeckBuildingStrategy;
 import hotstone.variants.HeroStrategy.BabyHeroStrategy;
 import hotstone.variants.IndexStrategy.RandomIndexStrategy;
@@ -42,6 +45,11 @@ public class EtaStoneFactory implements GameFactory {
 
     public IndexStrategy createIndexStrategy() {
         return new RandomIndexStrategy();
+    }
+
+    @Override
+    public CardEffectStrategy createCardEffectStrategy(MutableGame game) {
+        return new EffectDishDeckCardEffectStrategy(game, createIndexStrategy());
     }
 
 }

@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import hotstone.framework.Card;
+import hotstone.framework.CardEffectStrategy;
 import hotstone.framework.DeckBuildingStrategy;
 import hotstone.framework.Game;
 import hotstone.framework.GameFactory;
@@ -33,6 +34,7 @@ import hotstone.framework.WinningStrategy;
 import hotstone.privateinterfaces.MutableGame;
 import static hotstone.standard.StandardHero.powerAbilityActivation.ACTIVE;
 import static hotstone.standard.StandardHero.powerAbilityActivation.INACTIVE;
+import hotstone.variants.CardEffectStrategy.EffectDishDeckCardEffectStrategy;
 
 /** This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
@@ -82,6 +84,7 @@ public class StandardGame implements Game, MutableGame {
   private ManaStrategy manaStrategy;
   private HashMap<Player,HeroStrategy> heroStrategyMap;
   private DeckBuildingStrategy deckBuildingStrategy;
+  private CardEffectStrategy cardEffectStrategy;
 
 
   public StandardGame(GameFactory gameFactory) {
@@ -91,6 +94,7 @@ public class StandardGame implements Game, MutableGame {
     this.manaStrategy = gameFactory.createManaStrategy();
     this.heroStrategyMap = gameFactory.createHeroStrategy(Player.FINDUS, Player.PEDDERSEN);
     this.deckBuildingStrategy = gameFactory.createDeckBuildingStrategy();
+    this.cardEffectStrategy = gameFactory.createCardEffectStrategy(this);
 
     // Peddersen and Findus initial deck at game start (7 cards)
     this.deckMap = new HashMap<>();
@@ -222,6 +226,7 @@ public class StandardGame implements Game, MutableGame {
 
     removeCardFromHand(who, card);
     changeAvailableManaFor(who, card);
+    executeCardEffect(who, card);
     addCardToField(who, card, atIndex);
 
     return Status.OK;
@@ -265,16 +270,19 @@ public class StandardGame implements Game, MutableGame {
     return Status.OK;
   }
 
+  @Override
   public void adjustHeroHealth(Player who, int amount) {
     StandardHero hero = (StandardHero) this.getHero(who);
     hero.adjustHealth(amount);
   }
 
+  @Override
   public void adjustCardHealth(Card card, int amount) {
     StandardCard stdCard = (StandardCard) card;
     stdCard.adjustHealth(amount);
   }
 
+  @Override
   public void adjustCardAttack(Card card, int amount) {
     StandardCard stdCard = (StandardCard) card;
     stdCard.adjustAttack(amount);
@@ -456,6 +464,16 @@ public class StandardGame implements Game, MutableGame {
     StandardHero hero = (StandardHero) getHero(who);
 
     hero.setMana(hero.getMana()-card.getManaCost());
+  }
+
+  public void executeCardEffect(Player who, Card card) {
+    if(cardEffectStrategy==null){return;}
+    EffectDishDeckCardEffectStrategy cardEffectStrategy = (EffectDishDeckCardEffectStrategy) this.cardEffectStrategy;
+
+    ArrayList<Card> ownerField = (ArrayList<Card>) this.getField(who);
+    ArrayList<Card> enemyField = (ArrayList<Card>) this.getField(Player.computeOpponent(who));
+    cardEffectStrategy.setGameState(who, ownerField, enemyField);
+    cardEffectStrategy.executeCardEffect(card);
   }
 
   @Override

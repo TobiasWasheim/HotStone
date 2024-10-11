@@ -2,6 +2,8 @@ package hotstone.framework;
 
 import java.util.HashMap;
 
+import hotstone.privateinterfaces.MutableGame;
+
 public interface GameFactory {
     public DeckBuildingStrategy createDeckBuildingStrategy();
 
@@ -11,4 +13,5 @@ public interface GameFactory {
 
     public WinningStrategy createWinningStrategy();
 
+    public CardEffectStrategy createCardEffectStrategy(MutableGame game);
 }

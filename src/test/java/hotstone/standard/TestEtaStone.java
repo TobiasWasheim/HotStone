@@ -102,12 +102,13 @@ public class TestEtaStone {
                     is(2L));
 
     }
-    // Card effects
+    // Card effect unit tests
     @Test
     public void brownRiceHasCorrectEffect(){
         // given the card BrownRice
         // when the effect is executed
-        cardEffectStrategy.executeBrownRice(Player.FINDUS);
+        cardEffectStrategy.setGameState(Player.FINDUS, null, null);
+        cardEffectStrategy.executeBrownRice();
 
         // the last call to game is adjustHeroHealth(Player.PEDDERSEN,-1)
         assertThat(spyGame.lastCall(), is("adjustHeroHealth(PEDDERSEN,-1)"));
@@ -122,7 +123,8 @@ public class TestEtaStone {
 
         field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
         field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
-        cardEffectStrategy.executeTomatoSalad(field);
+        cardEffectStrategy.setGameState(Player.FINDUS, field, null);
+        cardEffectStrategy.executeTomatoSalad();
         // the last call to game is adjustCardAttack(Brown Rice,1)
         assertThat(spyGame.lastCall(),is("adjustCardAttack(Brown Rice,1)"));
     }
@@ -136,7 +138,8 @@ public class TestEtaStone {
 
         field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
         field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
-        cardEffectStrategy.executeTomatoSalad(field);
+        cardEffectStrategy.setGameState(Player.FINDUS, field, null);
+        cardEffectStrategy.executeTomatoSalad();
         // the last call to game is adjustCardAttack(Tomato Salad,1)
         assertThat(spyGame.lastCall(),is("adjustCardAttack(Tomato Salad,1)"));
     }
@@ -208,7 +211,7 @@ public class TestEtaStone {
         assertThat(spyGame.lastCall(),is("adjustCardAttack(Brown Rice,2)"));
     }
 
-     @Test
+    @Test
     public void bakedSalmonHasCorrectEffectForIndexOne() {
         // given the card Baked Salmon
         // when the effect is executed
@@ -220,5 +223,39 @@ public class TestEtaStone {
         cardEffectStrategy.executeBakedSalmon(field);
         // the last call to game is adjustCardAttack(Tomato Salad,2)
         assertThat(spyGame.lastCall(),is("adjustCardAttack(Tomato Salad,2)"));
+    }
+
+    // Card effect integration tests
+    @Test
+    public void peddersenPlaysbrownRiceHasCorrectEffect() {
+        // given a game where it ois peddersens turn
+        game.endTurn();
+        
+        // when peddersen plays brown rice
+        Card brownRice = game.makeCard("Brown Rice", 1, 1, 2, Player.PEDDERSEN, "Deal 1 damage to opponent hero.");
+        game.playCard(Player.PEDDERSEN, brownRice, 0);
+
+        // then findus hero should lose two health
+        assertThat(game.getHero(Player.FINDUS).getHealth(), is(20));
+    }
+
+    @Test
+    public void findusPlaysTwoCardsAndThenTomatoSaladHasCorrectEffect() {
+        // given a game where findus plays french fries and green salad
+        Card frenchFries = game.makeCard("French Fries", 1, 2, 1, Player.FINDUS, null);
+        game.playCard(Player.FINDUS, frenchFries, 0);
+
+        Card greenSalad = game.makeCard("Green Salad", 2, 2, 3, Player.FINDUS, null);
+        game.playCard(Player.FINDUS, greenSalad, 1);   
+
+        // when he plays tomato salad
+        testIndexStrategy.setIndex(0);
+
+        TestHelper.advanceGameNRounds(game, 1);
+        Card tomatoSalad = game.makeCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion.");
+        game.playCard(Player.FINDUS, tomatoSalad, 0);
+
+        // then french fries has +1 attack
+        assertThat(frenchFries.getAttack(), is(3));
     }
 }

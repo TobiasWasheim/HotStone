@@ -14,12 +14,19 @@ public class EffectDishDeckCardEffectStrategy implements CardEffectStrategy{
     private final MutableGame game;
     private final IndexStrategy indexStrategy;
     private final HashMap<String, Runnable> effectMap;
+    private Player owner;
+    private ArrayList<Card> ownerField;
+    private ArrayList<Card> enemyField;
 
-    public EffectDishDeckCardEffectStrategy(MutableGame game, IndexStrategy indexStrategy) throws NoSuchMethodException {
+    public EffectDishDeckCardEffectStrategy(MutableGame game, IndexStrategy indexStrategy) {
         this.indexStrategy = indexStrategy;        
         this.game = game;
         this.effectMap = new HashMap<>();
-        // effectMap.put("Brown Rice",() -> executeBrownRice());
+        effectMap.put("Brown Rice", () -> this.executeBrownRice());
+        effectMap.put("Tomato Salad", () -> this.executeTomatoSalad());
+        this.owner = null;
+        this.ownerField = null;
+        this.enemyField = null;
     }
 
     @Override
@@ -47,18 +54,19 @@ public class EffectDishDeckCardEffectStrategy implements CardEffectStrategy{
 
     @Override
     public void executeCardEffect(Card card) {
-        // effectMap.get(card.getName()).run();
+        if (!effectMap.keySet().contains(card.getName())) {return;}
+        effectMap.get(card.getName()).run();
     }
 
-    public void executeBrownRice(Player owner) {
-        adjustHeroHealth(Player.computeOpponent(owner), -1);
+    public void executeBrownRice() {
+        adjustHeroHealth(Player.computeOpponent(this.owner), -1);
     }
 
-    public void executeTomatoSalad(ArrayList<Card> field) {
-        int bound = field.size();
+    public void executeTomatoSalad() {
+        int bound = ownerField.size();
         int index = indexStrategy.getIndex(bound);
 
-        addAttackToMinion(field.get(index), 1);
+        addAttackToMinion(ownerField.get(index), 1);
     }
 
     public void executePokeBowl(Player owner){
@@ -81,5 +89,11 @@ public class EffectDishDeckCardEffectStrategy implements CardEffectStrategy{
         int index = indexStrategy.getIndex(bound);
 
         addAttackToMinion(field.get(index), 2);
+    }
+
+    public void setGameState(Player owner, ArrayList<Card> ownerField, ArrayList<Card> enemyField) {
+        this.owner = owner;
+        this.ownerField = ownerField;
+        this.enemyField = enemyField;
     }
 }
