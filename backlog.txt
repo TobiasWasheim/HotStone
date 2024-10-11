@@ -1,1 +1,1 @@
-- Implement SemiStone
+- Implement ThetaStone
