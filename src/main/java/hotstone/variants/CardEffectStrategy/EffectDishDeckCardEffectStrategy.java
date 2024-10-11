@@ -5,22 +5,23 @@ import java.util.HashMap;
 
 import hotstone.framework.Card;
 import hotstone.framework.CardEffectStrategy;
+import hotstone.framework.GameEffectsStrategy;
 import hotstone.framework.IndexStrategy;
 import hotstone.framework.Player;
-import hotstone.privateinterfaces.MutableGame;
 
 public class EffectDishDeckCardEffectStrategy implements CardEffectStrategy{
 
-    private final MutableGame game;
+    private final GameEffectsStrategy effectsStrategy;
     private final IndexStrategy indexStrategy;
     private final HashMap<String, Runnable> effectMap;
     private Player owner;
     private ArrayList<Card> ownerField;
     private ArrayList<Card> enemyField;
 
-    public EffectDishDeckCardEffectStrategy(MutableGame game, IndexStrategy indexStrategy) {
-        this.indexStrategy = indexStrategy;        
-        this.game = game;
+
+    public EffectDishDeckCardEffectStrategy(GameEffectsStrategy effectsStrategy, IndexStrategy indexStrategy) {
+        this.indexStrategy = indexStrategy;     
+        this.effectsStrategy = effectsStrategy;   
         this.effectMap = new HashMap<>();
         effectMap.put("Brown Rice", () -> this.executeBrownRice());
         effectMap.put("Tomato Salad", () -> this.executeTomatoSalad());
@@ -34,65 +35,42 @@ public class EffectDishDeckCardEffectStrategy implements CardEffectStrategy{
     }
 
     @Override
-    public void addAttackToMinion(Card card, int amount) {
-        game.adjustCardAttack(card, amount);
-    }
-
-    @Override
-    public void adjustHeroHealth(Player who, int amount) {
-        game.adjustHeroHealth(who, amount);
-    }
-
-    @Override
-    public void drawCards(Player who, int amount) {
-        for (int i = 0; i < amount; i++) {
-            game.drawCardFor(who);
-        }
-    }
-
-    @Override
-    public void destroyMinion(Card card) {
-        game.adjustCardHealth(card, -card.getHealth());
-        game.removeCardFromFieldIfDead(card);
-    }
-
-    @Override
     public void executeCardEffect(Card card) {
         if (!effectMap.keySet().contains(card.getName())) {return;}
         effectMap.get(card.getName()).run();
     }
 
     public void executeBrownRice() {
-        adjustHeroHealth(Player.computeOpponent(this.owner), -1);
+        effectsStrategy.adjustHeroHealth(Player.computeOpponent(this.owner), -1);
     }
 
     public void executeTomatoSalad() {
         int bound = ownerField.size();
         int index = indexStrategy.getIndex(bound);
 
-        addAttackToMinion(ownerField.get(index), 1);
+        effectsStrategy.adjustMinionAttack(ownerField.get(index), 1);
     }
 
     public void executePokeBowl(){
-        adjustHeroHealth(this.owner, 2);
+        effectsStrategy.adjustHeroHealth(this.owner, 2);
     }
 
     public void executeNoodleSoup() {
-        drawCards(this.owner, 1);
+        effectsStrategy.drawCards(this.owner, 1);
     }
 
     public void executeSpringRolls() {
         int bound = enemyField.size();
         int index = indexStrategy.getIndex(bound);
 
-        destroyMinion(enemyField.get(index));
+        effectsStrategy.destroyMinion(enemyField.get(index));
     }
 
     public void executeBakedSalmon() {
         int bound = enemyField.size();
         int index = indexStrategy.getIndex(bound);
 
-        addAttackToMinion(enemyField.get(index), 2);
+        effectsStrategy.adjustMinionAttack(enemyField.get(index), 2);
     }
 
     public void setGameState(Player owner, ArrayList<Card> ownerField, ArrayList<Card> enemyField) {

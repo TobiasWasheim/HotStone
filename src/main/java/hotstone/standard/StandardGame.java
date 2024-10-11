@@ -37,6 +37,7 @@ import hotstone.privateinterfaces.MutableHero;
 import static hotstone.standard.StandardHero.powerAbilityActivation.ACTIVE;
 import static hotstone.standard.StandardHero.powerAbilityActivation.INACTIVE;
 import hotstone.variants.CardEffectStrategy.EffectDishDeckCardEffectStrategy;
+import hotstone.variants.GameEffectsStrategy.EffectStrategy;
 
 /** This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
@@ -96,7 +97,7 @@ public class StandardGame implements Game, MutableGame {
     this.manaStrategy = gameFactory.createManaStrategy();
     this.heroStrategyMap = gameFactory.createHeroStrategy(Player.FINDUS, Player.PEDDERSEN);
     this.deckBuildingStrategy = gameFactory.createDeckBuildingStrategy();
-    this.cardEffectStrategy = gameFactory.createCardEffectStrategy(this);
+    this.cardEffectStrategy = gameFactory.createCardEffectStrategy(new EffectStrategy(this));
 
     // Peddersen and Findus initial deck at game start (7 cards)
     this.deckMap = new HashMap<>();

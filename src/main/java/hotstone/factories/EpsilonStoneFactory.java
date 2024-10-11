@@ -4,6 +4,7 @@ import java.util.HashMap;
 
 import hotstone.framework.CardEffectStrategy;
 import hotstone.framework.DeckBuildingStrategy;
+import hotstone.framework.GameEffectsStrategy;
 import hotstone.framework.GameFactory;
 import hotstone.framework.HeroStrategy;
 import hotstone.framework.IndexStrategy;
@@ -48,8 +49,11 @@ public class EpsilonStoneFactory implements GameFactory{
     }
 
     @Override
-    public CardEffectStrategy createCardEffectStrategy(MutableGame game) {
+    public CardEffectStrategy createCardEffectStrategy(GameEffectsStrategy gameEffectsStrategy) {
         return null;
     }
-    
+    @Override
+    public GameEffectsStrategy createGameEffectsStrategy(MutableGame game) {
+        return null;
+    }   
 }

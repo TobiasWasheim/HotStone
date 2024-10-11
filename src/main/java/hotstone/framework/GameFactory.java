@@ -13,5 +13,7 @@ public interface GameFactory {
 
     public WinningStrategy createWinningStrategy();
 
-    public CardEffectStrategy createCardEffectStrategy(MutableGame game);
+    public CardEffectStrategy createCardEffectStrategy(GameEffectsStrategy gameEffectsStrategy);
+
+    public GameEffectsStrategy createGameEffectsStrategy (MutableGame game);
 }

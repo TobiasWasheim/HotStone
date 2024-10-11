@@ -15,6 +15,7 @@ import hotstone.testClasses.DeterminedIndexStrategy;
 import hotstone.testClasses.SpyGame;
 import hotstone.utility.TestHelper;
 import hotstone.variants.CardEffectStrategy.EffectDishDeckCardEffectStrategy;
+import hotstone.variants.GameEffectsStrategy.EffectStrategy;
 
 
 public class TestEtaStone {
@@ -23,6 +24,7 @@ public class TestEtaStone {
     private SpyGame spyGame;
     private EffectDishDeckCardEffectStrategy cardEffectStrategy;
     private DeterminedIndexStrategy testIndexStrategy;
+    private EffectStrategy effectStrategy;
 
     // Fixture for DeltaStone testing
     @BeforeEach
@@ -37,7 +39,9 @@ public class TestEtaStone {
         });
         spyGame = new SpyGame();
 
-        cardEffectStrategy = new EffectDishDeckCardEffectStrategy(spyGame, testIndexStrategy);
+        effectStrategy = new EffectStrategy(spyGame);
+        cardEffectStrategy = new EffectDishDeckCardEffectStrategy(effectStrategy, testIndexStrategy);
+    
   }
 
     // Deck Building
