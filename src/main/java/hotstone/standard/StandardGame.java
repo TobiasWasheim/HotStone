@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import hotstone.framework.Card;
+import hotstone.framework.CardEffectStrategy;
 import hotstone.framework.DeckBuildingStrategy;
 import hotstone.framework.Game;
 import hotstone.framework.GameFactory;
@@ -30,8 +31,13 @@ import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.framework.WinningStrategy;
+import hotstone.privateinterfaces.MutableCard;
+import hotstone.privateinterfaces.MutableGame;
+import hotstone.privateinterfaces.MutableHero;
 import static hotstone.standard.StandardHero.powerAbilityActivation.ACTIVE;
 import static hotstone.standard.StandardHero.powerAbilityActivation.INACTIVE;
+import hotstone.variants.CardEffectStrategy.EffectDishDeckCardEffectStrategy;
+import hotstone.variants.GameEffectsStrategy.EffectStrategy;
 
 /** This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
@@ -59,7 +65,7 @@ import static hotstone.standard.StandardHero.powerAbilityActivation.INACTIVE;
 
 // test
 
-public class StandardGame implements Game {
+public class StandardGame implements Game, MutableGame {
   
   // Player turn 
   private int turnNumber = 0;
@@ -81,6 +87,8 @@ public class StandardGame implements Game {
   private ManaStrategy manaStrategy;
   private HashMap<Player,HeroStrategy> heroStrategyMap;
   private DeckBuildingStrategy deckBuildingStrategy;
+  private CardEffectStrategy cardEffectStrategy;
+  private final EffectStrategy effectStrategy;
 
 
   public StandardGame(GameFactory gameFactory) {
@@ -90,6 +98,8 @@ public class StandardGame implements Game {
     this.manaStrategy = gameFactory.createManaStrategy();
     this.heroStrategyMap = gameFactory.createHeroStrategy(Player.FINDUS, Player.PEDDERSEN);
     this.deckBuildingStrategy = gameFactory.createDeckBuildingStrategy();
+    this.effectStrategy = new EffectStrategy(this);
+    this.cardEffectStrategy = gameFactory.createCardEffectStrategy(effectStrategy);
 
     // Peddersen and Findus initial deck at game start (7 cards)
     this.deckMap = new HashMap<>();
@@ -221,6 +231,7 @@ public class StandardGame implements Game {
 
     removeCardFromHand(who, card);
     changeAvailableManaFor(who, card);
+    executeCardEffect(who, card);
     addCardToField(who, card, atIndex);
 
     return Status.OK;
@@ -264,18 +275,21 @@ public class StandardGame implements Game {
     return Status.OK;
   }
 
+  @Override
   public void adjustHeroHealth(Player who, int amount) {
-    StandardHero hero = (StandardHero) this.getHero(who);
+    MutableHero hero = (MutableHero) this.getHero(who);
     hero.adjustHealth(amount);
   }
 
+  @Override
   public void adjustCardHealth(Card card, int amount) {
-    StandardCard stdCard = (StandardCard) card;
+    MutableCard stdCard = (MutableCard) card;
     stdCard.adjustHealth(amount);
   }
 
+  @Override
   public void adjustCardAttack(Card card, int amount) {
-    StandardCard stdCard = (StandardCard) card;
+    MutableCard stdCard = (MutableCard) card;
     stdCard.adjustAttack(amount);
   }
 
@@ -283,12 +297,16 @@ public class StandardGame implements Game {
   // Helper methods ----------------------------------------------------------------
   
     private void executeUsePower(Player who) {
-      StandardHero hero = (StandardHero) this.getHero(who);
+      MutableHero hero = (MutableHero) this.getHero(who);
       HeroStrategy heroStrategy = heroStrategyMap.get(who);
       
       hero.spendMana(GameConstants.HERO_POWER_COST);
       hero.setPowerAbility(INACTIVE);
-      heroStrategy.usePower(this);
+
+      ArrayList<Card> ownerField = (ArrayList<Card>) getField(who);
+      ArrayList<Card> enemyField = (ArrayList<Card>) getField(Player.computeOpponent(who));
+      heroStrategy.setGameState(who, ownerField, enemyField);
+      heroStrategy.usePower(this.effectStrategy);
     }
 
   private Status usePowerStatus(Player who) {
@@ -311,17 +329,20 @@ public class StandardGame implements Game {
     removeCardFromFieldIfDead(defendingCard);
   }
 
-  private void adjustHealthOf(Card card, int amount) {
-    StandardCard stdCard = (StandardCard) card;
+
+  @Override
+  public void adjustHealthOf(Card card, int amount) {
+    MutableCard stdCard = (MutableCard) card;
     stdCard.adjustHealth(amount);
   }
-
-  private void deactivateCard(Card card) {
-    StandardCard stdCard = (StandardCard) card;
+  @Override
+  public void deactivateCard(Card card) {
+    MutableCard stdCard = (MutableCard) card;
     stdCard.inactive();
   }
-
-  private void removeCardFromFieldIfDead(Card card) {
+  
+  @Override
+  public void removeCardFromFieldIfDead(Card card) {
     ArrayList<Card> field = (ArrayList<Card>) getField(card.getOwner());
     if (card.getHealth() <= 0) {field.remove(card);}
   }
@@ -330,7 +351,7 @@ public class StandardGame implements Game {
 
   private void executeAttackOnHero(Card card) {
     Player defendingPlayer = Player.computeOpponent(card.getOwner());
-    StandardHero defendingHero = (StandardHero) this.getHero(defendingPlayer);
+    MutableHero defendingHero = (MutableHero) this.getHero(defendingPlayer);
 
     defendingHero.adjustHealth(-1*card.getAttack());
   }
@@ -340,8 +361,8 @@ public class StandardGame implements Game {
     return this.deckBuildingStrategy.buildDeck(this, who);
   }
 
-  public Card makeCard(String name, int manaCost, int attack, int health, Player owner) {
-    return new StandardCard(name, manaCost, attack, health, owner);
+  public Card makeCard(String name, int manaCost, int attack, int health, Player owner, String effectDescription) {
+    return new StandardCard(name, manaCost, attack, health, owner, effectDescription);
   }
 
   public ArrayList<Card> getDeck(Player who) {
@@ -388,16 +409,18 @@ public class StandardGame implements Game {
 
   // Helper methods for endturn() 
 
-  private void activateCardsInFieldFor(Player who) {
+  @Override
+  public void activateCardsInFieldFor(Player who) {
     for (Card card : this.getField(who)) {
-      StandardCard stdCard = (StandardCard) card;
+      MutableCard stdCard = (MutableCard) card;
       stdCard.activate();
     }
   }
 
 
-  private void drawCardFor(Player who) {
-    StandardHero hero = (StandardHero) this.heroMap.get(who);
+  @Override
+  public void drawCardFor(Player who) {
+    MutableHero hero = (MutableHero) this.heroMap.get(who);
     ArrayList<Card> deck = this.deckMap.get(who);
     ArrayList<Card> hand = this.handMap.get(who);
 
@@ -411,17 +434,20 @@ public class StandardGame implements Game {
     }
   }
 
-  private void increaseTurnNumberBy(int value) {
+  @Override
+  public void increaseTurnNumberBy(int value) {
       this.turnNumber += value;
   }
 
-  private void resetHeroPowerFor(Player who) {
-      StandardHero hero = (StandardHero) getHero(who);
+  @Override
+  public void resetHeroPowerFor(Player who) {
+      MutableHero hero = (MutableHero) getHero(who);
       hero.setPowerAbility(ACTIVE);
   }
 
-  private void resetManaFor(Player who) {
-    StandardHero hero = (StandardHero) getHero(who);
+  @Override
+  public void resetManaFor(Player who) {
+    MutableHero hero = (MutableHero) getHero(who);
     int mana = this.manaStrategy.manaProduction(getTurnNumber());
     hero.setMana(mana);
   }
@@ -436,18 +462,31 @@ public class StandardGame implements Game {
     return Status.OK;
   }
 
-  private void removeCardFromHand(Player who, Card card) {
+  @Override
+  public void removeCardFromHand(Player who, Card card) {
     ArrayList<Card> hand = handMap.get(who);
     hand.remove(card);
   }
 
-  private void changeAvailableManaFor(Player who, Card card) {
+  @Override
+  public void changeAvailableManaFor(Player who, Card card) {
     StandardHero hero = (StandardHero) getHero(who);
 
     hero.setMana(hero.getMana()-card.getManaCost());
   }
 
-  private void addCardToField(Player who, Card card, int index) {
+  public void executeCardEffect(Player who, Card card) {
+    if(cardEffectStrategy==null){return;}
+    EffectDishDeckCardEffectStrategy cardEffectStrategy = (EffectDishDeckCardEffectStrategy) this.cardEffectStrategy;
+
+    ArrayList<Card> ownerField = (ArrayList<Card>) this.getField(who);
+    ArrayList<Card> enemyField = (ArrayList<Card>) this.getField(Player.computeOpponent(who));
+    cardEffectStrategy.setGameState(who, ownerField, enemyField);
+    cardEffectStrategy.executeCardEffect(card);
+  }
+
+  @Override
+  public void addCardToField(Player who, Card card, int index) {
     ArrayList<Card> field = this.fieldMap.get(who);
     field.add(index,card);
   }

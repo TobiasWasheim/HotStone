@@ -2,12 +2,15 @@ package hotstone.factories;
 
 import java.util.HashMap;
 
+import hotstone.framework.CardEffectStrategy;
 import hotstone.framework.DeckBuildingStrategy;
+import hotstone.framework.GameEffectsStrategy;
 import hotstone.framework.GameFactory;
 import hotstone.framework.HeroStrategy;
 import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
+import hotstone.privateinterfaces.MutableGame;
 import hotstone.variants.DeckBuildingStrategy.DishDeckBuildingStrategy;
 import hotstone.variants.HeroStrategy.BabyHeroStrategy;
 import hotstone.variants.ManaStrategy.ConstantFiveManaStrategy;
@@ -38,4 +41,12 @@ public class DeltaStoneFactory implements GameFactory {
         return new FindusTurnFourWinningStrategy();
     }
 
+    @Override
+    public CardEffectStrategy createCardEffectStrategy(GameEffectsStrategy gameEffectsStrategy) {
+        return null;
+    }
+    @Override
+    public GameEffectsStrategy createGameEffectsStrategy(MutableGame game) {
+        return null;
+    }
 }

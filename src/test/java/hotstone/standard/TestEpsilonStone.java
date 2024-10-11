@@ -9,23 +9,23 @@ import hotstone.factories.EpsilonStoneFactory;
 import hotstone.framework.Card;
 import hotstone.framework.GameFactory;
 import hotstone.framework.Hero;
-import hotstone.framework.HeroPowerIndexStrategy;
+import hotstone.framework.IndexStrategy;
 import hotstone.framework.Player;
 import hotstone.testStrategies.DeterminedHeroPowerIndexStrategy;
 import hotstone.utility.TestHelper;
 
 public class TestEpsilonStone {
     private StandardGame game;
-    private DeterminedHeroPowerIndexStrategy testIndexStrategy;
+    private DeterminedIndexStrategy testIndexStrategy;
 
     /** Fixture for EpsilonStone testing. */
     @BeforeEach
     public void setUp() {
-        this.testIndexStrategy = new DeterminedHeroPowerIndexStrategy();
+        this.testIndexStrategy = new DeterminedIndexStrategy();
 
         GameFactory testFactory = new EpsilonStoneFactory(){
             @Override
-            public HeroPowerIndexStrategy createHeroPowerIndexStrategy() {
+            public IndexStrategy createHeroPowerIndexStrategy() {
                 return testIndexStrategy;
             }
         };

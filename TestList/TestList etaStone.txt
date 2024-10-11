@@ -1,0 +1,23 @@
+Deck building
+ -[OK] Findus has decksize 18 in the beginning of round 1
+ -[OK] Findus first card is either Brown Rice or French Fries
+ -[OK] Findus' second card costs two mana or less
+ -[OK] Peddersen's third card costs four mana or less
+ -[OK] Findus has two of the same cards for each nine cards 
+
+Card Effects unit tests
+ -[OK] Brown Rice has correct effect
+ -[OK] Tomato Salad has correct effect
+ -[OK] Poke Bowl has correct effect
+ -[OK] Noodle Soup has correct effect
+ -[OK] Spring Roll has correct effect
+ -[OK] Baked Salmon has correct effect
+
+Card Effects Integration tests
+-[OK] Peddersen plays Brown Rice. Findus' hero has 20 health - Brown Rice has correct effect
+-[OK] Findus plays French Fries (field index 0) and Green Salad (index 1). Playing Tomato Salad French Fries has +3 attack.
+-[OK] Findus plays Poke Bowl then his hero has 23 health
+-[OK] Findus plays Noodle Soup then has 3 cards in hand
+-[OK] Findus Plays French Fries and Green Salad, Peddersen plays Spring Roll and French Fries is destroyed.
+-[OK] Findus Plays French Fries and Green Salad, Peddersen plays Baked Salmon and Green Salad has 4 attack.
+

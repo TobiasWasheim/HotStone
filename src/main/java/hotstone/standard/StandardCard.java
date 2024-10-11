@@ -2,8 +2,9 @@ package hotstone.standard;
 
 import hotstone.framework.Card;
 import hotstone.framework.Player;
+import hotstone.privateinterfaces.MutableCard;
 
-public class StandardCard implements Card {
+public class StandardCard implements Card, MutableCard {
 
     private String name;
     private int manaCost;
@@ -11,13 +12,15 @@ public class StandardCard implements Card {
     private int health;
     private Player owner;
     private boolean active = false; // setter and getter methods, default value is cards are inactive
+    private String effectDescription;
 
-    public StandardCard(String name, int manaCost, int attack, int health, Player owner){
+    public StandardCard(String name, int manaCost, int attack, int health, Player owner, String effectDescription){
         this.name=name;
         this.manaCost = manaCost;
         this.attack = attack;
         this.health = health; 
         this.owner = owner;
+        this.effectDescription = effectDescription;
     }
 
     // Getter method - gets name of card
@@ -53,25 +56,28 @@ public class StandardCard implements Card {
     // Getter method - gets effect description of card
     @Override
     public String getEffectDescription() {
-        // No effect descriptions in alphaStone
-        return null;
+        return effectDescription;
     }
 
     // Adjusts health of card
+    @Override
     public void adjustHealth(int value) {
         this.health += value;
     }
 
+    @Override
     public void adjustAttack(int value) {
         this.attack += value;
     }
 
     // Make card inactive
+    @Override
     public void inactive() {
         this.active = false;
     }
 
     // Activate card
+    @Override
     public void activate() {
         this.active = true;
     }

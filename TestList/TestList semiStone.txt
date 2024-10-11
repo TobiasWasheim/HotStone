@@ -1,0 +1,17 @@
+Heros
+-[OK] Findus is hero type Thai
+-[OK] Peddersen is hero type French
+-[OK] Findius is hero type Italian
+-[OK] Peddersen is hero type Danish
+
+Manaproduction
+-[OK] Findus has 6 mana at turn 6
+
+Winner
+-[OK] Peddersen health is zero. Findus wins. 
+
+Deck Building
+-[OK] Findus first card is either Brown Rice or French Fries
+
+Card Effect
+-[OK] Tomato Salad has correct effect

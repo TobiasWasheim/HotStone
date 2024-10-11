@@ -1,13 +1,24 @@
 package hotstone.variants.HeroStrategy;
 
+import java.util.ArrayList;
+
 import hotstone.framework.Card;
-import hotstone.framework.Game;
+import hotstone.framework.GameEffectsStrategy;
 import hotstone.framework.HeroStrategy;
 import hotstone.framework.Player;
 import hotstone.standard.GameConstants;
-import hotstone.standard.StandardGame;
 
 public class DanishChefHeroStrategy implements HeroStrategy {
+
+    private Player owner;
+    private ArrayList<Card> ownerField;
+    private ArrayList<Card> enemyField;
+
+    public DanishChefHeroStrategy() {
+        this.owner = null;
+        this.ownerField = null;
+        this.enemyField = null;
+    }
 
     @Override
     public String getType() {
@@ -20,12 +31,14 @@ public class DanishChefHeroStrategy implements HeroStrategy {
     }
 
     @Override
-    public void usePower(Game game) {
-        StandardGame stdGame = (StandardGame) game;
-        Player player = stdGame.getPlayerInTurn();
-        Card sovs = stdGame.makeCard("Sovs", 1, 1, 1, player);
-        game.playCard(player, sovs, 0);
-        return;
+    public void usePower(GameEffectsStrategy effectsStrategy) {
+        effectsStrategy.summonMinion(this.owner, "Sovs", 1, 1, 1, this.owner, null);
     }
     
+    @Override
+    public void setGameState(Player owner, ArrayList<Card> ownerField, ArrayList<Card> enemyField) {
+        this.owner = owner;
+        this.ownerField = ownerField;
+        this.enemyField = enemyField;
+    }
 }

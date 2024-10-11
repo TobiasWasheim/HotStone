@@ -1,6 +1,6 @@
 package hotstone.framework;
 
-public interface HeroPowerIndexStrategy {
+public interface IndexStrategy {
 
 
 int getIndex(int bound);

@@ -2,8 +2,9 @@ package hotstone.standard;
 
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
+import hotstone.privateinterfaces.MutableHero;
 
-public class StandardHero implements Hero {
+public class StandardHero implements Hero, MutableHero {
 
     public enum powerAbilityActivation {ACTIVE, INACTIVE};
 
@@ -21,15 +22,18 @@ public class StandardHero implements Hero {
     }
 
     // Setter method - adjust health from a delta value
+    @Override
     public void adjustHealth(int value) {
         this.health += value;
     }
 
     // Setter method - sets mana
+    @Override
     public void setMana(int value) {
         this.mana = value;
     }
     // Setter method - changes the value of mana by "value" 
+    @Override
     public void spendMana(int value) {
         this.mana -= value;
     }
@@ -71,6 +75,7 @@ public class StandardHero implements Hero {
     }
     
     // Setter method - sets power ability to true or false
+    @Override
     public void setPowerAbility(powerAbilityActivation AbilityStatus) {
         
         if (AbilityStatus == powerAbilityActivation.ACTIVE) {this.powerAbility = true;}

@@ -2,17 +2,20 @@ package hotstone.factories;
 
 import java.util.HashMap;
 
+import hotstone.framework.CardEffectStrategy;
 import hotstone.framework.DeckBuildingStrategy;
+import hotstone.framework.GameEffectsStrategy;
 import hotstone.framework.GameFactory;
-import hotstone.framework.HeroPowerIndexStrategy;
 import hotstone.framework.HeroStrategy;
+import hotstone.framework.IndexStrategy;
 import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
+import hotstone.privateinterfaces.MutableGame;
 import hotstone.variants.DeckBuildingStrategy.SpanishDeckBuildingStrategy;
-import hotstone.variants.HeroPowerIndexStrategy.RandomHeroPowerIndexStrategy;
 import hotstone.variants.HeroStrategy.FrenchChefHeroStrategy;
 import hotstone.variants.HeroStrategy.ItalianChefHeroStrategy;
+import hotstone.variants.IndexStrategy.RandomIndexStrategy;
 import hotstone.variants.ManaStrategy.ConstantThreeManaStrategy;
 import hotstone.variants.WinningStrategy.FindusTurnFourWinningStrategy;
 
@@ -23,8 +26,8 @@ public class EpsilonStoneFactory implements GameFactory{
         return new SpanishDeckBuildingStrategy();
     }
 
-    public HeroPowerIndexStrategy createHeroPowerIndexStrategy() {
-        return new RandomHeroPowerIndexStrategy();
+    public IndexStrategy createHeroPowerIndexStrategy() {
+        return new RandomIndexStrategy();
     }
 
     @Override
@@ -44,5 +47,13 @@ public class EpsilonStoneFactory implements GameFactory{
     public WinningStrategy createWinningStrategy() {
         return new FindusTurnFourWinningStrategy();
     }
-    
+
+    @Override
+    public CardEffectStrategy createCardEffectStrategy(GameEffectsStrategy gameEffectsStrategy) {
+        return null;
+    }
+    @Override
+    public GameEffectsStrategy createGameEffectsStrategy(MutableGame game) {
+        return null;
+    }   
 }
