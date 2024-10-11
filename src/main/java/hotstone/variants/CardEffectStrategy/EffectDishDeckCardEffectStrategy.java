@@ -24,6 +24,10 @@ public class EffectDishDeckCardEffectStrategy implements CardEffectStrategy{
         this.effectMap = new HashMap<>();
         effectMap.put("Brown Rice", () -> this.executeBrownRice());
         effectMap.put("Tomato Salad", () -> this.executeTomatoSalad());
+        effectMap.put("Poke Bowl",() -> this.executePokeBowl());
+        effectMap.put("Noodle Soup", () -> this.executeNoodleSoup());
+        effectMap.put("Spring Rolls", () -> this.executeSpringRolls());
+        effectMap.put("Baked Salmon", () -> this.executeBakedSalmon());
         this.owner = null;
         this.ownerField = null;
         this.enemyField = null;
@@ -48,7 +52,7 @@ public class EffectDishDeckCardEffectStrategy implements CardEffectStrategy{
 
     @Override
     public void destroyMinion(Card card) {
-        game.adjustCardHealth(card, card.getHealth());
+        game.adjustCardHealth(card, -card.getHealth());
         game.removeCardFromFieldIfDead(card);
     }
 
@@ -69,26 +73,26 @@ public class EffectDishDeckCardEffectStrategy implements CardEffectStrategy{
         addAttackToMinion(ownerField.get(index), 1);
     }
 
-    public void executePokeBowl(Player owner){
-        adjustHeroHealth(owner, 2);
+    public void executePokeBowl(){
+        adjustHeroHealth(this.owner, 2);
     }
 
-    public void executeNoodleSoup(Player owner) {
-        drawCards(owner, 1);
+    public void executeNoodleSoup() {
+        drawCards(this.owner, 1);
     }
 
-    public void executeSpringRoll(ArrayList<Card> field) {
-        int bound = field.size();
+    public void executeSpringRolls() {
+        int bound = enemyField.size();
         int index = indexStrategy.getIndex(bound);
 
-        destroyMinion(field.get(index));
+        destroyMinion(enemyField.get(index));
     }
 
-    public void executeBakedSalmon(ArrayList<Card> field) {
-        int bound = field.size();
+    public void executeBakedSalmon() {
+        int bound = enemyField.size();
         int index = indexStrategy.getIndex(bound);
 
-        addAttackToMinion(field.get(index), 2);
+        addAttackToMinion(enemyField.get(index), 2);
     }
 
     public void setGameState(Player owner, ArrayList<Card> ownerField, ArrayList<Card> enemyField) {

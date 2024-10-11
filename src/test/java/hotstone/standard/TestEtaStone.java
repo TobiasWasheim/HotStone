@@ -148,7 +148,8 @@ public class TestEtaStone {
     public void pokeBowlHasCorrectEffect() {
         // given the card PokeBowl
         // when the effect is executed
-        cardEffectStrategy.executePokeBowl(Player.FINDUS);
+        cardEffectStrategy.setGameState(Player.FINDUS, null, null);
+        cardEffectStrategy.executePokeBowl();
 
         // the last call to game is adjustHeroHealth(Player.FINDUS,2)
         assertThat(spyGame.lastCall(), is("adjustHeroHealth(FINDUS,2)"));
@@ -158,14 +159,15 @@ public class TestEtaStone {
     public void noodleSoupHasCorrectEffect() {
         // given the card Noodle Soup
         // when the effect is executed
-        cardEffectStrategy.executeNoodleSoup(Player.FINDUS);
+        cardEffectStrategy.setGameState(Player.FINDUS, null, null);
+        cardEffectStrategy.executeNoodleSoup();
 
         // the last call to game is drawCardFor(FINDUS)
         assertThat(spyGame.lastCall(), is("drawCardFor(FINDUS)"));
     }
 
     @Test
-    public void springRollHasCorrectEffectForIndexZero() {
+    public void springRollsHasCorrectEffectForIndexZero() {
         // given the card spring roll
         this.testIndexStrategy.setIndex(0);
         ArrayList<Card> field = new ArrayList<>();
@@ -174,15 +176,16 @@ public class TestEtaStone {
         field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
 
         // when the effect is executed
-        cardEffectStrategy.executeSpringRoll(field);
+        cardEffectStrategy.setGameState(Player.PEDDERSEN, null, field);
+        cardEffectStrategy.executeSpringRolls();
 
         // the last call to game is removeCardFromFieldIfDead(Brown Rice)
         assertThat(spyGame.lastCall(), is("removeCardFromFieldIfDead(Brown Rice)"));
     }
 
     @Test
-    public void springRollHasCorrectEffectForIndexOne() {
-        // given the card spring roll
+    public void springRollsHasCorrectEffectForIndexOne() {
+        // given the card spring rolls
         this.testIndexStrategy.setIndex(1);
         ArrayList<Card> field = new ArrayList<>();
 
@@ -190,7 +193,8 @@ public class TestEtaStone {
         field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
 
         // when the effect is executed
-        cardEffectStrategy.executeSpringRoll(field);
+        cardEffectStrategy.setGameState(Player.PEDDERSEN, null, field);
+        cardEffectStrategy.executeSpringRolls();
 
         // the last call to game is removeCardFromFieldIfDead(Tomato Salad)
         assertThat(spyGame.lastCall(), is("removeCardFromFieldIfDead(Tomato Salad)"));
@@ -206,7 +210,8 @@ public class TestEtaStone {
         field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
         field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
 
-        cardEffectStrategy.executeBakedSalmon(field);
+        cardEffectStrategy.setGameState(Player.PEDDERSEN, null, field);
+        cardEffectStrategy.executeBakedSalmon();
         // the last call to game is adjustCardAttack(Brown Rice,2)
         assertThat(spyGame.lastCall(),is("adjustCardAttack(Brown Rice,2)"));
     }
@@ -220,7 +225,8 @@ public class TestEtaStone {
 
         field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
         field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
-        cardEffectStrategy.executeBakedSalmon(field);
+        cardEffectStrategy.setGameState(Player.PEDDERSEN, null, field);
+        cardEffectStrategy.executeBakedSalmon();
         // the last call to game is adjustCardAttack(Tomato Salad,2)
         assertThat(spyGame.lastCall(),is("adjustCardAttack(Tomato Salad,2)"));
     }
@@ -257,5 +263,65 @@ public class TestEtaStone {
 
         // then french fries has +1 attack
         assertThat(frenchFries.getAttack(), is(3));
+    }
+
+    @Test
+    public void findusPlaysBokeBallAndHeroHas23Health() {
+        // given a game
+        Card pokeBowl = game.makeCard("Poke Bowl", 3, 2, 3, Player.FINDUS, "Restore +2 health to hero.");
+        game.playCard(Player.FINDUS, pokeBowl, 0);
+
+        // assert that Findus' hero has 23 health
+        assertThat(game.getHero(Player.FINDUS).getHealth(),is(23));
+    }
+
+    @Test
+    public void findusPlaysNoodleSoupThenHas3CardsInHand() {
+        // Given a game where Findus plays Noodle Soup
+        Card noodleSoup = game.makeCard("Noodle Soup", 4, 5, 3, Player.FINDUS, "Draw a card.");
+        game.playCard(Player.FINDUS, noodleSoup, 0);
+        
+        // assert that Findus has four cards
+        assertThat(game.getHandSize(Player.FINDUS), is(4));
+    }
+
+    @Test
+    public void FindusPlaysTwoCardsPeddersenPlaysSpringRollFrenchFriesIsDestroyed() {
+        // Given a game where Findus plays French Fries and Green Salad
+        Card frenchFries = game.makeCard("French Fries", 1, 2, 1, Player.FINDUS, null);
+        game.playCard(Player.FINDUS, frenchFries, 0);
+
+        Card greenSalad = game.makeCard("Green Salad", 2, 2, 3, Player.FINDUS, null);
+        game.playCard(Player.FINDUS, greenSalad, 1);  
+
+        game.endTurn();
+        // Peddersen Plays Spring Roll
+        testIndexStrategy.setIndex(0);
+        Card springRolls = game.makeCard("Spring Rolls", 5, 3, 5, Player.PEDDERSEN, "Destroy a random opponent minion.");
+        game.playCard(Player.PEDDERSEN, springRolls, 0);
+
+        // assert that french is destroyed (has zero health and fieldsize is 1);
+        assertThat(frenchFries.getHealth(),is(0));
+        assertThat(game.getFieldSize(Player.FINDUS),is(1));
+    }
+
+    @Test
+    public void FindusPlaysTwoCardsPeddersenPlaysBakedSalmonGreenSaladHas4Attack() {
+        // Given a game where Findus plays French Fries and Green Salad
+        Card frenchFries = game.makeCard("French Fries", 1, 2, 1, Player.FINDUS, null);
+        game.playCard(Player.FINDUS, frenchFries, 0);
+
+        Card greenSalad = game.makeCard("Green Salad", 2, 2, 3, Player.FINDUS, null);
+        game.playCard(Player.FINDUS, greenSalad, 1);  
+
+        game.endTurn();
+        // Peddersen Plays Baked Salmon
+        testIndexStrategy.setIndex(1);
+
+        Card bakedSalmon = game.makeCard("Baked Salmon", 5, 7, 6, Player.PEDDERSEN, "");
+        game.playCard(Player.PEDDERSEN, bakedSalmon, 0);
+
+        // assert that Green salad has +2 attack
+        assertThat(greenSalad.getAttack(),is(4));
     }
 }
