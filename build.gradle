@@ -27,6 +27,8 @@ repositories {
 }
 
 dependencies {
+    implementation group: 'com.baerbak.maven',
+            name: 'wizardhub', version: '1.0.0'
     // Use JUnit Jupiter API for testing.
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.3'
     // Use JUnit Jupiter Engine for testing.
@@ -34,7 +36,7 @@ dependencies {
 
     // Use the Hamcrest matcher library
     testImplementation group: 'org.hamcrest',
-            name: 'hamcrest-library', version: '2.2'
+            name: 'hamcrest-library', version: '2.2'  
 }
 
 test {
