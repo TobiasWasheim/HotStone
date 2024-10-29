@@ -22,6 +22,7 @@ import java.util.HashMap;
 
 import hotstone.framework.Card;
 import hotstone.framework.DeckBuildingStrategy;
+import hotstone.framework.EffectStrategy;
 import hotstone.framework.Game;
 import hotstone.framework.GameFactory;
 import hotstone.framework.Hero;
@@ -35,6 +36,7 @@ import hotstone.privateinterfaces.MutableGame;
 import hotstone.privateinterfaces.MutableHero;
 import static hotstone.standard.StandardHero.powerAbilityActivation.ACTIVE;
 import static hotstone.standard.StandardHero.powerAbilityActivation.INACTIVE;
+import hotstone.variants.EffectStrategy.NoEffectStrategy;
 
 /** This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
@@ -353,7 +355,12 @@ public class StandardGame implements Game, MutableGame {
   }
 
   public Card makeCard(String name, int manaCost, int attack, int health, Player owner, String effectDescription) {
-    return new StandardCard(name, manaCost, attack, health, owner, effectDescription);
+    EffectStrategy effectStrategy = new NoEffectStrategy();
+    return new StandardCard(name, manaCost, attack, health, owner, effectDescription, effectStrategy);
+  }
+
+  public Card makeCard(String name, int manaCost, int attack, int health, Player owner, String effectDescription, EffectStrategy effectStrategy) {
+    return new StandardCard(name, manaCost, attack, health, owner, effectDescription, effectStrategy);
   }
 
   public ArrayList<Card> getDeck(Player who) {

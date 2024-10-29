@@ -1,17 +1,15 @@
 package hotstone.variants.HeroStrategy;
 
-import java.util.ArrayList;
-
-import hotstone.framework.Card;
+import hotstone.framework.EffectStrategy;
 import hotstone.framework.HeroStrategy;
-import hotstone.framework.Player;
 import hotstone.standard.GameConstants;
 
 public class ThaiChefHeroStrategy implements HeroStrategy{
+    private final EffectStrategy effectStrategy;
 
-    private Player owner;
-    private ArrayList<Card> ownerField;
-    private ArrayList<Card> enemyField;
+    public ThaiChefHeroStrategy(EffectStrategy effectStrategy) {
+        this.effectStrategy = effectStrategy;
+    }
 
     @Override
     public String getType() {
@@ -25,7 +23,7 @@ public class ThaiChefHeroStrategy implements HeroStrategy{
 
     @Override
     public void usePower() {
-
+        effectStrategy.executeEffect();
     }
 
     

@@ -8,8 +8,6 @@ import hotstone.privateinterfaces.MutableGame;
 
 public class AdjustMinionAttackEffectStrategy implements EffectStrategy{
 
-    public enum PlayerTarget {SELF, OPPONENT};
-
     private MutableGame game;
     private int value;
     private PlayerTarget playerTarget;

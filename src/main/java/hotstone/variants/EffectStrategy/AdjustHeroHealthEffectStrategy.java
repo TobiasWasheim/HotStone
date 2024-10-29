@@ -3,11 +3,8 @@ package hotstone.variants.EffectStrategy;
 import hotstone.framework.EffectStrategy;
 import hotstone.framework.Player;
 import hotstone.privateinterfaces.MutableGame;
-import hotstone.variants.EffectStrategy.AdjustHeroHealthEffectStrategy.PlayerTarget;
 
 public class AdjustHeroHealthEffectStrategy implements EffectStrategy {
-
-    public enum PlayerTarget {SELF, OPPONENT};
 
     private MutableGame game;
     private int value;

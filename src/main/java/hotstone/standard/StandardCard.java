@@ -1,6 +1,7 @@
 package hotstone.standard;
 
 import hotstone.framework.Card;
+import hotstone.framework.EffectStrategy;
 import hotstone.framework.Player;
 import hotstone.privateinterfaces.MutableCard;
 
@@ -13,14 +14,16 @@ public class StandardCard implements Card, MutableCard {
     private Player owner;
     private boolean active = false; // setter and getter methods, default value is cards are inactive
     private String effectDescription;
+    private final EffectStrategy effectStrategy;
 
-    public StandardCard(String name, int manaCost, int attack, int health, Player owner, String effectDescription){
+    public StandardCard(String name, int manaCost, int attack, int health, Player owner, String effectDescription, EffectStrategy effectStrategy){
         this.name=name;
         this.manaCost = manaCost;
         this.attack = attack;
         this.health = health; 
         this.owner = owner;
         this.effectDescription = effectDescription;
+        this.effectStrategy = effectStrategy;
     }
 
     // Getter method - gets name of card
@@ -86,5 +89,9 @@ public class StandardCard implements Card, MutableCard {
     @Override
     public boolean isActive() {
         return this.active;
+    }
+
+    public void executeEffect() {
+        effectStrategy.executeEffect();
     }
 }

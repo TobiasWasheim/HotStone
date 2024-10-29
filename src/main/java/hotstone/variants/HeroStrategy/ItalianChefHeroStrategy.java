@@ -1,22 +1,18 @@
 package hotstone.variants.HeroStrategy;
 
-import java.util.ArrayList;
-
-import hotstone.framework.Card;
+import hotstone.framework.EffectStrategy;
 import hotstone.framework.HeroStrategy;
 import hotstone.framework.IndexStrategy;
-import hotstone.framework.Player;
 import hotstone.standard.GameConstants;
 
 public class ItalianChefHeroStrategy implements HeroStrategy{
 
     private final IndexStrategy heroPowerIndexStrategy;
-    private Player owner;
-    private ArrayList<Card> ownerField;
-    private ArrayList<Card> enemyField;
+    private final EffectStrategy effectStrategy;
 
-    public ItalianChefHeroStrategy(IndexStrategy heroPowerIndexStrategy) {
+    public ItalianChefHeroStrategy(EffectStrategy effectStrategy, IndexStrategy heroPowerIndexStrategy) {
         this.heroPowerIndexStrategy = heroPowerIndexStrategy;
+        this.effectStrategy = effectStrategy;
     }
 
 
@@ -32,6 +28,7 @@ public class ItalianChefHeroStrategy implements HeroStrategy{
 
     @Override
     public void usePower() {
+        effectStrategy.executeEffect();
     }
 
 

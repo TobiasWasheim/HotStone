@@ -2,15 +2,13 @@ package hotstone.factories;
 
 import java.util.HashMap;
 
-import hotstone.framework.CardEffectStrategy;
 import hotstone.framework.DeckBuildingStrategy;
-import hotstone.framework.GameEffectsStrategy;
 import hotstone.framework.GameFactory;
 import hotstone.framework.HeroStrategy;
 import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
-import hotstone.privateinterfaces.MutableGame;
+import hotstone.standard.StandardGame;
 import hotstone.variants.DeckBuildingStrategy.SpanishDeckBuildingStrategy;
 import hotstone.variants.HeroStrategy.BabyHeroStrategy;
 import hotstone.variants.ManaStrategy.ConstantThreeManaStrategy;
@@ -24,7 +22,7 @@ public class AlphaStoneFactory implements GameFactory{
     }
 
     @Override
-    public HashMap<Player, HeroStrategy> createHeroStrategy(Player findus, Player peddersen) {
+    public HashMap<Player, HeroStrategy> createHeroStrategy(StandardGame game, Player findus, Player peddersen) {
         HashMap<Player,HeroStrategy> map = new HashMap<>();
         map.put(findus, new BabyHeroStrategy());
         map.put(peddersen, new BabyHeroStrategy());
@@ -39,15 +37,5 @@ public class AlphaStoneFactory implements GameFactory{
     @Override
     public WinningStrategy createWinningStrategy() {
         return new FindusTurnFourWinningStrategy();
-    }
-
-    @Override
-    public CardEffectStrategy createCardEffectStrategy(GameEffectsStrategy gameEffectsStrategy) {
-        return null;
-    }
-
-    @Override
-    public GameEffectsStrategy createGameEffectsStrategy(MutableGame game) {
-        return null;
     }
 }

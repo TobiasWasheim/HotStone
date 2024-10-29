@@ -2,19 +2,15 @@ package hotstone.factories;
 
 import java.util.HashMap;
 
-import hotstone.framework.CardEffectStrategy;
 import hotstone.framework.DeckBuildingStrategy;
-import hotstone.framework.GameEffectsStrategy;
 import hotstone.framework.GameFactory;
 import hotstone.framework.HeroStrategy;
 import hotstone.framework.IndexStrategy;
 import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
-import hotstone.privateinterfaces.MutableGame;
-import hotstone.variants.CardEffectStrategy.EffectDishDeckCardEffectStrategy;
+import hotstone.standard.StandardGame;
 import hotstone.variants.DeckBuildingStrategy.EffectDishDeckBuildingStrategy;
-import hotstone.variants.GameEffectsStrategy.EffectStrategy;
 import hotstone.variants.HeroStrategy.BabyHeroStrategy;
 import hotstone.variants.IndexStrategy.RandomIndexStrategy;
 import hotstone.variants.ManaStrategy.ConstantFiveManaStrategy;
@@ -28,7 +24,7 @@ public class EtaStoneFactory implements GameFactory {
     }
 
     @Override
-    public HashMap<Player, HeroStrategy> createHeroStrategy(Player findus, Player peddersen) {
+    public HashMap<Player, HeroStrategy> createHeroStrategy(StandardGame game, Player findus, Player peddersen) {
         HashMap<Player,HeroStrategy> map = new HashMap<>();
         map.put(findus, new BabyHeroStrategy());
         map.put(peddersen, new BabyHeroStrategy());
@@ -49,11 +45,4 @@ public class EtaStoneFactory implements GameFactory {
         return new RandomIndexStrategy();
     }
 
-    public CardEffectStrategy createCardEffectStrategy(GameEffectsStrategy gameEffectsStrategy) {
-        return new EffectDishDeckCardEffectStrategy(gameEffectsStrategy, createIndexStrategy());
-    }
-    @Override
-    public GameEffectsStrategy createGameEffectsStrategy(MutableGame game) {
-        return new EffectStrategy(game);
-    }
 }
