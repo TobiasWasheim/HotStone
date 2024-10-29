@@ -3,7 +3,6 @@ package hotstone.variants.HeroStrategy;
 import java.util.ArrayList;
 
 import hotstone.framework.Card;
-import hotstone.framework.GameEffectsStrategy;
 import hotstone.framework.HeroStrategy;
 import hotstone.framework.Player;
 import hotstone.standard.GameConstants;
@@ -25,15 +24,11 @@ public class ThaiChefHeroStrategy implements HeroStrategy{
     }
 
     @Override
-    public void usePower(GameEffectsStrategy effectsStrategy) {
-        effectsStrategy.adjustHeroHealth(Player.computeOpponent(owner), -2);
+    public void usePower() {
+
     }
 
-    @Override
-    public void setGameState(Player owner, ArrayList<Card> ownerField, ArrayList<Card> enemyField) {
-        this.owner = owner;
-        this.ownerField = ownerField;
-        this.enemyField = enemyField;
-    }
+    
+
     
 }

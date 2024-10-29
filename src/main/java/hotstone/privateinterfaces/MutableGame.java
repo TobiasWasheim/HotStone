@@ -1,9 +1,10 @@
 package hotstone.privateinterfaces;
 
 import hotstone.framework.Card;
+import hotstone.framework.Game;
 import hotstone.framework.Player;
 
-public interface MutableGame {
+public interface MutableGame extends Game {
 
 void adjustHeroHealth(Player who, int amount);
 

@@ -3,7 +3,6 @@ package hotstone.variants.HeroStrategy;
 import java.util.ArrayList;
 
 import hotstone.framework.Card;
-import hotstone.framework.GameEffectsStrategy;
 import hotstone.framework.HeroStrategy;
 import hotstone.framework.IndexStrategy;
 import hotstone.framework.Player;
@@ -32,22 +31,8 @@ public class ItalianChefHeroStrategy implements HeroStrategy{
     }
 
     @Override
-    public void usePower(GameEffectsStrategy effectsStrategy) {
-        boolean targetMinionAvaliable = ownerField.size() > 0;
-
-        if(!targetMinionAvaliable){return;}
-        
-        int bound = enemyField.size();
-        int index = heroPowerIndexStrategy.getIndex(bound);
-
-        effectsStrategy.adjustMinionAttack(ownerField.get(index), 2);
+    public void usePower() {
     }
 
-    @Override
-    public void setGameState(Player owner, ArrayList<Card> ownerField, ArrayList<Card> enemyField) {
-        this.owner = owner;
-        this.ownerField = ownerField;
-        this.enemyField = enemyField;
-    }
 
 }
