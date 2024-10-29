@@ -21,7 +21,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import hotstone.framework.Card;
-import hotstone.framework.CardEffectStrategy;
 import hotstone.framework.DeckBuildingStrategy;
 import hotstone.framework.Game;
 import hotstone.framework.GameFactory;
@@ -36,8 +35,6 @@ import hotstone.privateinterfaces.MutableGame;
 import hotstone.privateinterfaces.MutableHero;
 import static hotstone.standard.StandardHero.powerAbilityActivation.ACTIVE;
 import static hotstone.standard.StandardHero.powerAbilityActivation.INACTIVE;
-import hotstone.variants.CardEffectStrategy.EffectDishDeckCardEffectStrategy;
-import hotstone.variants.GameEffectsStrategy.EffectStrategy;
 
 /** This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
@@ -87,8 +84,6 @@ public class StandardGame implements Game, MutableGame {
   private ManaStrategy manaStrategy;
   private HashMap<Player,HeroStrategy> heroStrategyMap;
   private DeckBuildingStrategy deckBuildingStrategy;
-  private CardEffectStrategy cardEffectStrategy;
-  private final EffectStrategy effectStrategy;
 
 
   public StandardGame(GameFactory gameFactory) {
@@ -98,8 +93,6 @@ public class StandardGame implements Game, MutableGame {
     this.manaStrategy = gameFactory.createManaStrategy();
     this.heroStrategyMap = gameFactory.createHeroStrategy(Player.FINDUS, Player.PEDDERSEN);
     this.deckBuildingStrategy = gameFactory.createDeckBuildingStrategy();
-    this.effectStrategy = new EffectStrategy(this);
-    this.cardEffectStrategy = gameFactory.createCardEffectStrategy(effectStrategy);
 
     // Peddersen and Findus initial deck at game start (7 cards)
     this.deckMap = new HashMap<>();
@@ -231,7 +224,6 @@ public class StandardGame implements Game, MutableGame {
 
     removeCardFromHand(who, card);
     changeAvailableManaFor(who, card);
-    executeCardEffect(who, card);
     addCardToField(who, card, atIndex);
 
     return Status.OK;
@@ -305,8 +297,7 @@ public class StandardGame implements Game, MutableGame {
 
       ArrayList<Card> ownerField = (ArrayList<Card>) getField(who);
       ArrayList<Card> enemyField = (ArrayList<Card>) getField(Player.computeOpponent(who));
-      heroStrategy.setGameState(who, ownerField, enemyField);
-      heroStrategy.usePower(this.effectStrategy);
+      heroStrategy.usePower();
     }
 
   private Status usePowerStatus(Player who) {
@@ -473,16 +464,6 @@ public class StandardGame implements Game, MutableGame {
     StandardHero hero = (StandardHero) getHero(who);
 
     hero.setMana(hero.getMana()-card.getManaCost());
-  }
-
-  public void executeCardEffect(Player who, Card card) {
-    if(cardEffectStrategy==null){return;}
-    EffectDishDeckCardEffectStrategy cardEffectStrategy = (EffectDishDeckCardEffectStrategy) this.cardEffectStrategy;
-
-    ArrayList<Card> ownerField = (ArrayList<Card>) this.getField(who);
-    ArrayList<Card> enemyField = (ArrayList<Card>) this.getField(Player.computeOpponent(who));
-    cardEffectStrategy.setGameState(who, ownerField, enemyField);
-    cardEffectStrategy.executeCardEffect(card);
   }
 
   @Override

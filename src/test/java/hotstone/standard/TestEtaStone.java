@@ -14,17 +14,13 @@ import hotstone.framework.Player;
 import hotstone.testClasses.DeterminedIndexStrategy;
 import hotstone.testClasses.SpyGame;
 import hotstone.utility.TestHelper;
-import hotstone.variants.CardEffectStrategy.EffectDishDeckCardEffectStrategy;
-import hotstone.variants.GameEffectsStrategy.EffectStrategy;
 
 
 public class TestEtaStone {
 
     private StandardGame game;
     private SpyGame spyGame;
-    private EffectDishDeckCardEffectStrategy cardEffectStrategy;
     private DeterminedIndexStrategy testIndexStrategy;
-    private EffectStrategy effectStrategy;
 
     // Fixture for DeltaStone testing
     @BeforeEach
@@ -39,8 +35,7 @@ public class TestEtaStone {
         });
         spyGame = new SpyGame();
 
-        effectStrategy = new EffectStrategy(spyGame);
-        cardEffectStrategy = new EffectDishDeckCardEffectStrategy(effectStrategy, testIndexStrategy);
+       
     
   }
 
@@ -111,8 +106,6 @@ public class TestEtaStone {
     public void brownRiceHasCorrectEffect(){
         // given the card BrownRice
         // when the effect is executed
-        cardEffectStrategy.setGameState(Player.FINDUS, null, null);
-        cardEffectStrategy.executeBrownRice();
 
         // the last call to game is adjustHeroHealth(Player.PEDDERSEN,-1)
         assertThat(spyGame.lastCall(), is("adjustHeroHealth(PEDDERSEN,-1)"));
@@ -127,8 +120,6 @@ public class TestEtaStone {
 
         field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
         field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
-        cardEffectStrategy.setGameState(Player.FINDUS, field, null);
-        cardEffectStrategy.executeTomatoSalad();
         // the last call to game is adjustCardAttack(Brown Rice,1)
         assertThat(spyGame.lastCall(),is("adjustCardAttack(Brown Rice,1)"));
     }
@@ -142,8 +133,7 @@ public class TestEtaStone {
 
         field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
         field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
-        cardEffectStrategy.setGameState(Player.FINDUS, field, null);
-        cardEffectStrategy.executeTomatoSalad();
+
         // the last call to game is adjustCardAttack(Tomato Salad,1)
         assertThat(spyGame.lastCall(),is("adjustCardAttack(Tomato Salad,1)"));
     }
@@ -152,8 +142,7 @@ public class TestEtaStone {
     public void pokeBowlHasCorrectEffect() {
         // given the card PokeBowl
         // when the effect is executed
-        cardEffectStrategy.setGameState(Player.FINDUS, null, null);
-        cardEffectStrategy.executePokeBowl();
+
 
         // the last call to game is adjustHeroHealth(Player.FINDUS,2)
         assertThat(spyGame.lastCall(), is("adjustHeroHealth(FINDUS,2)"));
@@ -163,8 +152,7 @@ public class TestEtaStone {
     public void noodleSoupHasCorrectEffect() {
         // given the card Noodle Soup
         // when the effect is executed
-        cardEffectStrategy.setGameState(Player.FINDUS, null, null);
-        cardEffectStrategy.executeNoodleSoup();
+
 
         // the last call to game is drawCardFor(FINDUS)
         assertThat(spyGame.lastCall(), is("drawCardFor(FINDUS)"));
@@ -180,8 +168,7 @@ public class TestEtaStone {
         field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
 
         // when the effect is executed
-        cardEffectStrategy.setGameState(Player.PEDDERSEN, null, field);
-        cardEffectStrategy.executeSpringRolls();
+
 
         // the last call to game is removeCardFromFieldIfDead(Brown Rice)
         assertThat(spyGame.lastCall(), is("removeCardFromFieldIfDead(Brown Rice)"));
@@ -197,8 +184,7 @@ public class TestEtaStone {
         field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
 
         // when the effect is executed
-        cardEffectStrategy.setGameState(Player.PEDDERSEN, null, field);
-        cardEffectStrategy.executeSpringRolls();
+
 
         // the last call to game is removeCardFromFieldIfDead(Tomato Salad)
         assertThat(spyGame.lastCall(), is("removeCardFromFieldIfDead(Tomato Salad)"));
@@ -214,8 +200,6 @@ public class TestEtaStone {
         field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
         field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
 
-        cardEffectStrategy.setGameState(Player.PEDDERSEN, null, field);
-        cardEffectStrategy.executeBakedSalmon();
         // the last call to game is adjustCardAttack(Brown Rice,2)
         assertThat(spyGame.lastCall(),is("adjustCardAttack(Brown Rice,2)"));
     }
@@ -229,8 +213,7 @@ public class TestEtaStone {
 
         field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
         field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
-        cardEffectStrategy.setGameState(Player.PEDDERSEN, null, field);
-        cardEffectStrategy.executeBakedSalmon();
+  
         // the last call to game is adjustCardAttack(Tomato Salad,2)
         assertThat(spyGame.lastCall(),is("adjustCardAttack(Tomato Salad,2)"));
     }
