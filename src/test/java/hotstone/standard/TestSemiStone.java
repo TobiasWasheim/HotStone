@@ -1,7 +1,5 @@
 package hotstone.standard;
 
-import java.util.ArrayList;
-
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import org.junit.jupiter.api.BeforeEach;
@@ -9,21 +7,20 @@ import org.junit.jupiter.api.Test;
 
 import hotstone.factories.SemiStoneFactory;
 import hotstone.framework.Card;
+import hotstone.framework.EffectStrategy;
+import hotstone.framework.EffectStrategy.PlayerTarget;
 import hotstone.framework.IndexStrategy;
 import hotstone.framework.Player;
 import hotstone.testClasses.DeterminedIndexStrategy;
 import hotstone.testClasses.SpyGame;
 import hotstone.utility.TestHelper;
-import hotstone.variants.CardEffectStrategy.EffectDishDeckCardEffectStrategy;
-import hotstone.variants.GameEffectsStrategy.EffectStrategy;
+import hotstone.variants.EffectStrategy.AdjustMinionAttackEffectStrategy;
 
 public class TestSemiStone {
 
     private StandardGame game;
     private SpyGame spyGame;
-    private EffectDishDeckCardEffectStrategy cardEffectStrategy;
     private DeterminedIndexStrategy testIndexStrategy;
-    private EffectStrategy effectStrategy;
 
     // Fixture for DeltaStone testing
     @BeforeEach
@@ -37,8 +34,6 @@ public class TestSemiStone {
             }
         });
         spyGame = new SpyGame();
-        effectStrategy = new EffectStrategy(spyGame);
-        cardEffectStrategy = new EffectDishDeckCardEffectStrategy(effectStrategy, testIndexStrategy);
   }
 
   // Hero Type
@@ -143,18 +138,15 @@ public class TestSemiStone {
 
   // Card effect
   @Test
-    public void tomatSaladHasCorrectEffectForIndexZero() {
+    public void tomatSaladHasCorrectEffect() {
         // given the card TomatSalad
-        // when the effect is executed
-        this.testIndexStrategy.setIndex(0);
-        ArrayList<Card> field = new ArrayList<>();
+        EffectStrategy tomatoSaladEffect = new AdjustMinionAttackEffectStrategy(spyGame, PlayerTarget.SELF, 1, this.testIndexStrategy);
 
-        field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
-        field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
-        cardEffectStrategy.setGameState(Player.FINDUS, field, null);
-        cardEffectStrategy.executeTomatoSalad();
+        // when the effect is executed
+        tomatoSaladEffect.executeEffect();
+
         // the last call to game is adjustCardAttack(Brown Rice,1)
-        assertThat(spyGame.lastCall(),is("adjustCardAttack(Brown Rice,1)"));
+        assertThat(spyGame.lastCall(),is("adjustCardAttack(,1)"));
     }
 
 }

@@ -4,6 +4,7 @@ import hotstone.framework.Card;
 import hotstone.framework.EffectStrategy;
 import hotstone.framework.Player;
 import hotstone.privateinterfaces.MutableCard;
+import hotstone.variants.EffectStrategy.NoEffectStrategy;
 
 public class StandardCard implements Card, MutableCard {
 
@@ -24,6 +25,16 @@ public class StandardCard implements Card, MutableCard {
         this.owner = owner;
         this.effectDescription = effectDescription;
         this.effectStrategy = effectStrategy;
+    }
+
+    public StandardCard(String name, int manaCost, int attack, int health, Player owner, String effectDescription){
+        this.name=name;
+        this.manaCost = manaCost;
+        this.attack = attack;
+        this.health = health; 
+        this.owner = owner;
+        this.effectDescription = effectDescription;
+        this.effectStrategy = new NoEffectStrategy();
     }
 
     // Getter method - gets name of card

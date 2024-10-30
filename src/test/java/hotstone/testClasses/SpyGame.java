@@ -9,6 +9,7 @@ import hotstone.framework.Status;
 import hotstone.privateinterfaces.MutableGame;
 import hotstone.standard.StandardCard;
 import hotstone.standard.StandardHero;
+import hotstone.variants.EffectStrategy.NoEffectStrategy;
 
 public class SpyGame implements MutableGame{
     private String lastCall = "";
@@ -120,7 +121,7 @@ public class SpyGame implements MutableGame{
 
     @Override
     public Card getCardInHand(Player who, int indexInHand) {
-        return new StandardCard("", 0, 0, 0, Player.FINDUS, "");
+        return new StandardCard("", 0, 0, 0, Player.FINDUS, "", new NoEffectStrategy());
     }
 
     @Override
@@ -138,7 +139,7 @@ public class SpyGame implements MutableGame{
     @Override
     public Card getCardInField(Player who, int indexInField) {
         // Fake-it
-        return new StandardCard("", 0, 0, 0, Player.FINDUS, "");
+        return new StandardCard("", 0, 0, 0, Player.FINDUS, "", new NoEffectStrategy());
     }
 
     @Override

@@ -9,11 +9,17 @@ import org.junit.jupiter.api.Test;
 
 import hotstone.factories.EtaStoneFactory;
 import hotstone.framework.Card;
+import hotstone.framework.EffectStrategy;
+import hotstone.framework.EffectStrategy.PlayerTarget;
 import hotstone.framework.IndexStrategy;
 import hotstone.framework.Player;
 import hotstone.testClasses.DeterminedIndexStrategy;
 import hotstone.testClasses.SpyGame;
 import hotstone.utility.TestHelper;
+import hotstone.variants.EffectStrategy.AdjustHeroHealthEffectStrategy;
+import hotstone.variants.EffectStrategy.AdjustMinionAttackEffectStrategy;
+import hotstone.variants.EffectStrategy.DrawCardEffectStrategy;
+import hotstone.variants.EffectStrategy.RemoveMinionEffectStrategy;
 
 
 public class TestEtaStone {
@@ -104,44 +110,34 @@ public class TestEtaStone {
     // Card effect unit tests
     @Test
     public void brownRiceHasCorrectEffect(){
-        // given the card BrownRice
-        // when the effect is executed
+        EffectStrategy brEffect = new AdjustHeroHealthEffectStrategy(spyGame,PlayerTarget.OPPONENT,-1);
 
-        // the last call to game is adjustHeroHealth(Player.PEDDERSEN,-1)
-        assertThat(spyGame.lastCall(), is("adjustHeroHealth(PEDDERSEN,-1)"));
+        // when the effect is executed
+        brEffect.executeEffect();
+
+        // the last call to game is adjustCardAttack(Brown Rice,1)
+        assertThat(spyGame.lastCall(),is("adjustHeroHealth(PEDDERSEN,-1)"));
     }
 
     @Test
-    public void tomatSaladHasCorrectEffectForIndexZero() {
+    public void tomatSaladHasCorrectEffect() {
         // given the card TomatSalad
-        // when the effect is executed
-        this.testIndexStrategy.setIndex(0);
-        ArrayList<Card> field = new ArrayList<>();
+        EffectStrategy tomatoSaladEffect = new AdjustMinionAttackEffectStrategy(spyGame, PlayerTarget.SELF, 1, this.testIndexStrategy);
 
-        field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
-        field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
+        // when the effect is executed
+        tomatoSaladEffect.executeEffect();
+
         // the last call to game is adjustCardAttack(Brown Rice,1)
-        assertThat(spyGame.lastCall(),is("adjustCardAttack(Brown Rice,1)"));
-    }
-
-     @Test
-    public void tomatSaladHasCorrectEffectForIndexOne() {
-        // given the card TomatSalad
-        // when the effect is executed
-        this.testIndexStrategy.setIndex(1);
-        ArrayList<Card> field = new ArrayList<>();
-
-        field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
-        field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
-
-        // the last call to game is adjustCardAttack(Tomato Salad,1)
-        assertThat(spyGame.lastCall(),is("adjustCardAttack(Tomato Salad,1)"));
+        assertThat(spyGame.lastCall(),is("adjustCardAttack(,1)"));
     }
 
     @Test
     public void pokeBowlHasCorrectEffect() {
         // given the card PokeBowl
+        EffectStrategy pbEffect = new AdjustHeroHealthEffectStrategy(spyGame, PlayerTarget.SELF, 2);
+
         // when the effect is executed
+        pbEffect.executeEffect();
 
 
         // the last call to game is adjustHeroHealth(Player.FINDUS,2)
@@ -151,7 +147,10 @@ public class TestEtaStone {
     @Test
     public void noodleSoupHasCorrectEffect() {
         // given the card Noodle Soup
+        EffectStrategy nsEffect = new DrawCardEffectStrategy(spyGame, 1);
+
         // when the effect is executed
+        nsEffect.executeEffect();
 
 
         // the last call to game is drawCardFor(FINDUS)
@@ -159,64 +158,29 @@ public class TestEtaStone {
     }
 
     @Test
-    public void springRollsHasCorrectEffectForIndexZero() {
+    public void springRollsHasCorrectEffect() {
         // given the card spring roll
-        this.testIndexStrategy.setIndex(0);
-        ArrayList<Card> field = new ArrayList<>();
-
-        field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
-        field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
+        EffectStrategy srEffect = new RemoveMinionEffectStrategy(spyGame, PlayerTarget.SELF, this.testIndexStrategy);
 
         // when the effect is executed
+        srEffect.executeEffect();
 
 
         // the last call to game is removeCardFromFieldIfDead(Brown Rice)
-        assertThat(spyGame.lastCall(), is("removeCardFromFieldIfDead(Brown Rice)"));
+        assertThat(spyGame.lastCall(), is("adjustCardHealth(,0)"));
     }
 
     @Test
-    public void springRollsHasCorrectEffectForIndexOne() {
-        // given the card spring rolls
-        this.testIndexStrategy.setIndex(1);
-        ArrayList<Card> field = new ArrayList<>();
-
-        field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
-        field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
-
-        // when the effect is executed
-
-
-        // the last call to game is removeCardFromFieldIfDead(Tomato Salad)
-        assertThat(spyGame.lastCall(), is("removeCardFromFieldIfDead(Tomato Salad)"));
-    }
-
-    @Test
-    public void bakedSalmonHasCorrectEffectForIndexZero() {
+    public void bakedSalmonHasCorrectEffect() {
         // given the card Baked Salmon
+        EffectStrategy bsEffect = new AdjustMinionAttackEffectStrategy(spyGame, PlayerTarget.OPPONENT, 2, this.testIndexStrategy);
+
         // when the effect is executed
-        this.testIndexStrategy.setIndex(0);
-        ArrayList<Card> field = new ArrayList<>();
-
-        field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
-        field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
-
+        bsEffect.executeEffect();
         // the last call to game is adjustCardAttack(Brown Rice,2)
-        assertThat(spyGame.lastCall(),is("adjustCardAttack(Brown Rice,2)"));
+        assertThat(spyGame.lastCall(),is("adjustCardAttack(,2)"));
     }
 
-    @Test
-    public void bakedSalmonHasCorrectEffectForIndexOne() {
-        // given the card Baked Salmon
-        // when the effect is executed
-        this.testIndexStrategy.setIndex(1);
-        ArrayList<Card> field = new ArrayList<>();
-
-        field.add(new StandardCard("Brown Rice", 1, 1, 1, Player.FINDUS, "Deal 1 damage to oponnent hero."));
-        field.add(new StandardCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion."));
-  
-        // the last call to game is adjustCardAttack(Tomato Salad,2)
-        assertThat(spyGame.lastCall(),is("adjustCardAttack(Tomato Salad,2)"));
-    }
 
     // Card effect integration tests
     @Test
@@ -225,7 +189,7 @@ public class TestEtaStone {
         game.endTurn();
         
         // when peddersen plays brown rice
-        Card brownRice = game.makeCard("Brown Rice", 1, 1, 2, Player.PEDDERSEN, "Deal 1 damage to opponent hero.");
+        Card brownRice = game.makeCard("Brown Rice", 1, 1, 2, Player.PEDDERSEN, "Deal 1 damage to opponent hero.", new AdjustHeroHealthEffectStrategy(game,PlayerTarget.OPPONENT,-1));
         game.playCard(Player.PEDDERSEN, brownRice, 0);
 
         // then findus hero should lose two health
@@ -245,7 +209,7 @@ public class TestEtaStone {
         testIndexStrategy.setIndex(0);
 
         TestHelper.advanceGameNRounds(game, 1);
-        Card tomatoSalad = game.makeCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion.");
+        Card tomatoSalad = game.makeCard("Tomato Salad", 2, 2, 2, Player.FINDUS, "Add +1 attack to random minion.", new AdjustMinionAttackEffectStrategy(game, PlayerTarget.SELF, 1, testIndexStrategy));
         game.playCard(Player.FINDUS, tomatoSalad, 0);
 
         // then french fries has +1 attack
@@ -255,7 +219,7 @@ public class TestEtaStone {
     @Test
     public void findusPlaysBokeBallAndHeroHas23Health() {
         // given a game
-        Card pokeBowl = game.makeCard("Poke Bowl", 3, 2, 3, Player.FINDUS, "Restore +2 health to hero.");
+        Card pokeBowl = game.makeCard("Poke Bowl", 3, 2, 3, Player.FINDUS, "Restore +2 health to hero.", new AdjustHeroHealthEffectStrategy(game, PlayerTarget.SELF, 2));
         game.playCard(Player.FINDUS, pokeBowl, 0);
 
         // assert that Findus' hero has 23 health
@@ -265,7 +229,7 @@ public class TestEtaStone {
     @Test
     public void findusPlaysNoodleSoupThenHas3CardsInHand() {
         // Given a game where Findus plays Noodle Soup
-        Card noodleSoup = game.makeCard("Noodle Soup", 4, 5, 3, Player.FINDUS, "Draw a card.");
+        Card noodleSoup = game.makeCard("Noodle Soup", 4, 5, 3, Player.FINDUS, "Draw a card.", new DrawCardEffectStrategy(game, 1));
         game.playCard(Player.FINDUS, noodleSoup, 0);
         
         // assert that Findus has four cards
@@ -284,7 +248,7 @@ public class TestEtaStone {
         game.endTurn();
         // Peddersen Plays Spring Roll
         testIndexStrategy.setIndex(0);
-        Card springRolls = game.makeCard("Spring Rolls", 5, 3, 5, Player.PEDDERSEN, "Destroy a random opponent minion.");
+        Card springRolls = game.makeCard("Spring Rolls", 5, 3, 5, Player.PEDDERSEN, "Destroy a random opponent minion.", new RemoveMinionEffectStrategy(game, PlayerTarget.OPPONENT, testIndexStrategy));
         game.playCard(Player.PEDDERSEN, springRolls, 0);
 
         // assert that french is destroyed (has zero health and fieldsize is 1);
@@ -305,7 +269,7 @@ public class TestEtaStone {
         // Peddersen Plays Baked Salmon
         testIndexStrategy.setIndex(1);
 
-        Card bakedSalmon = game.makeCard("Baked Salmon", 5, 7, 6, Player.PEDDERSEN, "");
+        Card bakedSalmon = game.makeCard("Baked Salmon", 5, 7, 6, Player.PEDDERSEN, "", new AdjustMinionAttackEffectStrategy(game, PlayerTarget.OPPONENT, 2, testIndexStrategy));
         game.playCard(Player.PEDDERSEN, bakedSalmon, 0);
 
         // assert that Green salad has +2 attack

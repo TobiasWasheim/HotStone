@@ -26,13 +26,13 @@ public class RemoveMinionEffectStrategy implements EffectStrategy{
             Player who = game.getPlayerInTurn();
             int index = indexStrategy.getIndex(game.getFieldSize(who));
             Card card = game.getCardInField(who, index);
-            game.adjustCardHealth(card,card.getHealth());
+            game.adjustCardHealth(card,-card.getHealth());
 
         } else if (playerTarget == PlayerTarget.OPPONENT) {
             Player who = Player.computeOpponent(game.getPlayerInTurn());
             int index = indexStrategy.getIndex(game.getFieldSize(who));
             Card card = game.getCardInField(who, index);
-            game.adjustCardHealth(card,card.getHealth());
+            game.adjustCardHealth(card,-card.getHealth());
         } 
     }
 

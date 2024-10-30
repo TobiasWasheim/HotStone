@@ -36,7 +36,6 @@ import hotstone.privateinterfaces.MutableGame;
 import hotstone.privateinterfaces.MutableHero;
 import static hotstone.standard.StandardHero.powerAbilityActivation.ACTIVE;
 import static hotstone.standard.StandardHero.powerAbilityActivation.INACTIVE;
-import hotstone.variants.EffectStrategy.NoEffectStrategy;
 
 /** This is the 'temporary test stub' in TDD
  * terms: the initial empty but compilable implementation
@@ -93,7 +92,7 @@ public class StandardGame implements Game, MutableGame {
     // Strategy
     this.winningStrategy = gameFactory.createWinningStrategy();
     this.manaStrategy = gameFactory.createManaStrategy();
-    this.heroStrategyMap = gameFactory.createHeroStrategy(Player.FINDUS, Player.PEDDERSEN);
+    this.heroStrategyMap = gameFactory.createHeroStrategy(this, Player.FINDUS, Player.PEDDERSEN);
     this.deckBuildingStrategy = gameFactory.createDeckBuildingStrategy();
 
     // Peddersen and Findus initial deck at game start (7 cards)
@@ -226,8 +225,11 @@ public class StandardGame implements Game, MutableGame {
 
     removeCardFromHand(who, card);
     changeAvailableManaFor(who, card);
-    addCardToField(who, card, atIndex);
 
+    StandardCard stdCard = (StandardCard) card;
+    executeCardEffect(stdCard);
+
+    addCardToField(who, card, atIndex);
     return Status.OK;
   }
 
@@ -279,6 +281,7 @@ public class StandardGame implements Game, MutableGame {
   public void adjustCardHealth(Card card, int amount) {
     MutableCard stdCard = (MutableCard) card;
     stdCard.adjustHealth(amount);
+    removeCardFromFieldIfDead(card);
   }
 
   @Override
@@ -300,6 +303,10 @@ public class StandardGame implements Game, MutableGame {
       ArrayList<Card> ownerField = (ArrayList<Card>) getField(who);
       ArrayList<Card> enemyField = (ArrayList<Card>) getField(Player.computeOpponent(who));
       heroStrategy.usePower();
+    }
+
+    private void executeCardEffect(StandardCard card) {
+      card.executeEffect();
     }
 
   private Status usePowerStatus(Player who) {
@@ -355,8 +362,7 @@ public class StandardGame implements Game, MutableGame {
   }
 
   public Card makeCard(String name, int manaCost, int attack, int health, Player owner, String effectDescription) {
-    EffectStrategy effectStrategy = new NoEffectStrategy();
-    return new StandardCard(name, manaCost, attack, health, owner, effectDescription, effectStrategy);
+    return new StandardCard(name, manaCost, attack, health, owner, effectDescription);
   }
 
   public Card makeCard(String name, int manaCost, int attack, int health, Player owner, String effectDescription, EffectStrategy effectStrategy) {
