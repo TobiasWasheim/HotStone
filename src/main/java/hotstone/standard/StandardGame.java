@@ -226,7 +226,7 @@ public class StandardGame implements Game, MutableGame {
     removeCardFromHand(who, card);
     changeAvailableManaFor(who, card);
 
-    StandardCard stdCard = (StandardCard) card;
+    MutableCard stdCard = (MutableCard) card;
     executeCardEffect(stdCard);
 
     addCardToField(who, card, atIndex);
@@ -300,17 +300,15 @@ public class StandardGame implements Game, MutableGame {
       hero.spendMana(GameConstants.HERO_POWER_COST);
       hero.setPowerAbility(INACTIVE);
 
-      ArrayList<Card> ownerField = (ArrayList<Card>) getField(who);
-      ArrayList<Card> enemyField = (ArrayList<Card>) getField(Player.computeOpponent(who));
       heroStrategy.usePower();
     }
 
-    private void executeCardEffect(StandardCard card) {
+    private void executeCardEffect(MutableCard card) {
       card.executeEffect();
     }
 
   private Status usePowerStatus(Player who) {
-    StandardHero hero = (StandardHero) this.getHero(who);
+    Hero hero = this.getHero(who);
 
     if (! who.equals(getPlayerInTurn())) {return Status.NOT_PLAYER_IN_TURN;}
 
@@ -474,7 +472,7 @@ public class StandardGame implements Game, MutableGame {
 
   @Override
   public void changeAvailableManaFor(Player who, Card card) {
-    StandardHero hero = (StandardHero) getHero(who);
+    MutableHero hero = (MutableHero) getHero(who);
 
     hero.setMana(hero.getMana()-card.getManaCost());
   }

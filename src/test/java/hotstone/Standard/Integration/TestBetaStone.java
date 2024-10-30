@@ -1,4 +1,4 @@
-package hotstone.standard;
+package hotstone.Standard.Integration;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.nullValue;
@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import hotstone.factories.BetaStoneFactory;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
+import hotstone.standard.StandardGame;
 import hotstone.utility.TestHelper;
 
 public class TestBetaStone {

@@ -1,8 +1,9 @@
 package hotstone.privateinterfaces;
 
+import hotstone.framework.Hero;
 import hotstone.standard.StandardHero.powerAbilityActivation;
 
-public interface MutableHero {
+public interface MutableHero extends Hero {
 
 void adjustHealth(int value);
 

@@ -1,4 +1,4 @@
-package hotstone.standard;
+package hotstone.Standard.Integration;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -11,6 +11,8 @@ import hotstone.framework.EffectStrategy;
 import hotstone.framework.EffectStrategy.PlayerTarget;
 import hotstone.framework.IndexStrategy;
 import hotstone.framework.Player;
+import hotstone.standard.GameConstants;
+import hotstone.standard.StandardGame;
 import hotstone.testClasses.DeterminedIndexStrategy;
 import hotstone.testClasses.SpyGame;
 import hotstone.utility.TestHelper;

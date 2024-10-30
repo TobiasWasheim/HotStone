@@ -12,8 +12,8 @@ import hotstone.framework.Player;
 import hotstone.framework.WinningStrategy;
 import hotstone.standard.StandardGame;
 import hotstone.variants.DeckBuildingStrategy.SpanishDeckBuildingStrategy;
-import hotstone.variants.EffectStrategy.AdjustHeroHealthEffectStrategy;
 import hotstone.variants.EffectStrategy.AdjustMinionAttackEffectStrategy;
+import hotstone.variants.EffectStrategy.AdjustMinionHealthEffectStrategy;
 import hotstone.variants.HeroStrategy.FrenchChefHeroStrategy;
 import hotstone.variants.HeroStrategy.ItalianChefHeroStrategy;
 import hotstone.variants.IndexStrategy.RandomIndexStrategy;
@@ -34,10 +34,10 @@ public class EpsilonStoneFactory implements GameFactory{
     @Override
     public HashMap<Player, HeroStrategy> createHeroStrategy(StandardGame game, Player findus, Player peddersen) {
         HashMap<Player,HeroStrategy> map = new HashMap<>();
-        map.put(findus, new FrenchChefHeroStrategy(new AdjustHeroHealthEffectStrategy(game, PlayerTarget.OPPONENT, -2),
-                                                    this.createHeroPowerIndexStrategy()));
-        map.put(peddersen, new ItalianChefHeroStrategy(new AdjustMinionAttackEffectStrategy(game, PlayerTarget.SELF, 2, new RandomIndexStrategy()),
-                                                        this.createHeroPowerIndexStrategy()));
+        map.put(findus, new FrenchChefHeroStrategy(new AdjustMinionHealthEffectStrategy(game, PlayerTarget.OPPONENT, -2, createHeroPowerIndexStrategy())));
+                                                    
+        map.put(peddersen, new ItalianChefHeroStrategy(new AdjustMinionAttackEffectStrategy(game, PlayerTarget.SELF, 2, createHeroPowerIndexStrategy())));
+                                
         return map;
     }
 

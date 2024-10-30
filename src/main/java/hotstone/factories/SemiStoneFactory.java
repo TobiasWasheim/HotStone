@@ -15,6 +15,7 @@ import hotstone.standard.StandardGame;
 import hotstone.variants.DeckBuildingStrategy.EffectDishDeckBuildingStrategy;
 import hotstone.variants.EffectStrategy.AdjustHeroHealthEffectStrategy;
 import hotstone.variants.EffectStrategy.AdjustMinionAttackEffectStrategy;
+import hotstone.variants.EffectStrategy.AdjustMinionHealthEffectStrategy;
 import hotstone.variants.EffectStrategy.SummonCardEffectStrategy;
 import hotstone.variants.HeroStrategy.DanishChefHeroStrategy;
 import hotstone.variants.HeroStrategy.FrenchChefHeroStrategy;
@@ -40,18 +41,16 @@ public class SemiStoneFactory implements GameFactory {
         ArrayList<HeroStrategy> findusHeroList = new ArrayList<>();
         findusHeroList.add(new ThaiChefHeroStrategy(new AdjustHeroHealthEffectStrategy(game, PlayerTarget.OPPONENT, -2)));
         findusHeroList.add(new DanishChefHeroStrategy(new SummonCardEffectStrategy(game, PlayerTarget.SELF, "Sovs", 1, 1)));
-        findusHeroList.add(new FrenchChefHeroStrategy(new AdjustHeroHealthEffectStrategy(game, PlayerTarget.OPPONENT, -2), 
-                                                        createIndexStrategy()));
-        findusHeroList.add(new ItalianChefHeroStrategy(new AdjustMinionAttackEffectStrategy(game, PlayerTarget.SELF, 2, new RandomIndexStrategy()),
-                                                        createIndexStrategy()));
+        findusHeroList.add(new FrenchChefHeroStrategy(new AdjustMinionHealthEffectStrategy(game, PlayerTarget.OPPONENT, -2, createIndexStrategy())));
+                                            
+        findusHeroList.add(new ItalianChefHeroStrategy(new AdjustMinionAttackEffectStrategy(game, PlayerTarget.SELF, 2, createIndexStrategy())));
 
         ArrayList<HeroStrategy> peddersenHeroList = new ArrayList<>();
         peddersenHeroList.add(new ThaiChefHeroStrategy(new AdjustHeroHealthEffectStrategy(game, PlayerTarget.OPPONENT, -2)));
         peddersenHeroList.add(new DanishChefHeroStrategy(new SummonCardEffectStrategy(game, PlayerTarget.SELF, "Sovs", 1, 1)));
-        peddersenHeroList.add(new FrenchChefHeroStrategy(new AdjustHeroHealthEffectStrategy(game, PlayerTarget.OPPONENT, -2), 
-                                                            createIndexStrategy()));
-        peddersenHeroList.add(new ItalianChefHeroStrategy(new AdjustMinionAttackEffectStrategy(game, PlayerTarget.SELF, 2, new RandomIndexStrategy()),
-                                                            createIndexStrategy()));
+        peddersenHeroList.add(new FrenchChefHeroStrategy(new AdjustMinionHealthEffectStrategy(game, PlayerTarget.OPPONENT, -2,createIndexStrategy())));
+        peddersenHeroList.add(new ItalianChefHeroStrategy(
+                              new AdjustMinionAttackEffectStrategy(game, PlayerTarget.SELF, 2, createIndexStrategy())));
 
 
         IndexStrategy indexStrategy = createIndexStrategy();

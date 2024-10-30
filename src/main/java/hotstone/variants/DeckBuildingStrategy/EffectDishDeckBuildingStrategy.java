@@ -49,9 +49,8 @@ public class EffectDishDeckBuildingStrategy implements DeckBuildingStrategy{
     }
     
     @Override
-    public ArrayList<Card> buildDeck(Game game, Player who) {
-        StandardGame stdGame = (StandardGame) game;
-        ArrayList<Card> initialDeck = initializeDeck(stdGame, who);
+    public ArrayList<Card> buildDeck(StandardGame game, Player who) {
+        ArrayList<Card> initialDeck = initializeDeck(game, who);
         ArrayList<Card> deck = new ArrayList<Card>();
 
         // for the three first cards in deck, get a random card from deckBuildingStream

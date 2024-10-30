@@ -101,7 +101,7 @@ public class StandardCard implements Card, MutableCard {
     public boolean isActive() {
         return this.active;
     }
-
+    @Override
     public void executeEffect() {
         effectStrategy.executeEffect();
     }

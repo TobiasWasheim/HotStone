@@ -1,4 +1,4 @@
-package hotstone.standard;
+package hotstone.Standard.Integration;
 
 import java.util.ArrayList;
 
@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import hotstone.factories.DeltaStoneFactory;
 import hotstone.framework.Card;
 import hotstone.framework.Player;
+import hotstone.standard.StandardGame;
 import hotstone.utility.TestHelper;
 
 

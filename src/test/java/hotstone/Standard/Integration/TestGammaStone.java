@@ -1,4 +1,4 @@
-package hotstone.standard;
+package hotstone.Standard.Integration;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.nullValue;
@@ -10,6 +10,8 @@ import hotstone.factories.GammaStoneFactory;
 import hotstone.framework.Card;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
+import hotstone.standard.GameConstants;
+import hotstone.standard.StandardGame;
 import hotstone.utility.TestHelper;
 
 public class TestGammaStone {
