@@ -31,6 +31,7 @@ import hotstone.framework.ManaStrategy;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.framework.WinningStrategy;
+import hotstone.observer.GameObserver;
 import hotstone.privateinterfaces.MutableCard;
 import hotstone.privateinterfaces.MutableGame;
 import hotstone.privateinterfaces.MutableHero;
@@ -65,6 +66,9 @@ import static hotstone.standard.StandardHero.powerAbilityActivation.INACTIVE;
 
 public class StandardGame implements Game, MutableGame {
   
+  //Game Observer
+  private GameObserver observer;
+
   // Player turn 
   private int turnNumber = 0;
   
@@ -128,6 +132,12 @@ public class StandardGame implements Game, MutableGame {
       }
     }
 
+  //Inherited methods
+  @Override
+  public void addObserver(GameObserver observer){
+    this.observer = observer;
+  }
+
   // Getter method - returns player in turn
   @Override
   public Player getPlayerInTurn() {
@@ -149,7 +159,9 @@ public class StandardGame implements Game, MutableGame {
   // Getter method - returns winner of game
   @Override
   public Player getWinner() {
-    return this.winningStrategy.getWinner(this);
+    Player winner = this.winningStrategy.getWinner(this);
+    if(winner!=null){observer.onGameWon(winner);}
+    return winner;
 
   }
 
@@ -209,12 +221,15 @@ public class StandardGame implements Game, MutableGame {
   @Override
   public void endTurn() {
     increaseTurnNumberBy(1);
+
+    observer.onChangeTurnTo(getPlayerInTurn());
     
     activateCardsInFieldFor(getPlayerInTurn());
     drawCardFor(getPlayerInTurn());
 
     resetHeroPowerFor(getPlayerInTurn());
     resetManaFor(getPlayerInTurn());
+
   }
 
   // Plays a card from the hand of the player "who" onto the field
@@ -222,6 +237,8 @@ public class StandardGame implements Game, MutableGame {
   public Status playCard(Player who, Card card, int atIndex) {
 
     if (! isPlayCardAllowed(who, card)) { return playCardStatus(who, card);}
+
+    observer.onPlayCard(who, card, atIndex);
 
     removeCardFromHand(who, card);
     changeAvailableManaFor(who, card);
@@ -275,12 +292,14 @@ public class StandardGame implements Game, MutableGame {
   public void adjustHeroHealth(Player who, int amount) {
     MutableHero hero = (MutableHero) this.getHero(who);
     hero.adjustHealth(amount);
+    observer.onHeroUpdate(who);
   }
 
   @Override
   public void adjustCardHealth(Card card, int amount) {
     MutableCard stdCard = (MutableCard) card;
     stdCard.adjustHealth(amount);
+    observer.onCardUpdate(card);
     removeCardFromFieldIfDead(card);
   }
 
@@ -288,6 +307,7 @@ public class StandardGame implements Game, MutableGame {
   public void adjustCardAttack(Card card, int amount) {
     MutableCard stdCard = (MutableCard) card;
     stdCard.adjustAttack(amount);
+    observer.onCardUpdate(card);
   }
 
 
@@ -296,15 +316,21 @@ public class StandardGame implements Game, MutableGame {
     private void executeUsePower(Player who) {
       MutableHero hero = (MutableHero) this.getHero(who);
       HeroStrategy heroStrategy = heroStrategyMap.get(who);
+
+      observer.onUsePower(who);
       
       hero.spendMana(GameConstants.HERO_POWER_COST);
+      observer.onHeroUpdate(who);
+
       hero.setPowerAbility(INACTIVE);
+      observer.onHeroUpdate(who);
 
       heroStrategy.usePower();
     }
 
     private void executeCardEffect(MutableCard card) {
       card.executeEffect();
+      observer.onCardUpdate(card);
     }
 
   private Status usePowerStatus(Player who) {
@@ -318,6 +344,8 @@ public class StandardGame implements Game, MutableGame {
   }
 
   private void executeAttackOnCard(Card attackingCard, Card defendingCard) {
+    observer.onAttackCard(getPlayerInTurn(), attackingCard, defendingCard);
+
     adjustHealthOf(defendingCard, -attackingCard.getAttack());
     adjustHealthOf(attackingCard, -defendingCard.getAttack());
 
@@ -332,17 +360,22 @@ public class StandardGame implements Game, MutableGame {
   public void adjustHealthOf(Card card, int amount) {
     MutableCard stdCard = (MutableCard) card;
     stdCard.adjustHealth(amount);
+    observer.onCardUpdate(card);
   }
   @Override
   public void deactivateCard(Card card) {
     MutableCard stdCard = (MutableCard) card;
     stdCard.inactive();
+    observer.onCardUpdate(card);
   }
   
   @Override
   public void removeCardFromFieldIfDead(Card card) {
     ArrayList<Card> field = (ArrayList<Card>) getField(card.getOwner());
-    if (card.getHealth() <= 0) {field.remove(card);}
+    if (card.getHealth() <= 0) {
+      field.remove(card);
+      observer.onCardRemove(card.getOwner(), card);
+      }
   }
 
 
@@ -351,7 +384,10 @@ public class StandardGame implements Game, MutableGame {
     Player defendingPlayer = Player.computeOpponent(card.getOwner());
     MutableHero defendingHero = (MutableHero) this.getHero(defendingPlayer);
 
+    observer.onAttackHero(card.getOwner(), card);
+
     defendingHero.adjustHealth(-1*card.getAttack());
+    observer.onHeroUpdate(defendingPlayer);
   }
   
   
@@ -416,6 +452,7 @@ public class StandardGame implements Game, MutableGame {
     for (Card card : this.getField(who)) {
       MutableCard stdCard = (MutableCard) card;
       stdCard.activate();
+      observer.onCardUpdate(stdCard);
     }
   }
 
@@ -429,6 +466,7 @@ public class StandardGame implements Game, MutableGame {
     if (this.getDeckSize(who) > 0 ) {
       //Draw card
       hand.add(0,deck.get(0));
+      observer.onCardDraw(who, deck.get(0));
       deck.remove(0);
     } else {
       // Depletion damage
@@ -445,6 +483,7 @@ public class StandardGame implements Game, MutableGame {
   public void resetHeroPowerFor(Player who) {
       MutableHero hero = (MutableHero) getHero(who);
       hero.setPowerAbility(ACTIVE);
+      observer.onHeroUpdate(who);
   }
 
   @Override
@@ -452,6 +491,7 @@ public class StandardGame implements Game, MutableGame {
     MutableHero hero = (MutableHero) getHero(who);
     int mana = this.manaStrategy.manaProduction(getTurnNumber());
     hero.setMana(mana);
+    observer.onHeroUpdate(who);
   }
 
   private Status playCardStatus(Player who, Card card) {
@@ -475,6 +515,7 @@ public class StandardGame implements Game, MutableGame {
     MutableHero hero = (MutableHero) getHero(who);
 
     hero.setMana(hero.getMana()-card.getManaCost());
+    observer.onHeroUpdate(who);
   }
 
   @Override
