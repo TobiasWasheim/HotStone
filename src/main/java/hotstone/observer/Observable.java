@@ -17,8 +17,6 @@
 
 package hotstone.observer;
 
-import hotstone.observer.GameObserver;
-
 /** The role of being the subject for observers
  *
  */

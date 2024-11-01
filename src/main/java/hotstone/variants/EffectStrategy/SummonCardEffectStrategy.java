@@ -4,6 +4,7 @@ import hotstone.framework.Card;
 import hotstone.framework.EffectStrategy;
 import hotstone.framework.EffectStrategy.PlayerTarget;
 import hotstone.framework.Player;
+import hotstone.framework.Status;
 import hotstone.standard.StandardGame;
 
 public class SummonCardEffectStrategy implements EffectStrategy{
@@ -30,7 +31,8 @@ public class SummonCardEffectStrategy implements EffectStrategy{
         if (playerTarget == PlayerTarget.SELF) {
             Player player = game.getPlayerInTurn();
             Card card = game.makeCard(name, 0, attack, health, player, "");
-            game.playCard(player, card, 0);
+            Status status = game.playCard(player, card, 0);
+            System.out.println(status);
         }
         else if (playerTarget == PlayerTarget.OPPONENT) {
             Player player = Player.computeOpponent(game.getPlayerInTurn());

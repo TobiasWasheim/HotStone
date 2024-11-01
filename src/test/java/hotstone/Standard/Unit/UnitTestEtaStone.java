@@ -24,7 +24,7 @@ public class UnitTestEtaStone {
     private SpyGame spyGame;
     private DeterminedIndexStrategy testIndexStrategy;
 
-    // Fixture for DeltaStone testing
+    // Fixture for EtaStone testing
     @BeforeEach
     public void setUp() {
         this.testIndexStrategy = new DeterminedIndexStrategy();
