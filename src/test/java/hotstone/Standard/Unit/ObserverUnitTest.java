@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import hotstone.factories.SemiStoneFactory;
+import hotstone.framework.Card;
 import hotstone.framework.IndexStrategy;
 import hotstone.framework.Player;
 import hotstone.standard.StandardGame;
@@ -68,18 +69,80 @@ public class ObserverUnitTest {
   }
 
   @Test
-  public void findusEndsHisTurn() {}
+  public void findusEndsHisTurn() {
+    // Given a game
+    // Findus ends his turn
+    game.endTurn();
+    assertThat(spyGame.callList().contains("onChangeTurnTo(PEDDERSEN)"),is(true));
+
+
+  }
 
   @Test
-  public void findusPlaysBrownRice() {}
+  public void findusPlaysBrownRice() {
+    // Given a game
+    // Make Brown Rice
+    Card card = game.makeCard("Brown Rice", 1, 1, 1, Player.FINDUS, "");
+    
+    // Findus plays Brown Rice
+    game.playCard(Player.FINDUS, card, 0);
+    // Assert
+    assertThat(spyGame.callList().contains("onPlayCard(FINDUS,Brown Rice,0)"), is(true));
+  }
 
   @Test
-  public void findusAttacksPeddersenHeroWithBrownRice() {}
+  public void findusAttacksPeddersenHeroWithBrownRice() {
+    // Given a game
+
+    // Findus plays Brown Rice
+    Card card = game.makeCard("Brown Rice", 1, 1, 1, Player.FINDUS, "");
+    game.playCard(Player.FINDUS, card, 0);
+
+    // Turn advances 1 round
+    TestHelper.advanceGameNRounds(game, 1);
+
+    // Findus attacks Peddersen's hero with Brown Rice
+    game.attackHero(Player.FINDUS, card);
+
+    // Assert
+    assertThat(spyGame.callList().contains("onAttackHero(FINDUS,Brown Rice)"),is(true));
+  }
 
   @Test
-  public void peddersenAttacksFindusBrownRiceWithTomatoSalad() {}
+  public void peddersenAttacksFindusBrownRiceWithTomatoSalad() {
+    // Given a game
+
+    // Findus plays Brown Rice
+    Card brownRice = game.makeCard("Brown Rice", 1, 1, 1, Player.FINDUS, "");
+    game.playCard(Player.FINDUS, brownRice, 0);
+
+    // End turn and Peddersen plays TomatoSalad
+    game.endTurn();
+    Card tomatoSalad = game.makeCard("Tomato Salad", 1, 1, 1, Player.PEDDERSEN, "");
+    game.playCard(Player.PEDDERSEN, tomatoSalad, 0);
+
+    // Advance round by 1
+    TestHelper.advanceGameNRounds(game, 1);
+
+    // Peddersen attacks Brown Rice with Tomato Salad
+    game.attackCard(Player.PEDDERSEN, tomatoSalad, brownRice);
+    // Assert
+    assertThat(spyGame.callList().contains("onAttackCard(PEDDERSEN,Tomato Salad,Brown Rice)"),is(true));
+  }
 
   @Test
-  public void peddersenLosesAllHealthFindusWins() {}
+  public void peddersenLosesAllHealthFindusWins() {
+    // Given a game
+
+    // Peddersen looses all health
+    game.adjustHeroHealth(Player.PEDDERSEN, -game.getHero(Player.PEDDERSEN).getHealth());
+
+    // Get winner
+    game.getWinner();
+
+    // Assert 
+    assertThat(spyGame.callList().contains("onGameWon(FINDUS)"),is(true));
+
+  }
 
 }
