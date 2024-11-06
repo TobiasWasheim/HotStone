@@ -17,7 +17,7 @@ import hotstone.utility.TestHelper;
 public class ObserverUnitTest {
 
     private StandardGame game;
-    private SpyGameObserver spyGame;
+    private SpyGameObserver spyObserver;
     private DeterminedIndexStrategy testIndexStrategy;
 
     @BeforeEach
@@ -32,8 +32,8 @@ public class ObserverUnitTest {
             
         });
         
-        spyGame = new SpyGameObserver();
-        game.addObserver(spyGame);    
+        spyObserver = new SpyGameObserver();
+        game.addObserver(spyObserver);    
   }
 
   @Test
@@ -48,24 +48,17 @@ public class ObserverUnitTest {
             return testIndexStrategy;
         }
     });
-    game.addObserver(spyGame);
+    game.addObserver(spyObserver);
 
     // Findus uses power in second round
     TestHelper.advanceGameNRounds(game, 1);
     game.usePower(Player.FINDUS);
 
-    
-
-    System.out.println(spyGame.callList());
-
     assertThat(game.getFieldSize(Player.FINDUS), is(1));
 
-    assertThat(spyGame.callList().contains("onUsePower(FINDUS)"),is(true));
-    assertThat(spyGame.callList().contains("onHeroUpdate(FINDUS)"),is(true));
-    assertThat(spyGame.callList().contains("onPlayCard(FINDUS,Sovs,0)"),is(true));
-
-    
-
+    assertThat(spyObserver.callList().contains("onUsePower(FINDUS)"),is(true));
+    assertThat(spyObserver.callList().contains("onHeroUpdate(FINDUS)"),is(true));
+    assertThat(spyObserver.callList().contains("onPlayCard(FINDUS,Sovs,0)"),is(true));
   }
 
   @Test
@@ -73,7 +66,7 @@ public class ObserverUnitTest {
     // Given a game
     // Findus ends his turn
     game.endTurn();
-    assertThat(spyGame.callList().contains("onChangeTurnTo(PEDDERSEN)"),is(true));
+    assertThat(spyObserver.callList().contains("onChangeTurnTo(PEDDERSEN)"),is(true));
 
 
   }
@@ -87,7 +80,7 @@ public class ObserverUnitTest {
     // Findus plays Brown Rice
     game.playCard(Player.FINDUS, card, 0);
     // Assert
-    assertThat(spyGame.callList().contains("onPlayCard(FINDUS,Brown Rice,0)"), is(true));
+    assertThat(spyObserver.callList().contains("onPlayCard(FINDUS,Brown Rice,0)"), is(true));
   }
 
   @Test
@@ -105,7 +98,7 @@ public class ObserverUnitTest {
     game.attackHero(Player.FINDUS, card);
 
     // Assert
-    assertThat(spyGame.callList().contains("onAttackHero(FINDUS,Brown Rice)"),is(true));
+    assertThat(spyObserver.callList().contains("onAttackHero(FINDUS,Brown Rice)"),is(true));
   }
 
   @Test
@@ -127,7 +120,7 @@ public class ObserverUnitTest {
     // Peddersen attacks Brown Rice with Tomato Salad
     game.attackCard(Player.PEDDERSEN, tomatoSalad, brownRice);
     // Assert
-    assertThat(spyGame.callList().contains("onAttackCard(PEDDERSEN,Tomato Salad,Brown Rice)"),is(true));
+    assertThat(spyObserver.callList().contains("onAttackCard(PEDDERSEN,Tomato Salad,Brown Rice)"),is(true));
   }
 
   @Test
@@ -141,7 +134,7 @@ public class ObserverUnitTest {
     game.getWinner();
 
     // Assert 
-    assertThat(spyGame.callList().contains("onGameWon(FINDUS)"),is(true));
+    assertThat(spyObserver.callList().contains("onGameWon(FINDUS)"),is(true));
 
   }
 
