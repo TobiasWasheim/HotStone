@@ -39,6 +39,7 @@ public class UnitTestSemiStone {
         // given the card TomatSalad
         EffectStrategy tomatoSaladEffect = new AdjustMinionAttackEffectStrategy(spyGame, PlayerTarget.SELF, 1, this.testIndexStrategy);
 
+        
         // when the effect is executed
         tomatoSaladEffect.executeEffect();
 

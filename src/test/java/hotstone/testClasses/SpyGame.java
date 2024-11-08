@@ -152,7 +152,7 @@ public class SpyGame implements MutableGame{
     @Override
     public int getFieldSize(Player who) {
         // Fake-it
-        return 0;
+        return 10;
     }
 
     @Override

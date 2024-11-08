@@ -1,8 +1,10 @@
 package hotstone.variants.EffectStrategy;
 
 import hotstone.framework.EffectStrategy;
-import hotstone.framework.Player;
 import hotstone.privateinterfaces.MutableGame;
+import hotstone.wizardHub.hotWizardAdapter;
+import wizardhub.EffectWizard;
+import wizardhub.HotStoneGameTarget;
 
 public class DrawCardEffectStrategy implements EffectStrategy {
 
@@ -18,9 +20,10 @@ public class DrawCardEffectStrategy implements EffectStrategy {
 
     @Override
     public void executeEffect() {
-        Player who = game.getPlayerInTurn();
+        HotStoneGameTarget gameTarget = new hotWizardAdapter(game);
+        EffectWizard EW = new EffectWizard(gameTarget);
         for (int i = 0; i < amount; i++) {
-            game.drawCardFor(who);
+            EW.forMe().doDrawCard();
         }
     }
 

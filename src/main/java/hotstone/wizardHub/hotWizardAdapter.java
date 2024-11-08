@@ -1,4 +1,4 @@
-package hotstone.wizardhub;
+package hotstone.wizardHub;
 
 import hotstone.framework.Card;
 import hotstone.framework.Player;
