@@ -1,0 +1,4 @@
+-[OK] Findus plays Tres at Index 0
+-[OK] Findus ends his turn
+-[OK] Peddersen attacks hero with Uno
+-[OK] Findus uses Hero Power

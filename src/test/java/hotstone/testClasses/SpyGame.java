@@ -6,6 +6,7 @@ import hotstone.framework.Card;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
+import hotstone.observer.GameObserver;
 import hotstone.privateinterfaces.MutableGame;
 import hotstone.standard.StandardCard;
 import hotstone.standard.StandardHero;
@@ -151,7 +152,7 @@ public class SpyGame implements MutableGame{
     @Override
     public int getFieldSize(Player who) {
         // Fake-it
-        return 0;
+        return 10;
     }
 
     @Override
@@ -181,5 +182,9 @@ public class SpyGame implements MutableGame{
     public Status usePower(Player who) {
         // Fake-it 
         return Status.OK;
+    }
+
+    @Override
+    public void addObserver(GameObserver observer) {
     }
 }

@@ -1,0 +1,7 @@
+Unit Tests:
+[OK] - DanishChef uses power successfully
+[OK] - Findus ends his turn
+[OK] - Findus plays Brown Rice
+[OK] - Findus' Brown Rice attacks Peddersens hero
+[OK] - Peddersens Brown Rice attacks Findus Tomato Salad 
+[OK] - Peddersen looses all health, findus wins

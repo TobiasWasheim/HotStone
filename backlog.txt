@@ -1,4 +1,1 @@
 - Implement ThetaStone
-
-EtaStone:
-- Add enum type Exception to AdjustHeroHealthEffectStrategy.executeEffect()

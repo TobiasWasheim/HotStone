@@ -1,8 +1,11 @@
 package hotstone.variants.EffectStrategy;
 
 import hotstone.framework.EffectStrategy;
-import hotstone.framework.Player;
+import hotstone.framework.EffectStrategy.PlayerTarget;
 import hotstone.privateinterfaces.MutableGame;
+import hotstone.wizardHub.hotWizardAdapter;
+import wizardhub.EffectWizard;
+import wizardhub.HotStoneGameTarget;
 
 public class AdjustHeroHealthEffectStrategy implements EffectStrategy {
 
@@ -19,14 +22,13 @@ public class AdjustHeroHealthEffectStrategy implements EffectStrategy {
 
     @Override
     public void executeEffect() {
-        Player player = game.getPlayerInTurn();
-
-        if (playerTarget == PlayerTarget.SELF) {
-            Player who = player;
-            game.adjustHeroHealth(who, value);
-        } else if (playerTarget == PlayerTarget.OPPONENT) {
-             Player who = Player.computeOpponent(player);
-             game.adjustHeroHealth(who, value);
-        } 
+        HotStoneGameTarget gameTarget = new hotWizardAdapter(game);
+        EffectWizard EW = new EffectWizard(gameTarget);
+        if (playerTarget == PlayerTarget.SELF){
+            EW.forMe().forHero().doChangeHealthOrRemove(value);
+        }
+        else if (playerTarget == PlayerTarget.OPPONENT){
+            EW.forOpponent().forHero().doChangeHealthOrRemove(value);
+        }
     }
 }
