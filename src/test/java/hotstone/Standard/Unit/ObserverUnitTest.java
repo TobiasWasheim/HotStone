@@ -31,9 +31,6 @@ public class ObserverUnitTest {
             }
             
         });
-        
-        spyObserver = new SpyGameObserver();
-        game.addObserver(spyObserver);    
   }
 
   @Test
@@ -48,10 +45,11 @@ public class ObserverUnitTest {
             return testIndexStrategy;
         }
     });
-    game.addObserver(spyObserver);
 
     // Findus uses power in second round
     TestHelper.advanceGameNRounds(game, 1);
+    spyObserver = new SpyGameObserver();
+    game.addObserver(spyObserver);
     game.usePower(Player.FINDUS);
 
     assertThat(game.getFieldSize(Player.FINDUS), is(1));
@@ -65,9 +63,10 @@ public class ObserverUnitTest {
   public void findusEndsHisTurn() {
     // Given a game
     // Findus ends his turn
+    spyObserver = new SpyGameObserver();
+    game.addObserver(spyObserver);    
     game.endTurn();
     assertThat(spyObserver.callList().contains("onChangeTurnTo(PEDDERSEN)"),is(true));
-
 
   }
 
@@ -78,6 +77,8 @@ public class ObserverUnitTest {
     Card card = game.makeCard("Brown Rice", 1, 1, 1, Player.FINDUS, "");
     
     // Findus plays Brown Rice
+    spyObserver = new SpyGameObserver();
+    game.addObserver(spyObserver);
     game.playCard(Player.FINDUS, card, 0);
     // Assert
     assertThat(spyObserver.callList().contains("onPlayCard(FINDUS,Brown Rice,0)"), is(true));
@@ -95,6 +96,8 @@ public class ObserverUnitTest {
     TestHelper.advanceGameNRounds(game, 1);
 
     // Findus attacks Peddersen's hero with Brown Rice
+    spyObserver = new SpyGameObserver();
+    game.addObserver(spyObserver);
     game.attackHero(Player.FINDUS, card);
 
     // Assert
@@ -118,6 +121,8 @@ public class ObserverUnitTest {
     TestHelper.advanceGameNRounds(game, 1);
 
     // Peddersen attacks Brown Rice with Tomato Salad
+    spyObserver = new SpyGameObserver();
+    game.addObserver(spyObserver);
     game.attackCard(Player.PEDDERSEN, tomatoSalad, brownRice);
     // Assert
     assertThat(spyObserver.callList().contains("onAttackCard(PEDDERSEN,Tomato Salad,Brown Rice)"),is(true));
@@ -131,6 +136,8 @@ public class ObserverUnitTest {
     game.adjustHeroHealth(Player.PEDDERSEN, -game.getHero(Player.PEDDERSEN).getHealth());
 
     // Get winner
+    spyObserver = new SpyGameObserver();
+    game.addObserver(spyObserver);
     game.getWinner();
 
     // Assert 
