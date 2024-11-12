@@ -127,7 +127,7 @@ class TriggerGameUpdateTool extends NullTool {
       default: {
         editor.showStatus("No more events in the list...");
       }
-    }
+    }   
     // Increment count to prepare to pick a new 'visual test case' in the
     // above list
     count++;
