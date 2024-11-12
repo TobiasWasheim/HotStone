@@ -17,18 +17,19 @@
 
 package hotstone.domain2gui;
 
-import hotstone.doubles.FakeObjectGame;
+import java.awt.event.MouseEvent;
+
+import hotstone.factories.AlphaStoneFactory;
 import hotstone.framework.Card;
 import hotstone.framework.Game;
 import hotstone.framework.Player;
+import hotstone.standard.StandardGame;
 import hotstone.view.core.HotStoneDrawing;
 import hotstone.view.core.HotStoneDrawingType;
 import hotstone.view.core.HotStoneFactory;
 import minidraw.framework.DrawingEditor;
 import minidraw.standard.MiniDrawApplication;
 import minidraw.standard.NullTool;
-
-import java.awt.event.MouseEvent;
 
 /** Visual tests of the ability of HotStoneDrawing to respond to
  * observer events notified by the Game instance - i.e. the Domain
@@ -38,13 +39,15 @@ public class ShowUpdate {
   public static void main(String[] args) {
     // TODO: Replace the below assignment into a stable and well
     // tested variant of HotStone
-    Game game = new FakeObjectGame();
-
+    // Game game = new FakeObjectGame();
+    Game game = new StandardGame(new AlphaStoneFactory());
     DrawingEditor editor =
       new MiniDrawApplication( "Click anywhere to progress in an update sequence...",
                                new HotStoneFactory(game, Player.FINDUS,
                                        HotStoneDrawingType.HOTSEAT_MODE) );
+    System.out.println("testCase1");
     editor.open();
+    System.out.println("testCase2");
     editor.setTool( new TriggerGameUpdateTool(editor, game) );
   }
 }
