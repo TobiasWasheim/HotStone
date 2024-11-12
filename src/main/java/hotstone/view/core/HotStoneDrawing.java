@@ -17,21 +17,39 @@
 
 package hotstone.view.core;
 
-import hotstone.framework.*;
+import java.awt.Color;
+import java.awt.Point;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.locks.Lock;
+
+import hotstone.framework.Card;
+import hotstone.framework.Game;
+import hotstone.framework.Hero;
+import hotstone.framework.Player;
 import hotstone.observer.GameObserver;
 import hotstone.view.GfxConstants;
-import hotstone.view.figure.*;
+import hotstone.view.figure.ButtonFigure;
+import hotstone.view.figure.CardFigure;
+import hotstone.view.figure.HeroFigure;
+import hotstone.view.figure.HotStoneFigureType;
+import hotstone.view.figure.TextFigure;
 import hotstone.view.message.MessageFigure;
 import hotstone.view.message.MessageSystem;
-import minidraw.framework.*;
+import minidraw.framework.Drawing;
+import minidraw.framework.DrawingChangeListener;
+import minidraw.framework.DrawingEditor;
+import minidraw.framework.Figure;
+import minidraw.framework.FigureChangeEvent;
+import minidraw.framework.FigureChangeListener;
+import minidraw.framework.FigureCollection;
+import minidraw.framework.ZOrder;
 import minidraw.standard.StandardFigureCollection;
 import minidraw.standard.handlers.ForwardingFigureChangeHandler;
 import minidraw.standard.handlers.StandardDrawingChangeListenerHandler;
-
-import java.awt.*;
-import java.util.List;
-import java.util.*;
-import java.util.concurrent.locks.Lock;
 
 /** This is ALMOST COMPLETE TEMPLATE CODE for the MiniDraw
  * integration exercise. Find the TODO's in the code below
@@ -424,8 +442,8 @@ public class HotStoneDrawing implements Drawing, GameObserver {
 
   @Override
   public void onUsePower(Player who) {
-    // TODO: Inform player
-    addMessage("TODO: tell about power");
+    // Fake-it
+    addMessage("Findus uses power: Cute!");
   }
 
   @Override
@@ -465,7 +483,7 @@ public class HotStoneDrawing implements Drawing, GameObserver {
 
   @Override
   public void onHeroUpdate(Player who) {
-    // TODO: Refresh the hero's stats
+    refreshHero(who);
   }
 
   @Override

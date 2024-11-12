@@ -19,11 +19,10 @@ package hotstone.domain2gui;
 
 import java.awt.event.MouseEvent;
 
-import hotstone.factories.AlphaStoneFactory;
+import hotstone.doubles.FakeObjectGame;
 import hotstone.framework.Card;
 import hotstone.framework.Game;
 import hotstone.framework.Player;
-import hotstone.standard.StandardGame;
 import hotstone.view.core.HotStoneDrawing;
 import hotstone.view.core.HotStoneDrawingType;
 import hotstone.view.core.HotStoneFactory;
@@ -39,8 +38,8 @@ public class ShowUpdate {
   public static void main(String[] args) {
     // TODO: Replace the below assignment into a stable and well
     // tested variant of HotStone
-    // Game game = new FakeObjectGame();
-    Game game = new StandardGame(new AlphaStoneFactory());
+    Game game = new FakeObjectGame();
+    // Game game = new StandardGame(new AlphaStoneFactory());
     DrawingEditor editor =
       new MiniDrawApplication( "Click anywhere to progress in an update sequence...",
                                new HotStoneFactory(game, Player.FINDUS,
@@ -106,10 +105,24 @@ class TriggerGameUpdateTool extends NullTool {
         break;
       }
       case 4: {
-        // TODO: keep adding cases to this 'list' until all game mutator calls
-        // have been tested and verified that the UI responds correctly.
-        editor.showStatus("TODO: ADD SOME MORE game.doSomething(x,y,z) and develop GUI behaviour");
+        editor.showStatus("Peddersen is ending turn");
+        game.endTurn();
         break;
+      }
+      case 5: {
+        editor.showStatus("Hack - switching UI state so Findus's UI becomes active");
+        // We know that MiniDraw's Drawing role is configured to be a HotStoneDrawing
+        HotStoneDrawing asHotStoneDrawing = (HotStoneDrawing) editor.drawing();
+        // Now we force that drawing to end the 'hotseat' state
+        asHotStoneDrawing.endHotSeatState();
+        // And the UI is incorrect because the FakeObjectGame cannot switch player;
+        // so remember to change to a real game variant in the initialization of this
+        // visual test program.
+        break;
+      }
+      case 6: {
+        editor.showStatus("Findus uses hero power");
+        game.usePower(Player.FINDUS);
       }
       default: {
         editor.showStatus("No more events in the list...");
