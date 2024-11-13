@@ -17,6 +17,8 @@
 
 package hotstone.view.tool;
 
+import java.awt.event.MouseEvent;
+
 import hotstone.framework.Game;
 import hotstone.view.figure.HotStoneFigure;
 import hotstone.view.figure.HotStoneFigureType;
@@ -25,8 +27,6 @@ import minidraw.framework.DrawingEditor;
 import minidraw.framework.Figure;
 import minidraw.framework.Tool;
 import minidraw.standard.NullTool;
-
-import java.awt.event.MouseEvent;
 
 /** Template for the State tool - similar to MiniDraw SelectionTool
  * it is a tool that delegates all mouse events to a subtool, and

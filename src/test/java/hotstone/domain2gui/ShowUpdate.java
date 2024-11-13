@@ -19,7 +19,6 @@ package hotstone.domain2gui;
 
 import java.awt.event.MouseEvent;
 
-import hotstone.doubles.FakeObjectGame;
 import hotstone.factories.AlphaStoneFactory;
 import hotstone.framework.Card;
 import hotstone.framework.Game;

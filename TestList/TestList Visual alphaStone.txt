@@ -1,25 +1,20 @@
+AlphaStone
 Game Turn
-[OK] - Given an initialized game, Then Findus is player in turn
-[OK] - When Findus ends its turn, Then it is Peddersen in turn
-[OK] - When Peddersen ends its turn, then it is Findus in turn
+[OK] - Case 0 - Given an initialized game, Then Findus is player in turn
+[OK] - Case 1 - When Findus ends its turn, Then it is Peddersen in turn
+[OK] - Case 4 - When Peddersen ends its turn, then it is Findus in turn
 
 Game Deck
-[] - When Findus finished his turn, when it is his turn again he has Cuatro in hand
+[OK] - Case 4 - When Findus finished his turn, when it is his turn again he has Cuatro in hand
 
 Hero Power
-[OK] - When Findus uses Hero Power "Cute" is returned
-[] - when Peddersen uses Hero Power "Cute" is returned
-[] - When Findus' Hero uses hero power then the hero has 2 Mana less
+[OK] - Case 0 - Both heroes has correct shown hero power
+[OK] - Case 5 - When Findus uses Hero Power "Cute" is returned
+[OK] - Case 5 - When Findus' Hero uses hero power then the hero has 2 Mana less
 
 Hero Mana
-[] - When Peddersen plays Dos, Then the mana available is two less.
-[] - When Findus Tres, Then Dos cannot be played And NOT_ENOUGH_MANA is returned.
+[OK] - Case 3 - When Peddersen plays Dos, Then the mana available is two less.
 
 Field
-[] - When Findus plays Uno it appears at on the field.
-[] - Findus plays Tres and his next turn and attacks Peddersen's hero and looses 3 health.
-
-
-Win condition 
-[] - When turn counter is at 8 (Findus turn on turn number 4) Findus wins game
-[] - If Findus health is at 0, Peddersen wins game
+[OK] - Case 7 - Peddersen attacks Findus hero with dos, correct message is displayed, and card stats are updated
+[OK] - Case 8 - Findus plays Tres, Peddersen attacks Tres with Dos, card stats are updated and dos is removed from field
