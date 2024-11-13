@@ -17,7 +17,8 @@
 
 package hotstone.view;
 
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Point;
 
 /** A collection of graphical constants for the layout of
  * the UI of HotStone.
@@ -29,8 +30,8 @@ public class GfxConstants {
   // works. If you change it, have a look at Y_FIELD_OFFSET
   // which may need to be adjusted to move minions further
   // up on the battlefield.
-  public static final int SCREEN_WIDTH_PIXELS = 1100;
-  public static final int SCREEN_HEIGHT_PIXELS = 860;
+  public static final int SCREEN_WIDTH_PIXELS = 1000;
+  public static final int SCREEN_HEIGHT_PIXELS = 700;
 
   // Position of central graphical actors - My own hero
   public static final Point MY_HERO_POSITION =
@@ -84,10 +85,10 @@ public class GfxConstants {
   // Minion positions on the field...
 
   // X offset used in calculating center position for minions
-  public static final int X_FIELD_OFFSET = 30;
+  public static final int X_FIELD_OFFSET = 60;
   // If you change on the HEIGHT of the display, you will likely also
   // tune the Y_FIELD_OFFSET to move the minions further up (negative offset)
-  public static final int Y_FIELD_OFFSET = -50;
+  public static final int Y_FIELD_OFFSET = 100;
   // The Y coordinate of the minions of the field for me and opponent respectively
   public static final int MY_FIELD_Y_POSITION = SCREEN_HEIGHT_PIXELS / 2 + 50 + Y_FIELD_OFFSET;
   public static final int OPPONENT_FIELD_Y_POSITION = SCREEN_HEIGHT_PIXELS / 2 - 150 + Y_FIELD_OFFSET;

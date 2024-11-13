@@ -31,13 +31,13 @@ public class EffectDishDeckBuildingStrategy implements DeckBuildingStrategy{
         for (int i = 0; i < 2; i++) {
             deck.add(stdGame.makeCard("Brown Rice", 1, 1, 2, who, "Deal 1 damage to opponent hero.", 
                                         new AdjustHeroHealthEffectStrategy(stdGame,PlayerTarget.OPPONENT,-1)));
-            deck.add(stdGame.makeCard("French Fries", 1, 2, 1, who, null));
-            deck.add(stdGame.makeCard("Green Salad", 2, 2, 3, who, null));
+            deck.add(stdGame.makeCard("French Fries", 1, 2, 1, who, ""));
+            deck.add(stdGame.makeCard("Green Salad", 2, 2, 3, who, ""));
             deck.add(stdGame.makeCard("Tomato Salad", 2, 3, 2, who, "Add +1 attack to random minion.",
                                         new AdjustMinionAttackEffectStrategy(stdGame, PlayerTarget.SELF, 1, new RandomIndexStrategy())));
             deck.add(stdGame.makeCard("Poke Bowl", 3, 2, 4, who, "Restore +2 health to hero.",
                                         new AdjustHeroHealthEffectStrategy(stdGame, PlayerTarget.SELF, 2)));
-            deck.add(stdGame.makeCard("Pumpkin Soup", 4, 2, 7, who, null));
+            deck.add(stdGame.makeCard("Pumpkin Soup", 4, 2, 7, who, ""));
             deck.add(stdGame.makeCard("Noodle Soup", 4, 5, 3, who, "Draw a card.",
                                         new DrawCardEffectStrategy(stdGame, 1)));
             deck.add(stdGame.makeCard("Spring Rolls", 5, 3, 7, who, "Destroy a random opponent minion.",
