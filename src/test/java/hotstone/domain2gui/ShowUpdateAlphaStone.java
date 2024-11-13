@@ -35,7 +35,7 @@ import minidraw.standard.NullTool;
  * observer events notified by the Game instance - i.e. the Domain
  * to the GUI flow of events.
  */
-public class ShowUpdate {
+public class ShowUpdateAlphaStone {
   public static void main(String[] args) {
     // TODO: Replace the below assignment into a stable and well
     // tested variant of HotStone
@@ -46,22 +46,20 @@ public class ShowUpdate {
                                new HotStoneFactory(game, Player.FINDUS,
                                        HotStoneDrawingType.HOTSEAT_MODE) );
                                        
-    System.out.println("testCase1");
     editor.open();
-    System.out.println("testCase2");
-    editor.setTool( new TriggerGameUpdateTool(editor, game) );
+    editor.setTool( new TriggerGameUpdateToolAlphaStone(editor, game) );
   }
 }
 
 /** A tool whose only purpose is to trigger a new, visual,
  * test case for each click that the user makes.
  */
-class TriggerGameUpdateTool extends NullTool {
+class TriggerGameUpdateToolAlphaStone extends NullTool {
   private DrawingEditor editor;
   private Game game;
   private int count;
 
-  public TriggerGameUpdateTool(DrawingEditor editor, Game game) {
+  public TriggerGameUpdateToolAlphaStone(DrawingEditor editor, Game game) {
     this.editor = editor;
     this.game = game;
     count = 0;
@@ -75,56 +73,70 @@ class TriggerGameUpdateTool extends NullTool {
     // hero mana is 0, etc.
     switch (count) {
       case 0: {
-        editor.showStatus("Playing Findus Card # 2 in hand to field");
-        Card c = game.getCardInHand(Player.FINDUS, 2);
-        game.playCard(Player.FINDUS, c, 0);
-        // Note that this visual test correctly shows the minion
-        // (as the handed out code already implements this), BUT
-        // the Hero's mana is NOT updated, as HotStoneDrawing's
-        // onHeroUpdate() method is not implemented.
+        editor.showStatus("Case 0: Initially, Findus is in turn, Hero Power texts are correct");
         break;
-      }
+      } 
       case 1: {
-        editor.showStatus("Playing Findus Card # 0 in hand to field");
-        Card c = game.getCardInHand(Player.FINDUS, 0);
-        game.playCard(Player.FINDUS, c, 0);
-        break;
-      }
-      case 2: {
-        editor.showStatus("Findus is ending turn");
+        editor.showStatus("Case 1: When Findus ends turn, then it is Peddersen in turn");
         game.endTurn();
+        
+        break;
+      } 
+      case 2: {
+        editor.showStatus("Case 2: We switch to Peddersen UI");
+        HotStoneDrawing asHotStoneDrawing = (HotStoneDrawing) editor.drawing();
+        asHotStoneDrawing.endHotSeatState();
         break;
       }
       case 3: {
-        editor.showStatus("Hack - switching UI state so Peddersen's UI becomes active");
-        // We know that MiniDraw's Drawing role is configured to be a HotStoneDrawing
-        HotStoneDrawing asHotStoneDrawing = (HotStoneDrawing) editor.drawing();
-        // Now we force that drawing to end the 'hotseat' state
-        asHotStoneDrawing.endHotSeatState();
-        // And the UI is incorrect because the FakeObjectGame cannot switch player;
-        // so remember to change to a real game variant in the initialization of this
-        // visual test program.
+        editor.showStatus("Case 3: When Peddersen plays Dos, then the mana available is 2 less");
+        Card dos = game.getCardInHand(Player.PEDDERSEN, 2);
+        game.playCard(Player.PEDDERSEN, dos, 0);
         break;
       }
       case 4: {
-        editor.showStatus("Peddersen is ending turn");
+        editor.showStatus("Case 4: When Peddersen ends his turn, it is Findus again and has Cuatro in hand");
         game.endTurn();
+        HotStoneDrawing asHotStoneDrawing = (HotStoneDrawing) editor.drawing();
+        asHotStoneDrawing.endHotSeatState();
         break;
       }
       case 5: {
-        editor.showStatus("Hack - switching UI state so Findus's UI becomes active");
-        // We know that MiniDraw's Drawing role is configured to be a HotStoneDrawing
-        HotStoneDrawing asHotStoneDrawing = (HotStoneDrawing) editor.drawing();
-        // Now we force that drawing to end the 'hotseat' state
-        asHotStoneDrawing.endHotSeatState();
-        // And the UI is incorrect because the FakeObjectGame cannot switch player;
-        // so remember to change to a real game variant in the initialization of this
-        // visual test program.
+        editor.showStatus("Case 5: Findus uses Hero Power 'Cute' and has 2 mana less");
+        game.usePower(Player.FINDUS);
         break;
       }
       case 6: {
-        editor.showStatus("Findus uses hero power");
-        game.usePower(Player.FINDUS);
+        editor.showStatus("Case 6: End Findus turn");
+        game.endTurn();
+        HotStoneDrawing asHotStoneDrawing = (HotStoneDrawing) editor.drawing();
+        asHotStoneDrawing.endHotSeatState();
+        break;
+      }
+      case 7: {
+        editor.showStatus("Case 7: Dos attacks Findus Hero");
+        game.attackHero(game.getPlayerInTurn(), game.getCardInField(game.getPlayerInTurn(), 0));
+        break;
+      }
+      case 8: {
+        editor.showStatus("Case 8: Findus Plays Tres");
+        game.endTurn();
+        HotStoneDrawing asHotStoneDrawing = (HotStoneDrawing) editor.drawing();
+        asHotStoneDrawing.endHotSeatState();
+        Card tres = game.getCardInHand(Player.FINDUS, 2);
+        game.playCard(Player.FINDUS, tres, 0);
+        break;
+      }
+      case 9: {
+        editor.showStatus("Findus ends turn to Peddersen. Dos attacks Tres");
+        game.endTurn();
+        HotStoneDrawing asHotStoneDrawing = (HotStoneDrawing) editor.drawing();
+        asHotStoneDrawing.endHotSeatState();
+        Card dos = game.getCardInField(Player.PEDDERSEN, 0);
+        Card tres = game.getCardInField(Player.FINDUS, 0);
+        game.attackCard(Player.PEDDERSEN, dos, tres);
+        break;
+
       }
       default: {
         editor.showStatus("No more events in the list...");

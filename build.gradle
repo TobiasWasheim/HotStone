@@ -132,13 +132,21 @@ task minionupdate(type: JavaExec) {
 
 // The (Domain to GUI) flow. ===============================
 
-task update(type: JavaExec) {
+task showUpdateAlphaStone(type: JavaExec) {
   group 'HotStone Mandatory Exercise Domain2GUI Tests'
   description 'Test-Drive the *Domain to GUI* Integration'
 
-  mainClass = 'hotstone.domain2gui.ShowUpdate'
+  mainClass = 'hotstone.domain2gui.ShowUpdateAlphaStone'
   classpath = sourceSets.test.runtimeClasspath
 }
+task showUpdateSemiStone(type: JavaExec) {
+  group 'HotStone Mandatory Exercise Domain2GUI Tests'
+  description 'Test-Drive the *Domain to GUI* Integration'
+
+  mainClass = 'hotstone.domain2gui.ShowUpdateSemiStone'
+  classpath = sourceSets.test.runtimeClasspath
+}
+
 
 // Demo and template for solving exercises that
 // develop the MiniDraw tools to handle game mutator calls
