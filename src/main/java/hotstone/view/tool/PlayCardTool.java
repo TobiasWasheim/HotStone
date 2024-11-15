@@ -17,16 +17,19 @@
 
 package hotstone.view.tool;
 
+import java.awt.event.MouseEvent;
+
 import hotstone.framework.Card;
 import hotstone.framework.Game;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.view.GfxConstants;
 import hotstone.view.figure.CardFigure;
-import minidraw.framework.*;
+import minidraw.framework.Drawing;
+import minidraw.framework.DrawingEditor;
+import minidraw.framework.Figure;
+import minidraw.framework.ZOrder;
 import minidraw.standard.NullTool;
-
-import java.awt.event.MouseEvent;
 
 /** Almost complete implementation of PlayCardTool: a MiniDraw tool
  * to play a card.
@@ -82,9 +85,10 @@ public class PlayCardTool extends NullTool {
 
     if (isDraggingAnActor && isHittingField) {
       Card associatedCard = draggedActor.getAssociatedCard();
-      // TODO: Do the actual call instead of this fake code
-      System.out.println("TODO: Do the actual call to the domain code...");
-      Status status = Status.NOT_ENOUGH_MANA;
+      int index = DropZone.computeFieldIndexOfDropPosition(editor.drawing(), 
+                                                            draggedActor.displayBox().getX(), 
+                                                            draggedActor.displayBox().getY());
+      Status status = game.playCard(this.whoAmIPlaying, associatedCard, index);
       if (status == Status.OK) {
         moveCardBack = false;
       }

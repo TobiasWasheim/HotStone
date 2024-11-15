@@ -17,9 +17,10 @@
 
 package hotstone.gui2domain;
 
-import hotstone.doubles.FakeObjectGame;
+import hotstone.factories.SemiStoneFactory;
 import hotstone.framework.Game;
 import hotstone.framework.Player;
+import hotstone.standard.StandardGame;
 import hotstone.view.core.HotStoneDrawingType;
 import hotstone.view.core.HotStoneFactory;
 import hotstone.view.tool.HotSeatStateTool;
@@ -39,7 +40,7 @@ public class ShowTools {
     // TODO: Replace the below assignment into a stable and well
     // tested variant of HotStone, you probably want to start with
     // a simple variant, like AlphaStone
-    Game game = new FakeObjectGame();
+    Game game = new StandardGame(new SemiStoneFactory());
 
     DrawingEditor editor =
             new MiniDrawApplication( "Test-Driven Dev of Tools",

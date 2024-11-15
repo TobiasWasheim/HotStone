@@ -33,6 +33,7 @@ import hotstone.variants.EffectStrategy.AdjustMinionAttackEffectStrategy;
 import hotstone.variants.EffectStrategy.DrawCardEffectStrategy;
 import hotstone.variants.EffectStrategy.RemoveMinionEffectStrategy;
 import hotstone.variants.IndexStrategy.RandomIndexStrategy;
+import hotstone.view.core.HotStoneDrawing;
 import hotstone.view.core.HotStoneDrawingType;
 import hotstone.view.core.HotStoneFactory;
 import minidraw.framework.DrawingEditor;
@@ -58,6 +59,8 @@ public class ShowUpdateSemiStone {
           ArrayList deck = new ArrayList<>();
           
           for (int i = 0; i < 2; i++) {
+            deck.add(game.makeCard("Noodle Soup", 4, 5, 3, who, "Draw a card.",
+                                        new DrawCardEffectStrategy(game, 1)));
             deck.add(game.makeCard("Brown Rice", 1, 1, 2, who, "Deal 1 damage to opponent hero.", 
                                         new AdjustHeroHealthEffectStrategy(game,PlayerTarget.OPPONENT,-1)));
             deck.add(game.makeCard("French Fries", 1, 2, 1, who, ""));
@@ -67,20 +70,13 @@ public class ShowUpdateSemiStone {
             deck.add(game.makeCard("Poke Bowl", 3, 2, 4, who, "Restore +2 health to hero.",
                                         new AdjustHeroHealthEffectStrategy(game, PlayerTarget.SELF, 2)));
             deck.add(game.makeCard("Pumpkin Soup", 4, 2, 7, who, ""));
-            deck.add(game.makeCard("Noodle Soup", 4, 5, 3, who, "Draw a card.",
-                                        new DrawCardEffectStrategy(game, 1)));
             deck.add(game.makeCard("Spring Rolls", 5, 3, 7, who, "Destroy a random opponent minion.",
                                         new RemoveMinionEffectStrategy(game, PlayerTarget.OPPONENT, new RandomIndexStrategy())));
             deck.add(game.makeCard("Baked Salmon", 5, 8, 2, who, "Add +2 attack to random opponent minion.",
                                         new AdjustMinionAttackEffectStrategy(game, PlayerTarget.OPPONENT, 2, new RandomIndexStrategy())));
         }
           return deck;
-        }
-        };
-
-        
-
-    
+        }};
       }
     });
     // Game game = new StandardGame(new AlphaStoneFactory());
@@ -118,9 +114,47 @@ class TriggerGameUpdateToolSemiStone extends NullTool {
     // hero mana is 0, etc.
     switch (count) {
       case 0: {
-        editor.showStatus("Case 0: ");
+        editor.showStatus("Case 0: Skip till turn 4");
+        // TestHelper.advanceGameNRounds(game, 3);
+        HotStoneDrawing asHotStoneDrawing = (HotStoneDrawing) editor.drawing();
+        for (int i = 0; i < 6; i++) {   
+        game.endTurn();
+        asHotStoneDrawing.endHotSeatState();
+        }
         break;
       } 
+      case 1: {
+      editor.showStatus("Case 1: Findus plays noodle soup");
+      Card ns = game.getCardInHand(Player.FINDUS, 5);
+      game.playCard(Player.FINDUS, ns, 0);
+      break;
+      }
+
+      case 2: {
+        editor.showStatus("Case 2: Findus Ends turn");
+        HotStoneDrawing asHotStoneDrawing = (HotStoneDrawing) editor.drawing();
+        game.endTurn();
+        asHotStoneDrawing.endHotSeatState();
+        break;
+      }
+      case 3: {
+        editor.showStatus("Case 3: Peddersen plays card");
+        Card card = game.getCardInHand(Player.PEDDERSEN, 4);
+        game.playCard(Player.PEDDERSEN, card, 0);
+        break;
+      }
+      case 4: {
+        editor.showStatus("Case 4: Peddersen Ends turn");
+        HotStoneDrawing asHotStoneDrawing = (HotStoneDrawing) editor.drawing();
+        game.endTurn();
+        asHotStoneDrawing.endHotSeatState();
+        break;
+      }
+      case 5: {
+        editor.showStatus("Case 5: Findus Attacks French Fries with Noodle Soup");
+        game.attackCard(Player.FINDUS, game.getCardInField(Player.FINDUS, 0), game.getCardInField(Player.PEDDERSEN, 0));
+        break;
+      }
       
       default: {
         editor.showStatus("No more events in the list...");

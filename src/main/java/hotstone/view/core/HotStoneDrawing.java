@@ -388,7 +388,9 @@ public class HotStoneDrawing implements Drawing, GameObserver {
   @Override
   public void onPlayCard(Player who, Card card, int atIndex) {
     addMessage("" + who + " plays " + card.getName() + ".");
-    // TODO: Add another message if the card has an effect
+    if(!card.getEffectDescription().isEmpty()){
+      addMessage(card.getName()+": " + card.getEffectDescription());
+    }
 
     // As this direct mutator call has known side effects which are
     // not represented by the indirect observer notifications, the
@@ -450,10 +452,10 @@ public class HotStoneDrawing implements Drawing, GameObserver {
     // refresh the hand; otherwise just update the summary
     // of the opponent player
     if (who == playerShown) {
-      // TODO: add card to hand, refresh the hand Gfx
-
+      createActorAndUpdateMapping(drawnCard, HotStoneFigureType.CARD_FIGURE);
+      refreshHand(who);
     } else {
-      // TODO: update opponent's summary
+      opponentSummary.setText(computeHeroSummary(who));
     }
     addMessage(who + " draws a card.");
   }
