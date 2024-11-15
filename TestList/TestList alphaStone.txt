@@ -1,7 +1,7 @@
 Game Turn
 [OK] - Given an initialized game, Then Findus is player in turn
 [OK] - When Findus ends its turn, Then it is Peddersen in turn
-[OK] - When Peddersen ends its turn, then it is Findus in turn
+[OK] - When Peddersen ends its turn, then it is Findu's in turn
 
 Game deck
 [OK] - When game starts Then Findus should have three cards in hand, Tres at index 0, Dos at index 1, and Uno at index 2.
@@ -35,7 +35,7 @@ Field
 [OK] - Given Peddersen has played Uno, and Findus has played Tres, When Peddersen attacks Tres with Uno, Then Tres and Uno does not loose health 
 [OK] - Card cannot attack twice in same turn.
 [OK] - Card cannot attack hero and then attack hero again
-[OK]- Card cannot attack hero and then attack Peddersen card
+[OK] - Card cannot attack hero and then attack Peddersen card
 [OK] - Findus cannot attack his own minion
 [OK] - Findus cannot attack outside his own turn
 [OK] - Findus cannot attack using peddersens minion (card on field)

@@ -1,0 +1,3 @@
+- [OK] When playing card add card message- [OK] When playing Noodle Soup draw card
+- [OK] When Findus plays Noodle Soup and Peddersen plays French Fries, Findus attacks French Fries
+       French fries is killed and removed from field

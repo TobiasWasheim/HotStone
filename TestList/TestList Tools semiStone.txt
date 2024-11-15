@@ -1,0 +1,9 @@
+Change turn
+- [OK] Findus is at turn. Findus ends his turn
+- [OK] Swap turn works. When Findus was at turn and "swap turn" is clicked on Peddersen's UI shows
+
+Field Dynamics
+- [OK] Play card onto field 
+- [OK]Attack opponent's card with active card 
+- [OK] Attack opponent's hero with active card
+- [OK] Use hero power

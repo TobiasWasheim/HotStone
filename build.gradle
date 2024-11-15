@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2022-2024. Henrik Bærbak Christensen, Aarhus University.
+ * Copyright (C) 2022 - 2024. Henrik Bærbak Christensen, Aarhus University.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -12,6 +12,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
  */
 
 plugins {
@@ -27,8 +28,14 @@ repositories {
 }
 
 dependencies {
+    // Depend on WizardHub
     implementation group: 'com.baerbak.maven',
             name: 'wizardhub', version: '1.0.0'
+
+    // Depend on the MiniDraw library
+    implementation group: 'com.baerbak.maven',
+            name: 'minidraw', version: '4.0'
+
     // Use JUnit Jupiter API for testing.
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.3'
     // Use JUnit Jupiter Engine for testing.
@@ -36,7 +43,7 @@ dependencies {
 
     // Use the Hamcrest matcher library
     testImplementation group: 'org.hamcrest',
-            name: 'hamcrest-library', version: '2.2'  
+            name: 'hamcrest-library', version: '2.2'
 }
 
 test {
@@ -52,4 +59,114 @@ wrapper {
 // Use latest Jacoco test coverage tool
 jacoco {
   toolVersion = "0.8.12"
+}
+
+
+// === Execution tasks - for running visual tests for
+//      manual test-driving the MiniDraw framework customization.
+
+
+// Visual test cases for basic HotStone related 'Figure' types,
+// note that the source set is set to the 'test folder' as they
+// are located there.
+
+task text(type: JavaExec) {
+  group 'HotStone Figure Visual Tests'
+  description 'Demonstrate TextFigure'
+
+  mainClass = 'hotstone.figuretestcase.ShowTextFigure'
+  classpath = sourceSets.test.runtimeClasspath
+}
+
+task button(type: JavaExec) {
+  group 'HotStone Figure Visual Tests'
+  description 'Demonstrate ButtonFigure'
+
+  mainClass = 'hotstone.figuretestcase.ShowButtonFigure'
+  classpath = sourceSets.test.runtimeClasspath
+}
+
+task message(type: JavaExec) {
+  group 'HotStone Figure Visual Tests'
+  description 'Demonstrate Message System'
+
+  mainClass = 'hotstone.figuretestcase.ShowMessageSystem'
+  classpath = sourceSets.test.runtimeClasspath
+}
+
+task hero(type: JavaExec) {
+  group 'HotStone Figure Visual Tests'
+  description 'Demonstrate HeroFigure and FigureType use'
+
+  mainClass = 'hotstone.figuretestcase.ShowHeroFigure'
+  classpath = sourceSets.test.runtimeClasspath
+}
+
+task card(type: JavaExec) {
+  group 'HotStone Figure Visual Tests'
+  description 'Demonstrate CardFigure'
+
+  mainClass = 'hotstone.figuretestcase.ShowCardFigure'
+  classpath = sourceSets.test.runtimeClasspath
+}
+
+task minion(type: JavaExec) {
+  group 'HotStone Figure Visual Tests'
+  description 'Demonstrate MinionFigure'
+
+  mainClass = 'hotstone.figuretestcase.ShowMinionFigure'
+  classpath = sourceSets.test.runtimeClasspath
+}
+
+task minionupdate(type: JavaExec) {
+  group 'HotStone Figure Visual Tests'
+  description 'Demonstrate MinionFigure updating'
+
+  mainClass = 'hotstone.figuretestcase.ShowMinionFigureUpdate'
+  classpath = sourceSets.test.runtimeClasspath
+}
+
+
+// Demo and template for solving exercises that
+// extend HotStoneDrawing to reflect all Game changes.
+
+// The (Domain to GUI) flow. ===============================
+
+task showUpdateAlphaStone(type: JavaExec) {
+  group 'HotStone Mandatory Exercise Domain2GUI Tests'
+  description 'Test-Drive the *Domain to GUI* Integration'
+
+  mainClass = 'hotstone.domain2gui.ShowUpdateAlphaStone'
+  classpath = sourceSets.test.runtimeClasspath
+}
+task showUpdateSemiStone(type: JavaExec) {
+  group 'HotStone Mandatory Exercise Domain2GUI Tests'
+  description 'Test-Drive the *Domain to GUI* Integration'
+
+  mainClass = 'hotstone.domain2gui.ShowUpdateSemiStone'
+  classpath = sourceSets.test.runtimeClasspath
+}
+
+
+// Demo and template for solving exercises that
+// develop the MiniDraw tools to handle game mutator calls
+
+// The (UI to Domain) flow. ================================
+
+task tools(type: JavaExec) {
+  group 'HotStone Mandatory Exercise GUI2Domain Tests'
+  description 'Test-Drive the *GUI to Domain* Tools Integration'
+
+  mainClass = 'hotstone.gui2domain.ShowTools'
+  classpath = sourceSets.test.runtimeClasspath
+}
+
+// Main - full system ==================================
+task hotseatstone(type: JavaExec) {
+  group 'HotStone Mandatory Exercise System Tests'
+  description 'System Testing: HotSeatStone - SemiStone as HotSeat play'
+
+  mainClass = 'hotstone.main.HotSeatStone'
+  classpath = sourceSets.main.runtimeClasspath
+  args variant
 }

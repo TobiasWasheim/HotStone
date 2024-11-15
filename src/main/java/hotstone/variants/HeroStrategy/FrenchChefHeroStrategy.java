@@ -19,7 +19,7 @@ public class FrenchChefHeroStrategy implements HeroStrategy{
 
     @Override
     public String getEffectDescription() {
-        return "Deal 2 damage to opponent.";
+        return "Deal 2 damage to opponent minion.";
         }
 
     @Override

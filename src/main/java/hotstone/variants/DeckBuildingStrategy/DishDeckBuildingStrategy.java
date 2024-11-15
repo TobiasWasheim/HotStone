@@ -10,6 +10,7 @@ import hotstone.framework.Card;
 import hotstone.framework.DeckBuildingStrategy;
 import hotstone.framework.Game;
 import hotstone.framework.Player;
+import hotstone.standard.GameConstants;
 import hotstone.standard.StandardGame;
 
 public class DishDeckBuildingStrategy implements DeckBuildingStrategy {
@@ -26,15 +27,15 @@ public class DishDeckBuildingStrategy implements DeckBuildingStrategy {
     private ArrayList<Card> initializeDeck(StandardGame stdGame, Player who){
         ArrayList<Card> deck = new ArrayList<Card>();
         for (int i = 0; i < 2; i++) {
-            deck.add(stdGame.makeCard("Brown Rice", 1, 1, 2, who, null));
-            deck.add(stdGame.makeCard("French Fries", 1, 2, 1, who, null));
-            deck.add(stdGame.makeCard("Green Salad", 2, 2, 3, who, null));
-            deck.add(stdGame.makeCard("Tomato Salad", 2, 3, 2, who, null));
-            deck.add(stdGame.makeCard("Poke Bowl", 3, 2, 4, who, null));
-            deck.add(stdGame.makeCard("Pumpkin Soup", 4, 2, 7, who, null));
-            deck.add(stdGame.makeCard("Noodle Soup", 4, 5, 3, who, null));
-            deck.add(stdGame.makeCard("Spring Rolls", 5, 3, 7, who, null));
-            deck.add(stdGame.makeCard("Baked Salmon", 5, 8, 2, who, null));
+            deck.add(stdGame.makeCard(GameConstants.BROWN_RICE_CARD, 1, 1, 2, who, ""));
+            deck.add(stdGame.makeCard(GameConstants.FRENCH_FRIES_CARD, 1, 2, 1, who, ""));
+            deck.add(stdGame.makeCard(GameConstants.GREEN_SALAD_CARD, 2, 2, 3, who, ""));
+            deck.add(stdGame.makeCard(GameConstants.TOMATO_SALAD_CARD, 2, 3, 2, who, ""));
+            deck.add(stdGame.makeCard(GameConstants.POKE_BOWL_CARD, 3, 2, 4, who, ""));
+            deck.add(stdGame.makeCard(GameConstants.PUMPKIN_SOUP_CARD, 4, 2, 7, who, ""));
+            deck.add(stdGame.makeCard(GameConstants.NOODLE_SOUP_CARD, 4, 5, 3, who, ""));
+            deck.add(stdGame.makeCard(GameConstants.SPRING_ROLLS_CARD, 5, 3, 7, who, ""));
+            deck.add(stdGame.makeCard(GameConstants.BAKED_SALMON_CARD, 5, 8, 2, who, ""));
         }
         return deck;
     }
