@@ -1,0 +1,6 @@
+Broker 1.1
+ - getTurnNumber() returns 312
+ - getPlayerInTurn() returns player.PEDDERSEN
+ - getHero() returns ???
+ - getWinner() 
+ - 
