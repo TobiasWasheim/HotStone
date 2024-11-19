@@ -1,6 +1,8 @@
 Broker 1.1
- - getTurnNumber() returns 312
- - getPlayerInTurn() returns player.PEDDERSEN
- - getHero() returns ???
- - getWinner() 
- - 
+ - [OK] getTurnNumber() returns 312
+ - [OK] getPlayerInTurn() returns player.FINDUS
+ - [OK] getWinner() return player.PEDDERSEN
+ - getHero() returns Hero of Baby type
+ - getDeckSize() return 1234
+ - getCardInHand() returns Card with name "TestCard"
+ - getHandSize() returns 4321
