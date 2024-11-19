@@ -19,6 +19,7 @@ package hotstone.broker.client;
 
 import frds.broker.ClientProxy;
 import frds.broker.Requestor;
+import hotstone.broker.common.OperationNames;
 import hotstone.framework.Card;
 import hotstone.framework.Game;
 import hotstone.framework.Hero;
@@ -30,6 +31,7 @@ import hotstone.observer.GameObserver;
  */
 public class GameClientProxy implements Game, ClientProxy {
   private Requestor requester;
+  private String singletonID = "one-game";
 
   public GameClientProxy(Requestor requestor) {
     this.requester = requestor;
@@ -37,23 +39,31 @@ public class GameClientProxy implements Game, ClientProxy {
 
   @Override
   public int getTurnNumber() {
-    //int turnNumber = requester.sendRequestAndAwaitReply(objectId, operationName, typeOfReturnValue, arguments)
-    return 0;
+    int turnNumber = requester.sendRequestAndAwaitReply(singletonID, 
+                     OperationNames.GAME_GET_TURN_NUMBER, Integer.class);
+    return turnNumber;
   }
 
   @Override
   public Player getPlayerInTurn() {
-    return null;
+    Player playerInTurn = requester.sendRequestAndAwaitReply(singletonID, 
+                          OperationNames.GAME_GET_PLAYER_IN_TURN, Player.class);
+    return playerInTurn;
   }
 
   @Override
   public Hero getHero(Player who) {
-    return null;
+    Hero hero = requester.sendRequestAndAwaitReply(singletonID, 
+                          OperationNames.GAME_GET_HERO, Hero.class,who);
+    return hero;
   }
 
   @Override
   public Player getWinner() {
-    return null;
+        Player playerWinner = requester.sendRequestAndAwaitReply(singletonID, 
+                              OperationNames.GAME_GET_WINNER, Player.class);
+
+    return playerWinner;
   }
 
   @Override

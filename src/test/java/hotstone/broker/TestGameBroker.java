@@ -30,6 +30,9 @@ import hotstone.broker.doubles.LocalMethodClientRequestHandler;
 import hotstone.broker.doubles.StubGameForBroker;
 import hotstone.broker.server.HotStoneGameInvoker;
 import hotstone.framework.Game;
+import hotstone.framework.Hero;
+import hotstone.framework.Player;
+import hotstone.standard.GameConstants;
 
 /** Skeleton test case for a 'depth-first' test-driven
  * development process to develop the Broker implementation
@@ -86,14 +89,43 @@ public class TestGameBroker {
    assertThat(turnNumber, is(312));
   }
 
+
   @Test
   public void shouldHaveGetPlayerInTurnFindus() {
     // Given a stub game which is hard coded to
 
     // return FINDUS as player in turn
 
-    // When I ask for that turn number on the client side
+    // When I ask for the player in turn on the client side
+    Player playerInTurn = gameClientProxy.getPlayerInTurn();
 
+    // Assert that the player is FINDUS
+    assertThat(playerInTurn,is(Player.FINDUS));
+  }
 
+  @Test
+  public void shouldHaveGetWinnerPeddersen() {
+    // Given a stub game which is hard coded to
+
+    // Return PEDDERSEN as winner
+
+    // When I ask for the winner on the client side
+    Player playerWinner = gameClientProxy.getWinner();
+
+    // Assert that the player is PEDDERSEN
+    assertThat(playerWinner,is(Player.PEDDERSEN));
+  }
+
+  @Test
+  public void shouldHaveGetHeroTypeBaby() {
+    // Given a stub game which is hard coded to
+
+    // Return Baby Hero type
+
+    // When I ask for the hero on the client side
+    Hero hero = gameClientProxy.getHero(Player.FINDUS);
+
+    // Assert that the hero type is BABY
+    assertThat(hero.getType(),is(GameConstants.BABY_HERO_TYPE));
   }
 }

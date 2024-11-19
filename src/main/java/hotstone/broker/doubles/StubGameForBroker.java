@@ -24,6 +24,8 @@ import hotstone.framework.Hero;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.observer.GameObserver;
+import hotstone.standard.GameConstants;
+import hotstone.standard.StandardHero;
 
 /** A Test Stub for game, to make easily recognizable output
  * to assert on in the Broker test cases. Some methods have
@@ -49,7 +51,7 @@ public class StubGameForBroker implements Game, Servant {
 
   @Override
   public Hero getHero(Player who) {
-    return null;
+    return new StandardHero(who, GameConstants.BABY_HERO_TYPE,"");
   }
 
   @Override
