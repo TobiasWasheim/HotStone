@@ -4,8 +4,24 @@ Broker 1.1
  - [OK] getWinner() return player.PEDDERSEN
  - [OK] getDeckSize() return 1234
  - [OK] getHandSize() returns 4321
- - getFieldSize() returns 412
+ - [OK] getFieldSize() returns 412
 
+ Broker 1.2
+ HERO:
+ - [OK] getMana() returns 42
+ - [OK] getHealth() returns 137
+ - [OK] canUsePower() returns true
+ - [OK] getType() returns "hello world"
+ - [OK] getOwner() returns Player.FINDUS
+ - [OK] getEffectDescription() returns "Entanglement"
+ CARD:
+ - [] getName() returns "Alice"
+ - [] getManacost() returns 136
+ - [] getAttack() returns 285
+ - [] getHealth() returns 2024
+ - [] isActive() returns false
+ - [] getOwner() returns Player.PEDDERSEN
+ - [] getEffectDescription() returns "Quantum tunneling"
 
  Broker 2
  - getHero() returns Hero of Baby type
