@@ -27,7 +27,9 @@ import frds.broker.Invoker;
 import frds.broker.ReplyObject;
 import frds.broker.RequestObject;
 import hotstone.broker.common.OperationNames;
+import hotstone.broker.doubles.StubCardForBroker;
 import hotstone.broker.doubles.StubHeroForBroker;
+import hotstone.framework.Card;
 import hotstone.framework.Game;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
@@ -38,6 +40,7 @@ public class HotStoneGameInvoker implements Invoker {
   private final Gson gson;
   private final Game servant;
   private final Hero stubHero;
+  private final Card stubCard;
 
   public HotStoneGameInvoker(Game servant) {
     gson = new Gson();
@@ -45,10 +48,17 @@ public class HotStoneGameInvoker implements Invoker {
 
     // Make a fake hero
     this.stubHero = new StubHeroForBroker();
+
+    // Make a fake card
+    this.stubCard = new StubCardForBroker();
   }
 
   private Hero lookUpHero(String objectID) {
     return this.stubHero;
+  }
+
+  private Card lookUpCard(String objectID) {
+    return this.stubCard;
   }
 
   @Override
@@ -108,6 +118,34 @@ public class HotStoneGameInvoker implements Invoker {
           } 
           
           else {replyObject = unknownReplyObject(requestObject);}
+        }
+        // Card calls
+        else if (requestObject.getOperationName().startsWith(OperationNames.CARD_PREFIX)) {
+            Card servant = lookUpCard(objectID);
+            if (requestObject.getOperationName().equals(OperationNames.CARD_GET_NAME)) {
+              String name = servant.getName();
+              replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(name));
+            } else if (requestObject.getOperationName().equals(OperationNames.CARD_GET_MANA_COST)) {
+              int manaCost = servant.getManaCost();
+              replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(manaCost));
+            } else if (requestObject.getOperationName().equals(OperationNames.CARD_GET_ATTACK)) {
+              int attack = servant.getAttack();
+              replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(attack));
+            } else if (requestObject.getOperationName().equals(OperationNames.CARD_GET_HEALTH)) {
+              int health = servant.getHealth();
+              replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(health));
+            } else if (requestObject.getOperationName().equals(OperationNames.CARD_IS_ACTIVE)) {
+              boolean active = servant.isActive();
+              replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(active)); 
+            } else if (requestObject.getOperationName().equals(OperationNames.CARD_GET_OWNER)) {
+              Player owner = servant.getOwner();
+              replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(owner)); 
+            } else if (requestObject.getOperationName().equals(OperationNames.CARD_GET_EFFECT_DESCRIPTION)) {
+              String effectDescription = servant.getEffectDescription();
+              replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(effectDescription)); 
+            }
+
+            else {replyObject = unknownReplyObject(requestObject);}
         }
         
         else {replyObject = unknownReplyObject(requestObject);}
