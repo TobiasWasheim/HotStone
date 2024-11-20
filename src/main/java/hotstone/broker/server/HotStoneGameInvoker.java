@@ -28,7 +28,6 @@ import frds.broker.ReplyObject;
 import frds.broker.RequestObject;
 import hotstone.broker.common.OperationNames;
 import hotstone.framework.Game;
-import hotstone.framework.Hero;
 import hotstone.framework.Player;
 
 /** TODO: Template code for solving the Broker exercises */
@@ -61,13 +60,15 @@ public class HotStoneGameInvoker implements Invoker {
         } else if (requestObject.getOperationName().equals(OperationNames.GAME_GET_WINNER)) {
             Player playerWinner = servant.getWinner();
             replyObject = new ReplyObject(HttpServletResponse.SC_CREATED,gson.toJson(playerWinner));
-        } else if (requestObject.getOperationName().equals(OperationNames.GAME_GET_HERO)) {
-            Player who = gson.fromJson(array.get(0),Player.class);
-            Hero hero = servant.getHero(who);
-            replyObject = new ReplyObject(HttpServletResponse.SC_CREATED,gson.toJson(hero));
-        }
-        
-        else {
+        } else if (requestObject.getOperationName().equals(OperationNames.GAME_GET_DECK_SIZE)) {
+          Player who = gson.fromJson(array.get(0), Player.class);
+          int deckSize = servant.getDeckSize(who);
+          replyObject = new ReplyObject(HttpServletResponse.SC_CREATED,gson.toJson(deckSize));
+        } else if (requestObject.getOperationName().equals(OperationNames.GAME_GET_HAND_SIZE)) {
+          Player who = gson.fromJson(array.get(0), Player.class);
+          int handSize = servant.getHandSize(who);
+          replyObject = new ReplyObject(HttpServletResponse.SC_CREATED,gson.toJson(handSize));
+        } else {
           replyObject = new ReplyObject(HttpServletResponse.SC_NOT_IMPLEMENTED,
                   "Server received unknown operation name: '"+requestObject.getOperationName()+"'.");
         }

@@ -53,9 +53,9 @@ public class GameClientProxy implements Game, ClientProxy {
 
   @Override
   public Hero getHero(Player who) {
-    Hero hero = requester.sendRequestAndAwaitReply(singletonID, 
-                          OperationNames.GAME_GET_HERO, Hero.class,who);
-    return hero;
+    //Hero hero = requester.sendRequestAndAwaitReply(singletonID, 
+    //                      OperationNames.GAME_GET_HERO, Hero.class,who);
+    return null;
   }
 
   @Override
@@ -68,7 +68,9 @@ public class GameClientProxy implements Game, ClientProxy {
 
   @Override
   public int getDeckSize(Player who) {
-    return 0;
+   int deckSize = requester.sendRequestAndAwaitReply(singletonID, 
+                          OperationNames.GAME_GET_DECK_SIZE, Integer.class,who);
+    return deckSize;
   }
 
   @Override
@@ -83,7 +85,9 @@ public class GameClientProxy implements Game, ClientProxy {
 
   @Override
   public int getHandSize(Player who) {
-    return 0;
+    int deckSize = requester.sendRequestAndAwaitReply(singletonID, 
+                          OperationNames.GAME_GET_HAND_SIZE, Integer.class,who);
+    return deckSize;
   }
 
   @Override

@@ -56,7 +56,7 @@ public class StubGameForBroker implements Game, Servant {
 
   @Override
   public int getDeckSize(Player who) {
-    return 0;
+    return 1234;
   }
 
   @Override
@@ -71,7 +71,7 @@ public class StubGameForBroker implements Game, Servant {
 
   @Override
   public int getHandSize(Player who) {
-    return 0;
+    return 4321;
   }
 
   @Override
