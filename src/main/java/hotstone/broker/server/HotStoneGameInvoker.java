@@ -27,7 +27,9 @@ import frds.broker.Invoker;
 import frds.broker.ReplyObject;
 import frds.broker.RequestObject;
 import hotstone.broker.common.OperationNames;
+import hotstone.broker.doubles.StubHeroForBroker;
 import hotstone.framework.Game;
+import hotstone.framework.Hero;
 import hotstone.framework.Player;
 
 /** TODO: Template code for solving the Broker exercises */
@@ -35,22 +37,31 @@ public class HotStoneGameInvoker implements Invoker {
 
   private final Gson gson;
   private final Game servant;
+  private final Hero stubHero;
 
   public HotStoneGameInvoker(Game servant) {
     gson = new Gson();
     this.servant = servant;
 
+    // Make a fake hero
+    this.stubHero = new StubHeroForBroker();
+  }
+
+  private Hero lookUpHero(String objectID) {
+    return this.stubHero;
   }
 
   @Override
   public String handleRequest(String request) {
     
     RequestObject requestObject = gson.fromJson(request, RequestObject.class);
+    String objectID = requestObject.getObjectId();
 
     JsonArray array = JsonParser.parseString(requestObject.getPayload()).getAsJsonArray();
     ReplyObject replyObject;
 
     try {
+        // Game calls
         if (requestObject.getOperationName().equals(OperationNames.GAME_GET_TURN_NUMBER)) {
           int turnNumber = servant.getTurnNumber();
           replyObject = new ReplyObject(HttpServletResponse.SC_CREATED,gson.toJson(turnNumber));
@@ -68,14 +79,50 @@ public class HotStoneGameInvoker implements Invoker {
           Player who = gson.fromJson(array.get(0), Player.class);
           int handSize = servant.getHandSize(who);
           replyObject = new ReplyObject(HttpServletResponse.SC_CREATED,gson.toJson(handSize));
-        } else {
-          replyObject = new ReplyObject(HttpServletResponse.SC_NOT_IMPLEMENTED,
-                  "Server received unknown operation name: '"+requestObject.getOperationName()+"'.");
+        } else if (requestObject.getOperationName().equals(OperationNames.GAME_GET_FIELD_SIZE)) {
+          Player who = gson.fromJson(array.get(0), Player.class);
+          int fieldSize = servant.getFieldSize(who);
+          replyObject = new ReplyObject(HttpServletResponse.SC_CREATED,gson.toJson(fieldSize));
+        } 
+        // Hero calls
+        else if (requestObject.getOperationName().startsWith(OperationNames.HERO_PREFIX)){
+          Hero servant = lookUpHero(objectID);
+          if (requestObject.getOperationName().equals(OperationNames.HERO_GET_MANA)) {
+            int mana = servant.getMana();
+            replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(mana));
+          } else if(requestObject.getOperationName().equals(OperationNames.HERO_GET_HEALTH)){
+            int health = servant.getHealth();
+            replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(health));
+          } else if(requestObject.getOperationName().equals(OperationNames.HERO_CAN_USE_POWER)){
+            boolean canUsePower = servant.canUsePower();
+            replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(canUsePower));
+          } else if(requestObject.getOperationName().equals(OperationNames.HERO_GET_TYPE)){
+            String type = servant.getType();
+            replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(type));
+          } else if(requestObject.getOperationName().equals(OperationNames.HERO_GET_OWNER)){
+            Player owner = servant.getOwner();
+            replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(owner));
+          } else if(requestObject.getOperationName().equals(OperationNames.HERO_GET_EFFECT_DESCRIPTION)){
+            String effectDescription = servant.getEffectDescription();
+            replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(effectDescription));
+          } 
+          
+          else {replyObject = unknownReplyObject(requestObject);}
         }
+        
+        else {replyObject = unknownReplyObject(requestObject);}
+
     } catch (Exception e) {
       replyObject = new ReplyObject(HttpServletResponse.SC_INTERNAL_SERVER_ERROR,e.getMessage());
     }
   
     return gson.toJson(replyObject);
   }
+
+
+    // Make a reply object if the request object was not recognized
+    private ReplyObject unknownReplyObject(RequestObject requestObject) {
+      return new ReplyObject(HttpServletResponse.SC_NOT_IMPLEMENTED,
+                  "Server received unknown operation name: '"+requestObject.getOperationName()+"'.");
+    }
 }

@@ -136,4 +136,16 @@ public class TestGameBroker {
     assertThat(handSize, is(4321));
 
   }
+
+  @Test
+  public void shouldHaveGetFieldSize412() {
+    // Given a stub game which is hard coded to
+    // return fieldsize 412 for Findus
+
+    // Ask for the fieldsize on the client side
+    int fieldSize = gameClientProxy.getFieldSize(Player.FINDUS);
+
+    // assert 
+    assertThat(fieldSize, is(412));
+  }
 }

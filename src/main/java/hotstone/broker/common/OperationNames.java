@@ -55,12 +55,14 @@ public class OperationNames {
   public static final String CARD_GET_HEALTH = CARD_PREFIX + SEPARATOR + "get-health";
   public static final String CARD_IS_ACTIVE = CARD_PREFIX + SEPARATOR + "is-active";
   public static final String CARD_GET_OWNER = CARD_PREFIX + SEPARATOR + "get-owner";
+  public static final String CARD_GET_EFFECT_DESCRIPTION = CARD_PREFIX + SEPARATOR + "get-effect-description";
 
   // Hero methods
   public static final String HERO_GET_TYPE = HERO_PREFIX + SEPARATOR + "get-type";
   public static final String HERO_GET_MANA = HERO_PREFIX + SEPARATOR + "get-mana";
   public static final String HERO_GET_HEALTH = HERO_PREFIX + SEPARATOR + "get-health";
-  public static final String HERO_IS_ACTIVE = HERO_PREFIX + SEPARATOR + "is-active";
+  public static final String HERO_CAN_USE_POWER = HERO_PREFIX + SEPARATOR + "can-use-power";
   public static final String HERO_GET_OWNER = HERO_PREFIX + SEPARATOR + "get-owner";
+  public static final String HERO_GET_EFFECT_DESCRIPTION = HERO_PREFIX + SEPARATOR + "get-effect-description";
 
 }
