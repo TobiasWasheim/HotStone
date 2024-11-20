@@ -15,13 +15,13 @@ Broker 1.1
  - [OK] getOwner() returns Player.FINDUS
  - [OK] getEffectDescription() returns "Entanglement"
  CARD:
- - [] getName() returns "Alice"
- - [] getManacost() returns 136
- - [] getAttack() returns 285
- - [] getHealth() returns 2024
- - [] isActive() returns false
- - [] getOwner() returns Player.PEDDERSEN
- - [] getEffectDescription() returns "Quantum tunneling"
+ - [OK] getName() returns "Alice"
+ - [OK] getManacost() returns 136
+ - [OK] getAttack() returns 285
+ - [OK] getHealth() returns 2024
+ - [OK] isActive() returns false
+ - [OK] getOwner() returns Player.PEDDERSEN
+ - [OK] getEffectDescription() returns "Quantum tunneling"
 
  Broker 2
  - getHero() returns Hero of Baby type
