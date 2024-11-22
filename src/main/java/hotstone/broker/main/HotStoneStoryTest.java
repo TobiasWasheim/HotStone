@@ -23,6 +23,7 @@ import frds.broker.marshall.json.StandardJSONRequestor;
 import hotstone.broker.client.GameClientProxy;
 import hotstone.broker.common.BrokerConstants;
 import hotstone.framework.Game;
+import hotstone.framework.Player;
 
 public class HotStoneStoryTest {
   public static void main(String[] args)  {
@@ -48,6 +49,11 @@ public class HotStoneStoryTest {
     System.out.println(" --> Game turnNumber     " + game.getTurnNumber());
     System.out.println(" --> Game winner         " + game.getWinner());
     // TODO - add calls to the rest of the implemented methods
+    System.out.println(" --> Game Player in turn " + game.getPlayerInTurn());
+    System.out.println(" --> Game Decksize for Findus " + game.getDeckSize(Player.FINDUS));
+    System.out.println(" --> Game get fieldsize for Peddersen " + game.getFieldSize(Player.PEDDERSEN));
+    System.out.println(" --> Game get handsize for Findus +   " + game.getHandSize(Player.FINDUS));
+
     System.out.println("=== End ===");
   }
 }

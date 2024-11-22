@@ -37,7 +37,7 @@ public class HotStoneServer {
     int port = BrokerConstants.HOTSTONE_PORT;
     // Define the server side root servant
     Game servant = new StubGameForBroker();
-
+  
     // Create server side implementation of Broker roles
     Invoker invoker = new HotStoneGameInvoker(servant);
     UriTunnelServerRequestHandler srh =

@@ -93,6 +93,7 @@ public class PlayCardTool extends NullTool {
         moveCardBack = false;
       }
       editor.showStatus("Draw card from hand. Result =" + status);
+      
     }
     if (moveCardBack) {
       // move the dragged card back to original position; we have
