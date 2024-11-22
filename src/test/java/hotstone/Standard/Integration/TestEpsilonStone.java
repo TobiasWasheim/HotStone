@@ -53,7 +53,7 @@ public class TestEpsilonStone {
     public void frenchChefHasCorrectDescription(){
         // The french hero should have the correct effect description
         Hero hero = game.getHero(Player.FINDUS);
-        assertThat(hero.getEffectDescription(), is("Deal 2 damage to opponent."));
+        assertThat(hero.getEffectDescription(), is("Deal 2 damage to opponent minion."));
     }
 
     @Test

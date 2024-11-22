@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import hotstone.factories.DeltaStoneFactory;
 import hotstone.framework.Card;
 import hotstone.framework.Player;
+import hotstone.standard.GameConstants;
 import hotstone.standard.StandardGame;
 import hotstone.utility.TestHelper;
 
@@ -73,7 +74,7 @@ public class TestDeltaStone {
         Card card = game.getCardInHand(Player.FINDUS, 2);
 
         // his first card should be Brown Rice or French Fries
-        Boolean assertion = card.getName().equals("Brown Rice") || card.getName().equals("French Fries");
+        Boolean assertion = card.getName().equals(GameConstants.BROWN_RICE_CARD) || card.getName().equals(GameConstants.FRENCH_FRIES_CARD);
         assertThat(assertion, is(true));
     }
 
@@ -108,13 +109,13 @@ public class TestDeltaStone {
         // then there should be two copies of all cards
         assertThat(findusHand.stream()
                                 .filter(card -> card.getName()
-                                .equals("Baked Salmon"))
+                                .equals(GameConstants.BAKED_SALMON_CARD))
                                 .count(), 
                     is(2L));
 
         assertThat(findusHand.stream()
                                 .filter(card -> card.getName()
-                                .equals("French Fries"))
+                                .equals(GameConstants.FRENCH_FRIES_CARD))
                                 .count(), 
                     is(2L));
 

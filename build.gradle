@@ -28,13 +28,25 @@ repositories {
 }
 
 dependencies {
-    // Depend on WizardHub
+    // wizard hub
     implementation group: 'com.baerbak.maven',
             name: 'wizardhub', version: '1.0.0'
 
+    // The FRDS.Broker lib
+    implementation group: 'com.baerbak.maven',
+            name: 'broker', version: '4.0'
+    // Avoid a security vulnerability in Jetty, which Broker depends upon
+    implementation group: 'org.eclipse.jetty', 
+            name: 'jetty-server', version: '9.4.56.v20240826'
+
+
+    // Bind SLF4J it to the Log4J logging framework
+    implementation group: 'org.slf4j', name: 'slf4j-log4j12',
+            version: '1.7.36'
+
     // Depend on the MiniDraw library
     implementation group: 'com.baerbak.maven',
-            name: 'minidraw', version: '4.0'
+      name: 'minidraw', version: '4.0'
 
     // Use JUnit Jupiter API for testing.
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.3'
@@ -60,6 +72,7 @@ wrapper {
 jacoco {
   toolVersion = "0.8.12"
 }
+
 
 
 // === Execution tasks - for running visual tests for
@@ -147,7 +160,6 @@ task showUpdateSemiStone(type: JavaExec) {
   classpath = sourceSets.test.runtimeClasspath
 }
 
-
 // Demo and template for solving exercises that
 // develop the MiniDraw tools to handle game mutator calls
 
@@ -161,7 +173,7 @@ task tools(type: JavaExec) {
   classpath = sourceSets.test.runtimeClasspath
 }
 
-// Main - full system ==================================
+// Main - full system
 task hotseatstone(type: JavaExec) {
   group 'HotStone Mandatory Exercise System Tests'
   description 'System Testing: HotSeatStone - SemiStone as HotSeat play'
@@ -170,3 +182,35 @@ task hotseatstone(type: JavaExec) {
   classpath = sourceSets.main.runtimeClasspath
   args variant
 }
+
+// === Distributed HotStone - executing targets
+
+// The hotstone server
+task hotstoneServer(type: JavaExec) {
+  group 'SWEA Distribution'
+  description 'Run HotStone server'
+
+  mainClass = 'hotstone.broker.main.HotStoneServer'
+  classpath = sourceSets.main.runtimeClasspath
+}
+
+// The hotstone story test, manual integrationtest in Broker I delivery
+task hotstoneStorytest(type: JavaExec) {
+  group 'SWEA Distribution'
+  description 'Run a HotStone Story as a MANUAL TEST client '
+
+  mainClass = 'hotstone.broker.main.HotStoneStoryTest'
+  classpath = sourceSets.main.runtimeClasspath
+  args host
+}
+
+// The hotstone client, in Broker II delivery
+task hotstoneClient(type: JavaExec) {
+  group 'SWEA Distribution'
+  description 'Run HotStone client'
+
+  mainClass = 'hotstone.broker.main.HotStoneClient'
+  classpath = sourceSets.main.runtimeClasspath
+  args host, who
+}
+
