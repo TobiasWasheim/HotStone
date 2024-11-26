@@ -245,8 +245,6 @@ public class StandardGame implements Game, MutableGame {
 
     if (! isPlayCardAllowed(who, card)) { return playCardStatus(who, card);}
 
-    observerHandler.onPlayCard(who, card, atIndex);
-
     removeCardFromHand(who, card);
     changeAvailableManaFor(who, card);
 
@@ -254,6 +252,8 @@ public class StandardGame implements Game, MutableGame {
     executeCardEffect(stdCard);
 
     addCardToField(who, card, atIndex);
+
+    observerHandler.onPlayCard(who, card, atIndex);
     return Status.OK;
   }
 
