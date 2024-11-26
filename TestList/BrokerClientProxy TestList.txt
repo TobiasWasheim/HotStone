@@ -23,6 +23,7 @@ Broker 1.1
  - [OK] getOwner() returns Player.PEDDERSEN
  - [OK] getEffectDescription() returns "Quantum tunneling"
 
- Broker 2
+ Broker 2.1:
  - getHero() returns Hero of Baby type
- - getCardInHand() returns Card with name "TestCard"
+ - getCardInHand() returns Card with name "Uno" 
+ - getHand() returns 

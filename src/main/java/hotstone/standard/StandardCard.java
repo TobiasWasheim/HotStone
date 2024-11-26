@@ -1,5 +1,7 @@
 package hotstone.standard;
 
+import java.util.UUID;
+
 import hotstone.framework.Card;
 import hotstone.framework.EffectStrategy;
 import hotstone.framework.Player;
@@ -16,6 +18,7 @@ public class StandardCard implements Card, MutableCard {
     private boolean active = false; // setter and getter methods, default value is cards are inactive
     private String effectDescription;
     private final EffectStrategy effectStrategy;
+    private String id;
 
     public StandardCard(String name, int manaCost, int attack, int health, Player owner, String effectDescription, EffectStrategy effectStrategy){
         this.name=name;
@@ -25,6 +28,9 @@ public class StandardCard implements Card, MutableCard {
         this.owner = owner;
         this.effectDescription = effectDescription;
         this.effectStrategy = effectStrategy;
+
+        // Create a random ID
+        this.id = UUID.randomUUID().toString();
     }
 
     public StandardCard(String name, int manaCost, int attack, int health, Player owner, String effectDescription){
@@ -35,6 +41,9 @@ public class StandardCard implements Card, MutableCard {
         this.owner = owner;
         this.effectDescription = effectDescription;
         this.effectStrategy = new NoEffectStrategy();
+
+        // Create a random ID
+        this.id = UUID.randomUUID().toString();
     }
 
     // Getter method - gets name of card
@@ -104,5 +113,10 @@ public class StandardCard implements Card, MutableCard {
     @Override
     public void executeEffect() {
         effectStrategy.executeEffect();
+    }
+
+    @Override
+    public String getId() {
+        return id;
     }
 }

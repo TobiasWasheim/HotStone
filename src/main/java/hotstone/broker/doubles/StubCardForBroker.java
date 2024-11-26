@@ -41,5 +41,10 @@ public class StubCardForBroker implements Card, Servant{
         return "Quantum tunneling";
     }
 
+    @Override
+    public String getId() {
+        return "Fake-ID";
+    }
+
 
 }

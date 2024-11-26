@@ -17,6 +17,8 @@
 
 package hotstone.broker.server;
 
+import java.util.HashMap;
+
 import javax.servlet.http.HttpServletResponse;
 
 import com.google.gson.Gson;
@@ -42,9 +44,13 @@ public class HotStoneGameInvoker implements Invoker {
   private final Hero stubHero;
   private final Card stubCard;
 
+  // Card map
+  private HashMap<String,Card> cards;
+
   public HotStoneGameInvoker(Game servant) {
     gson = new Gson();
     this.servant = servant;
+    
 
     // Make a fake hero
     this.stubHero = new StubHeroForBroker();
@@ -54,6 +60,8 @@ public class HotStoneGameInvoker implements Invoker {
   }
 
   private Hero lookUpHero(String objectID) {
+    
+    
     return this.stubHero;
   }
 
@@ -93,7 +101,12 @@ public class HotStoneGameInvoker implements Invoker {
           Player who = gson.fromJson(array.get(0), Player.class);
           int fieldSize = servant.getFieldSize(who);
           replyObject = new ReplyObject(HttpServletResponse.SC_CREATED,gson.toJson(fieldSize));
-        } 
+        } else if (requestObject.getOperationName().equals(OperationNames.GAME_GET_CARD_IN_HAND)) {
+          Player who = gson.fromJson(array.get(0), Player.class);
+          int index = gson.fromJson(array.get(1), Integer.class);
+          String  id = servant.getCardInHand(who, index).getId();
+          replyObject = new ReplyObject(HttpServletResponse.SC_CREATED,gson.toJson(id));
+        }
         // Hero calls
         else if (requestObject.getOperationName().startsWith(OperationNames.HERO_PREFIX)){
           Hero servant = lookUpHero(objectID);

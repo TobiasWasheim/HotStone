@@ -39,7 +39,7 @@ public class TestHeroBroker {
         Requestor requestor = new StandardJSONRequestor(crh);
 
         // Now we can make the client proxy
-        heroClientProxy = new HeroClientProxy(requestor);
+        heroClientProxy = new HeroClientProxy(requestor,"one-hero");
     }
 
     @Test

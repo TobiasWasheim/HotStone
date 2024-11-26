@@ -39,7 +39,7 @@ public class TestCardBroker {
         Requestor requestor = new StandardJSONRequestor(crh);
 
         // Now we can make the client proxy
-        cardClientProxy = new CardClientProxy(requestor);
+        cardClientProxy = new CardClientProxy(requestor, "one-card");
     }
 
     @Test
