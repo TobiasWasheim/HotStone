@@ -85,9 +85,6 @@ public class StandardGame implements Game, MutableGame {
   // Heroes of Findus and Peddersen
   private HashMap<Player,Hero> heroMap;
 
-  // List of all cards
-  private ArrayList<Card> allCards;
-
   //Strategies
   private WinningStrategy winningStrategy;
   private ManaStrategy manaStrategy;
@@ -122,10 +119,6 @@ public class StandardGame implements Game, MutableGame {
         //Add Player -> Deck
         ArrayList<Card> deck = buildDeckFor(p);
         this.deckMap.put(p,deck);
-
-        for (Card card : deck) {
-          allCards.add(card);
-        }
     
 
         // Add Player -> Field
@@ -425,11 +418,6 @@ public class StandardGame implements Game, MutableGame {
   public ArrayList<Card> getDeck(Player who) {
     return deckMap.get(who);
   }
-
-  public ArrayList<Card> getAllCards() {
-    return allCards;
-  }
-
 
 
 
