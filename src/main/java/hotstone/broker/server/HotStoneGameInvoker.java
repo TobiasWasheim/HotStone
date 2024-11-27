@@ -17,6 +17,7 @@
 
 package hotstone.broker.server;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import javax.servlet.http.HttpServletResponse;
@@ -35,6 +36,7 @@ import hotstone.framework.Card;
 import hotstone.framework.Game;
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
+import hotstone.framework.Status;
 
 /** TODO: Template code for solving the Broker exercises */
 public class HotStoneGameInvoker implements Invoker {
@@ -44,13 +46,14 @@ public class HotStoneGameInvoker implements Invoker {
   private final Hero stubHero;
   private final Card stubCard;
 
-  // Card map
-  private HashMap<String,Card> cards;
+  // Look up maps
+  private HashMap<String,Card> cardMap = new HashMap<>();
+  private HashMap<String,Hero> heroMap = new HashMap<>();
+
 
   public HotStoneGameInvoker(Game servant) {
     gson = new Gson();
     this.servant = servant;
-    
 
     // Make a fake hero
     this.stubHero = new StubHeroForBroker();
@@ -60,13 +63,11 @@ public class HotStoneGameInvoker implements Invoker {
   }
 
   private Hero lookUpHero(String objectID) {
-    
-    
-    return this.stubHero;
+    return heroMap.get(objectID);
   }
 
   private Card lookUpCard(String objectID) {
-    return this.stubCard;
+    return cardMap.get(objectID);
   }
 
   @Override
@@ -104,8 +105,68 @@ public class HotStoneGameInvoker implements Invoker {
         } else if (requestObject.getOperationName().equals(OperationNames.GAME_GET_CARD_IN_HAND)) {
           Player who = gson.fromJson(array.get(0), Player.class);
           int index = gson.fromJson(array.get(1), Integer.class);
-          String  id = servant.getCardInHand(who, index).getId();
-          replyObject = new ReplyObject(HttpServletResponse.SC_CREATED,gson.toJson(id));
+          Card card = servant.getCardInHand(who, index);
+          replyObject = new ReplyObject(HttpServletResponse.SC_CREATED,gson.toJson(card.getId()));
+          // Add card to card map for later lookup
+          cardMap.put(card.getId(), card);
+        } else if (requestObject.getOperationName().equals(OperationNames.GAME_GET_CARD_IN_FIELD)) {
+          Player who = gson.fromJson(array.get(0), Player.class);
+          int index = gson.fromJson(array.get(1), Integer.class);
+          Card card = servant.getCardInField(who, index);
+          replyObject = new ReplyObject(HttpServletResponse.SC_CREATED,gson.toJson(card.getId()));
+          // Add card to card map for later lookup
+          cardMap.put(card.getId(), card);
+        } else if (requestObject.getOperationName().equals(OperationNames.GAME_GET_HERO)) {
+          Player who = gson.fromJson(array.get(0), Player.class);
+          Hero hero = servant.getHero(who);
+          replyObject = new ReplyObject(HttpServletResponse.SC_CREATED,gson.toJson(hero.getId()));
+          // Add hero to hero map for later lookup
+          heroMap.put(hero.getId(), hero);
+        } else if (requestObject.getOperationName().equals(OperationNames.GAME_GET_HAND)) {
+          Player who = gson.fromJson(array.get(0), Player.class);
+          ArrayList<Card> hand = (ArrayList<Card>) servant.getHand(who);
+          ArrayList<String> ids = new ArrayList<>();
+          for (Card card : hand) {
+              ids.add(card.getId());
+              // Add to map for later lookup
+              cardMap.put(card.getId(), card);
+          }
+          replyObject = new ReplyObject(HttpServletResponse.SC_CREATED,gson.toJson(ids));
+        } else if (requestObject.getOperationName().equals(OperationNames.GAME_GET_FIELD)) {
+          Player who = gson.fromJson(array.get(0), Player.class);
+          ArrayList<Card> field = (ArrayList<Card>) servant.getField(who);
+          ArrayList<String> ids = new ArrayList<>();
+          for (Card card : field) {
+              ids.add(card.getId());
+              // Add to map for later lookup
+              cardMap.put(card.getId(), card);
+          }
+          replyObject = new ReplyObject(HttpServletResponse.SC_CREATED,gson.toJson(ids));
+        } else if (requestObject.getOperationName().equals(OperationNames.GAME_PLAY_CARD)) {
+          Player who = gson.fromJson(array.get(0), Player.class);
+          String id = gson.fromJson(array.get(1), String.class);
+          Card card = lookUpCard(id);
+          int index = gson.fromJson(array.get(2), Integer.class);
+          Status status = servant.playCard(who, card, index);
+          replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(status));
+        } else if (requestObject.getOperationName().equals(OperationNames.GAME_END_OF_TURN)) {
+          servant.endTurn();
+          replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(Status.OK));
+        } else if (requestObject.getOperationName().equals(OperationNames.GAME_ATTACK_CARD)) {
+          Player playerAttacking = gson.fromJson(array.get(0), Player.class);
+          Card cardAttacking = lookUpCard(gson.fromJson(array.get(1), String.class));
+          Card cardDefending = lookUpCard(gson.fromJson(array.get(2), String.class));
+          Status status = servant.attackCard(playerAttacking, cardAttacking, cardDefending);
+          replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(status));
+        } else if (requestObject.getOperationName().equals(OperationNames.GAME_ATTACK_HERO)) {
+          Player playerAttacking = gson.fromJson(array.get(0), Player.class);
+          Card cardAttacking = lookUpCard(gson.fromJson(array.get(1), String.class));
+          Status status = servant.attackHero(playerAttacking, cardAttacking);
+          replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(status));
+        } else if (requestObject.getOperationName().equals(OperationNames.GAME_USE_POWER)) {
+          Player playerAttacking = gson.fromJson(array.get(0), Player.class);
+          Status status = servant.usePower(playerAttacking);
+          replyObject = new ReplyObject(HttpServletResponse.SC_CREATED, gson.toJson(status));
         }
         // Hero calls
         else if (requestObject.getOperationName().startsWith(OperationNames.HERO_PREFIX)){

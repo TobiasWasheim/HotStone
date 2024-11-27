@@ -17,6 +17,8 @@
 
 package hotstone.broker.client;
 
+import java.util.ArrayList;
+
 import frds.broker.ClientProxy;
 import frds.broker.Requestor;
 import hotstone.broker.common.OperationNames;
@@ -26,12 +28,14 @@ import hotstone.framework.Hero;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.observer.GameObserver;
+import hotstone.observer.ObserverHandler;
 
 /** TODO: Template/starter code for your ClientProxy of Game.
  */
 public class GameClientProxy implements Game, ClientProxy {
   private Requestor requester;
   private String singletonID = "one-game";
+  private final ObserverHandler observerHandler = new ObserverHandler();
 
   public GameClientProxy(Requestor requestor) {
     this.requester = requestor;
@@ -53,9 +57,9 @@ public class GameClientProxy implements Game, ClientProxy {
 
   @Override
   public Hero getHero(Player who) {
-    //Hero hero = requester.sendRequestAndAwaitReply(singletonID, 
-    //                      OperationNames.GAME_GET_HERO, Hero.class,who);
-    return null;
+    String id = requester.sendRequestAndAwaitReply(singletonID, OperationNames.GAME_GET_HERO, String.class, who);
+    Hero hero = new HeroClientProxy(requester, id);
+    return hero;
   }
 
   @Override
@@ -76,14 +80,19 @@ public class GameClientProxy implements Game, ClientProxy {
   @Override
   public Card getCardInHand(Player who, int indexInHand) {
     String id = requester.sendRequestAndAwaitReply(singletonID, 
-                          OperationNames.GAME_GET_CARD_IN_HAND, String.class,who, indexInHand);
+                          OperationNames.GAME_GET_CARD_IN_HAND, String.class, who, indexInHand);
     Card card = new CardClientProxy(requester, id);
     return card;
   }
 
   @Override
   public Iterable<? extends Card> getHand(Player who) {
-    return null;
+    ArrayList<String> ids = requester.sendRequestAndAwaitReply(singletonID, OperationNames.GAME_GET_HAND, ArrayList.class, who);
+    ArrayList<Card> hand = new ArrayList<>();
+    for (String id : ids) {
+        hand.add(new CardClientProxy(requester, id));
+    }
+    return hand;
   }
 
   @Override
@@ -95,12 +104,19 @@ public class GameClientProxy implements Game, ClientProxy {
 
   @Override
   public Card getCardInField(Player who, int indexInField) {
-    return null;
+    String id = requester.sendRequestAndAwaitReply(singletonID, OperationNames.GAME_GET_CARD_IN_FIELD, String.class, who, indexInField);
+    Card card = new CardClientProxy(requester, id);
+    return card;
   }
 
   @Override
   public Iterable<? extends Card> getField(Player who) {
-    return null;
+    ArrayList<String> ids = requester.sendRequestAndAwaitReply(singletonID, OperationNames.GAME_GET_FIELD, ArrayList.class, who);
+    ArrayList<Card> field = new ArrayList<>();
+    for (String id : ids) {
+        field.add(new CardClientProxy(requester, id));
+    }
+    return field;
   }
 
   @Override
@@ -112,31 +128,37 @@ public class GameClientProxy implements Game, ClientProxy {
 
   @Override
   public void endTurn() {
-
+    requester.sendRequestAndAwaitReply(singletonID, OperationNames.GAME_END_OF_TURN, Status.class);
   }
 
   @Override
   public Status playCard(Player who, Card card, int atIndex) {
-    return null;
+    Status status = requester.sendRequestAndAwaitReply(singletonID, OperationNames.GAME_PLAY_CARD, Status.class, who, card.getId(), atIndex);
+    return status;
   }
 
   @Override
   public Status attackCard(Player playerAttacking, Card attackingCard, Card defendingCard) {
-    return null;
+    Status status = requester.sendRequestAndAwaitReply(singletonID, OperationNames.GAME_ATTACK_CARD, Status.class, 
+                                                        playerAttacking, attackingCard.getId(), defendingCard.getId());
+    return status;
   }
 
   @Override
   public Status attackHero(Player playerAttacking, Card attackingCard) {
-    return null;
+    Status status = requester.sendRequestAndAwaitReply(singletonID, OperationNames.GAME_ATTACK_HERO, Status.class, 
+                                                        playerAttacking, attackingCard.getId());
+    return status;
   }
 
   @Override
   public Status usePower(Player who) {
-    return null;
+    Status status = requester.sendRequestAndAwaitReply(singletonID, OperationNames.GAME_USE_POWER, Status.class, who);
+    return status;
   }
 
   @Override
   public void addObserver(GameObserver observer) {
-
+    this.observerHandler.addObserver(observer);
   }
 }
