@@ -205,7 +205,7 @@ task hotstoneStorytest(type: JavaExec) {
 }
 
 // The hotstone client, in Broker II delivery
-task hotstoneClient(type: JavaExec) {
+task hotstoneClientFindus(type: JavaExec) {
   group 'SWEA Distribution'
   description 'Run HotStone client'
 
@@ -213,4 +213,12 @@ task hotstoneClient(type: JavaExec) {
   classpath = sourceSets.main.runtimeClasspath
   args host, who
 }
+// The hotstone client, in Broker II delivery
+task hotstoneClientPeddersen(type: JavaExec) {
+  group 'SWEA Distribution'
+  description 'Run HotStone client'
 
+  mainClass = 'hotstone.broker.main.HotStoneClient'
+  classpath = sourceSets.main.runtimeClasspath
+  args host, who
+}

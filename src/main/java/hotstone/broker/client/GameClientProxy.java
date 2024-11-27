@@ -17,7 +17,10 @@
 
 package hotstone.broker.client;
 
+import java.lang.reflect.Type;
 import java.util.ArrayList;
+
+import com.google.gson.reflect.TypeToken;
 
 import frds.broker.ClientProxy;
 import frds.broker.Requestor;
@@ -87,7 +90,8 @@ public class GameClientProxy implements Game, ClientProxy {
 
   @Override
   public Iterable<? extends Card> getHand(Player who) {
-    ArrayList<String> ids = requester.sendRequestAndAwaitReply(singletonID, OperationNames.GAME_GET_HAND, ArrayList.class, who);
+    Type collectionType = new TypeToken<ArrayList<String>>(){}.getType();
+    ArrayList<String> ids = requester.sendRequestAndAwaitReply(singletonID, OperationNames.GAME_GET_HAND, collectionType, who);
     ArrayList<Card> hand = new ArrayList<>();
     for (String id : ids) {
         hand.add(new CardClientProxy(requester, id));
@@ -111,7 +115,8 @@ public class GameClientProxy implements Game, ClientProxy {
 
   @Override
   public Iterable<? extends Card> getField(Player who) {
-    ArrayList<String> ids = requester.sendRequestAndAwaitReply(singletonID, OperationNames.GAME_GET_FIELD, ArrayList.class, who);
+    Type collectionType = new TypeToken<ArrayList<String>>(){}.getType();
+    ArrayList<String> ids = requester.sendRequestAndAwaitReply(singletonID, OperationNames.GAME_GET_FIELD, collectionType, who);
     ArrayList<Card> field = new ArrayList<>();
     for (String id : ids) {
         field.add(new CardClientProxy(requester, id));

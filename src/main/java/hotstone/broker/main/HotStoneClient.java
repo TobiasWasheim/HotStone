@@ -24,12 +24,18 @@ import hotstone.broker.client.GameClientProxy;
 import hotstone.broker.common.BrokerConstants;
 import hotstone.framework.Game;
 import hotstone.framework.Player;
+import hotstone.view.core.HotStoneDrawingType;
+import hotstone.view.core.HotStoneFactory;
+import minidraw.framework.DrawingEditor;
+import minidraw.standard.MiniDrawApplication;
+import minidraw.standard.NullTool;
 
 public class HotStoneClient {
   public static void main(String[] args) {
     // Get the name of the host and player from the commandline parameters
     String host = args[0];
     String who = args[1];
+    // String who = "findus";
     System.out.println("=== Starting Client for player " + who + " on server at " + host + " ===");
     new HotStoneClient(host, who);
   }
@@ -48,21 +54,20 @@ public class HotStoneClient {
 
     // Next setup the MiniDraw HotStone UI for that game
 
-    /* TODO: Create a MiniDraw Application with the Factory
+    /* Create a MiniDraw Application with the Factory
      * in OPPONENT_MODE, open the editor, and set a tool that
      * can handle the normal user events PLUS allows hitting the
      * 'Next Opp Act' / refresh button to do 'brute force redrawing'
      */
 
-   /* Code is something ala
     DrawingEditor editor =
             new MiniDrawApplication( "HotStone Client on host: " + host,
                     new HotStoneFactory(game, who,
                             HotStoneDrawingType.OPPONENT_MODE) );
     editor.open();
 
-    editor.setTool(new RemotePlayStateTool(...));
-  */
+    editor.setTool(new NullTool());
+    // editor.setTool(new OpponentActTool(editor, game));
   }
 }
 
