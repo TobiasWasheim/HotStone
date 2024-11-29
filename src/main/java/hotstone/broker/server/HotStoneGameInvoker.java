@@ -30,8 +30,6 @@ import frds.broker.Invoker;
 import frds.broker.ReplyObject;
 import frds.broker.RequestObject;
 import hotstone.broker.common.OperationNames;
-import hotstone.broker.doubles.StubCardForBroker;
-import hotstone.broker.doubles.StubHeroForBroker;
 import hotstone.framework.Card;
 import hotstone.framework.Game;
 import hotstone.framework.Hero;
@@ -43,8 +41,6 @@ public class HotStoneGameInvoker implements Invoker {
 
   private final Gson gson;
   private final Game servant;
-  private final Hero stubHero;
-  private final Card stubCard;
 
   // Look up maps
   private HashMap<String,Card> cardMap = new HashMap<>();
@@ -54,12 +50,6 @@ public class HotStoneGameInvoker implements Invoker {
   public HotStoneGameInvoker(Game servant) {
     gson = new Gson();
     this.servant = servant;
-
-    // Make a fake hero
-    this.stubHero = new StubHeroForBroker();
-
-    // Make a fake card
-    this.stubCard = new StubCardForBroker();
   }
 
   private Hero lookUpHero(String objectID) {
