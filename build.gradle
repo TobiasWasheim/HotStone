@@ -220,5 +220,5 @@ task hotstoneClientPeddersen(type: JavaExec) {
 
   mainClass = 'hotstone.broker.main.HotStoneClient'
   classpath = sourceSets.main.runtimeClasspath
-  args host, who
+  args host, who == "peddersen"
 }

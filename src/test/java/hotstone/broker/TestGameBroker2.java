@@ -80,7 +80,6 @@ public class TestGameBroker2 {
     gameClientProxy = new GameClientProxy(requestor);
   }
 
-  // TODO: TDD the 'clientproxy' and 'invoker' implementation
   @Test
   public void shouldHaveGetCardInHandTres() {
     // Given an alphaStone game

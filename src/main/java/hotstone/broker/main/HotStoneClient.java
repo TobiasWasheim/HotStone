@@ -26,9 +26,9 @@ import hotstone.framework.Game;
 import hotstone.framework.Player;
 import hotstone.view.core.HotStoneDrawingType;
 import hotstone.view.core.HotStoneFactory;
+import hotstone.view.tool.DualUserInterfaceTool;
 import minidraw.framework.DrawingEditor;
 import minidraw.standard.MiniDrawApplication;
-import minidraw.standard.NullTool;
 
 public class HotStoneClient {
   public static void main(String[] args) {
@@ -66,7 +66,7 @@ public class HotStoneClient {
                             HotStoneDrawingType.OPPONENT_MODE) );
     editor.open();
 
-    editor.setTool(new NullTool());
+    editor.setTool(new DualUserInterfaceTool(editor, game));
     // editor.setTool(new OpponentActTool(editor, game));
   }
 }

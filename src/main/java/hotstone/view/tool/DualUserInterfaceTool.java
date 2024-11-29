@@ -19,6 +19,7 @@ package hotstone.view.tool;
 
 import java.awt.event.MouseEvent;
 
+import frds.broker.IPCException;
 import hotstone.framework.Game;
 import hotstone.view.figure.HotStoneFigure;
 import hotstone.view.figure.HotStoneFigureType;
@@ -82,6 +83,14 @@ public class DualUserInterfaceTool extends NullTool {
   @Override
   public void mouseUp(MouseEvent e, int x, int y) {
     state.mouseUp(e, x, y);
+    try {
+        if(state != theNullTool){
+        System.out.println("Force Redraw");
+        model.requestUpdate();
+        }
+    } catch (IPCException exec) {
+    }
+
     state = theNullTool;
   }
 
