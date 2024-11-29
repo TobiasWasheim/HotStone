@@ -24,18 +24,17 @@ import hotstone.framework.Hero;
 import hotstone.framework.Player;
 import hotstone.framework.Status;
 import hotstone.observer.GameObserver;
-import hotstone.standard.GameConstants;
-import hotstone.standard.StandardHero;
 
 /** A Test Stub for game, to make easily recognizable output
  * to assert on in the Broker test cases. Some methods have
  * already been defined.
  */
 
-/* TODO: Fill more stub behaviour for testing your GameClientProxy
- * and GameInvoker code.
- */
 public class StubGameForBroker implements Game, Servant {
+  
+  Card stubCard = new StubCardForBroker();
+  Hero stubHero = new StubHeroForBroker();
+
   @Override
   public int getTurnNumber() {
     return 312;
@@ -51,7 +50,7 @@ public class StubGameForBroker implements Game, Servant {
 
   @Override
   public Hero getHero(Player who) {
-    return new StandardHero(who, GameConstants.BABY_HERO_TYPE,"");
+    return this.stubHero;
   }
 
   @Override
@@ -61,7 +60,7 @@ public class StubGameForBroker implements Game, Servant {
 
   @Override
   public Card getCardInHand(Player who, int indexInHand) {
-    return null;
+    return this.stubCard;
   }
 
   @Override
