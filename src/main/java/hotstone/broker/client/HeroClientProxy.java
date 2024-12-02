@@ -7,11 +7,12 @@ import hotstone.framework.Hero;
 import hotstone.framework.Player;
 
 public class HeroClientProxy implements Hero, ClientProxy{
-    private Requestor requester;
-    private String objectID = "fakeID";
+    private final Requestor requester;
+    private final String objectID;
 
-    public HeroClientProxy(Requestor requestor) {
+    public HeroClientProxy(Requestor requestor, String objectID) {
         this.requester = requestor;
+        this.objectID = objectID;
     }
 
     @Override
@@ -48,6 +49,11 @@ public class HeroClientProxy implements Hero, ClientProxy{
     public String getEffectDescription() {
         String effectDescription = requester.sendRequestAndAwaitReply(objectID, OperationNames.HERO_GET_EFFECT_DESCRIPTION, String.class);
         return effectDescription;
+    }
+
+    @Override
+    public String getId() {
+        return objectID;
     }
 
 }

@@ -17,6 +17,8 @@
 
 package hotstone.view.tool;
 
+import java.awt.event.MouseEvent;
+
 import hotstone.framework.Game;
 import hotstone.view.core.HotStoneDrawing;
 import hotstone.view.figure.HotStoneFigure;
@@ -24,8 +26,6 @@ import hotstone.view.figure.HotStoneFigureType;
 import minidraw.framework.DrawingEditor;
 import minidraw.framework.Figure;
 import minidraw.standard.NullTool;
-
-import java.awt.event.MouseEvent;
 
 /** MiniDraw Tool to change player/end turn. It works on both
  * the 'end turn' button and the 'swap player' button.

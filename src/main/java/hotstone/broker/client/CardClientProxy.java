@@ -8,10 +8,11 @@ import hotstone.framework.Player;
 
 public class CardClientProxy implements Card, ClientProxy{
     private Requestor requester;
-    private String objectID = "fakeID";
+    private String objectID;
 
-    public CardClientProxy(Requestor requestor) {
+    public CardClientProxy(Requestor requestor, String objectID) {
         this.requester = requestor;
+        this.objectID = objectID;
     }
 
     @Override
@@ -61,5 +62,10 @@ public class CardClientProxy implements Card, ClientProxy{
         String effectDescription = requester.sendRequestAndAwaitReply(objectID, 
                                     OperationNames.CARD_GET_EFFECT_DESCRIPTION, String.class);
         return effectDescription;
+    }
+
+    @Override
+    public String getId() {
+        return objectID;
     }
 }

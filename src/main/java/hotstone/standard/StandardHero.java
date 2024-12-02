@@ -1,10 +1,14 @@
 package hotstone.standard;
 
+import java.util.UUID;
+
 import hotstone.framework.Hero;
 import hotstone.framework.Player;
 import hotstone.privateinterfaces.MutableHero;
 
 public class StandardHero implements Hero, MutableHero {
+
+    private String id;
 
     public enum powerAbilityActivation {ACTIVE, INACTIVE};
 
@@ -19,6 +23,9 @@ public class StandardHero implements Hero, MutableHero {
         this.owner = owner;
         this.heroType = type;
         this.description = description;
+
+        // Create a random ID
+        this.id = UUID.randomUUID().toString();
     }
 
     // Setter method - adjust health from a delta value
@@ -81,5 +88,10 @@ public class StandardHero implements Hero, MutableHero {
         if (AbilityStatus == powerAbilityActivation.ACTIVE) {this.powerAbility = true;}
 
         else if (AbilityStatus == powerAbilityActivation.INACTIVE) {this.powerAbility = false;}
+    }
+
+    @Override
+    public String getId() {
+        return id;
     }
 }

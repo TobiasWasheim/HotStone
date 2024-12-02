@@ -36,4 +36,9 @@ public class StubHeroForBroker implements Hero, Servant{
         return "Entanglement";
     }
 
+    @Override
+    public String getId() {
+        return "Fake-ID";
+    }
+
 }

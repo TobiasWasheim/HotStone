@@ -103,5 +103,6 @@ public class PlayCardTool extends NullTool {
       draggedActor.moveBy(orgX - x, orgY - y);
     }
     draggedActor = null;
+    
   }
 }

@@ -9,6 +9,7 @@ import frds.broker.ClientRequestHandler;
 import frds.broker.Invoker;
 import frds.broker.Requestor;
 import frds.broker.marshall.json.StandardJSONRequestor;
+import hotstone.broker.client.GameClientProxy;
 import hotstone.broker.client.HeroClientProxy;
 import hotstone.broker.doubles.LocalMethodClientRequestHandler;
 import hotstone.broker.doubles.StubGameForBroker;
@@ -25,6 +26,7 @@ import hotstone.framework.Player;
  */
 public class TestHeroBroker {
     private Hero heroClientProxy;
+    private GameClientProxy gameClientProxy;
 
     @BeforeEach
     public void setup() {
@@ -39,7 +41,9 @@ public class TestHeroBroker {
         Requestor requestor = new StandardJSONRequestor(crh);
 
         // Now we can make the client proxy
-        heroClientProxy = new HeroClientProxy(requestor);
+        gameClientProxy = new GameClientProxy(requestor);
+        String heroID = gameClientProxy.getHero(Player.FINDUS).getId();
+        heroClientProxy = new HeroClientProxy(requestor, heroID);
     }
 
     @Test

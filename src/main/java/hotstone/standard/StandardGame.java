@@ -92,6 +92,7 @@ public class StandardGame implements Game, MutableGame {
   private DeckBuildingStrategy deckBuildingStrategy;
 
 
+
   public StandardGame(GameFactory gameFactory) {
 
     // Observer
@@ -117,7 +118,8 @@ public class StandardGame implements Game, MutableGame {
 
         //Add Player -> Deck
         ArrayList<Card> deck = buildDeckFor(p);
-        this.deckMap.put(p,buildDeckFor(p));
+        this.deckMap.put(p,deck);
+    
 
         // Add Player -> Field
         this.fieldMap.put(p,new ArrayList<>());
@@ -128,6 +130,7 @@ public class StandardGame implements Game, MutableGame {
         heroMap.put(p, new StandardHero(p, heroStrategyType, heroStrategyDescription));
         
         
+      
         //Give both players first three cards
         for (int i = 0; i < 3; i++) {
           drawCardFor(p);
@@ -415,7 +418,6 @@ public class StandardGame implements Game, MutableGame {
   public ArrayList<Card> getDeck(Player who) {
     return deckMap.get(who);
   }
-
 
 
 

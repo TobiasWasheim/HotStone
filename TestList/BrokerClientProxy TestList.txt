@@ -23,6 +23,17 @@ Broker 1.1
  - [OK] getOwner() returns Player.PEDDERSEN
  - [OK] getEffectDescription() returns "Quantum tunneling"
 
- Broker 2
- - getHero() returns Hero of Baby type
- - getCardInHand() returns Card with name "TestCard"
+ Broker 2.1:
+ - [OK] getHero() returns Hero of Baby type
+ - [OK] getCardInHand() returns Card with name "Tres" 
+ - [OK] Get cardInField() returns "Tres" for Findus when Findus has played Tres
+ - [OK] getHand() returns at round 0 tres, dos, uno
+ - [OK] Findus plays dos. getField() returns dos
+ - [OK] Findus playCard() plays dos. Should return Status.OK and card in field is dos at field index 0
+ - [OK] Findus ends turn. It is peddersen's turn. 
+ - [OK] Findus plays tres. Peddersen plays uno. Findus attacks peddersen's uno. Return Status.OK
+      and health of uno is no longer on field and tres health is 2
+ - [OK] Peddersen plays tres. After 2 rounds peddersen attacks Findus' hero. Assert status is OK
+      and Findus' hero has 18 health
+ - [OK] Findus uses power. Returns Status OK
+ 
