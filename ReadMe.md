@@ -47,7 +47,7 @@ has eight versions that players can choose among.
 ### Cards
 Each player has a deck that they draw cards from. When it is a player's turn, a single card is drawn into the player's hand. The cards in the player's hand can be played onto 
 the battlefield. After a card is played on the battlefield, it is inactive for one turn. The cards can attack opponent's cards or hero. Each card has three attributes: Mana, attack, and health. Some cards also has effects. 
-- **Mana Cost**: Mana is a value 0-8 which is the cost of playing the card from the hand to the field. 
+- **Mana Cost**: Mana is a value 0-7 which is the cost of playing the card from the hand to the field. 
 - **Attack**: The attack strength of a card which can be infliced on an opponent card or hero.
 - **Health**: The health of a card. A card or hero loses health if attacked. If a card's health is zero or below it is then removed from the battlefield.
 ### Spanish Deck
@@ -98,7 +98,8 @@ the battlefield. After a card is played on the battlefield, it is inactive for o
 
 ## Code Structure
 
-The folder structure:
+The is project divided into two catagories: Source code and tests. Inside the source code folder, we find the code
+for the game logic, the code that connects the server and client, and the graphical user interface.
 
 ``` 
 HotStone/src/
@@ -117,23 +118,57 @@ HotStone/src/
 └── test/java/hotstone/
     ├── broker/
     ├── domain2gui/
+    ├── figuretestcase
+    ├── gui2domain
     ├── standard/  
     ├── testClasses/ 
     └── utility/
 ```
 
-The code structure
-- Compositional design for independent units
-- Responsibility-centric design:
-    - Card, Game, Hero
-- Strategy pattern: WinningStrategy, ManaStrategy, HeroStrategy, EffectStrategy, DeckBuildingStrategy, indexStrategy
-- Factory to handle all the game versions
-- Observer
-- Client-server architecture:
-    - Game backend, server
-    - Minidraw framework, client
-    - Broker pattern for multiplayer
-- Test-driven development: Unit testing, integration testing, stub, spy
-- clean code
+### Source Code
+
+The code is based on object-oriented programming with compositional and responsibility-centric design to build 
+independent units that communicate with each other. Each unit has its own set of responsibilites. The three main 
+units are `Game`, `Card`, and `Hero`. The sets of responsibilites for the different roles are stated with interfaces
+in `framework/`. THe implementation of the three main classes can be found in `main/java/hotstonestandard/`.
+
+
+To handle the variants for different game versions we have used the Strategy Pattern. The various implementations of each
+strategy can be found in `variants/`. To avoid having to choose the specific combinations of variants when creating a game, 
+we have used the Abstract Factory Pattern that bundles the correct combinations of strategies.  
+
+
+For server-client architecture we use the [broker pattern](https://dl.acm.org/doi/fullHtml/10.1145/3593663.3593674) [fig. 1] to handle communcation. The broker pattern is implemented in `broker/`.
+On the server side, we use the already existing implementation of `Game` to handle the game state and implemented an invoker to
+handle server replies to the client. On the client-side, we implemented a proxy pattern that calls a requesthandler that sends
+requests to the server and waits for replies. The requesthandler is a [broker framework](https://pure.au.dk/portal/en/publications/frdsbroker-library-a-teaching-oriented-implementation-of-the-brok/). 
+
+
+At last, to draw the GUI we used the `Minidraw` framework. The concrete implementation of that framework to make an interactive GUI
+can be found in `view/`. 
+
+### Tests
+One of the main approaches to developing the game has been test-driven development. All features of the game have been tested while 
+they were being implemented. One of the big advantage of this approach has been that it is easy to find bugs when implementing new 
+features or modifying the source code. 
+
+
+Due to the fact that we have been using an object-oriented and compositional approach, it is possible to make unit tests for most of the 
+source code including Broker. We have also created Stub Tests, Spy Tests, and integration tests in the process of testing the source code. All these tests
+are automatic with the exception of the GUI. Those tests are semi-automatic.
 
 ## Installation
+Clone the repository
+```
+git clone https://github.com/tobiaswasheim/hotstone.git
+```
+Running the application requires [Gradle](https://gradle.org/) and Java 17+. To run the application
+```
+gradlew hotstoneseat --args=[gGameVersion]
+```
+or alternatively to run HotStone as a server and with clients
+```
+gradlew hotstoneServer
+gradlew hotstoneClientFindus
+gradlew hotstoneClientPeddersen
+```
