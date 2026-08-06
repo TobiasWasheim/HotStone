@@ -1,7 +1,139 @@
-SWEA Mandatory Project HotStone
-===============================
+# HotStone
 
-This is the HotStone project, used for the mandatory project in
-the SWEA course, taught at Computer Science, Aarhus University.
+<img width="50%" height="50%" src="HotStoneTitleImage.png">
 
-*- Henrik Bærbak Christensen*
+## Introduction
+A copy of the popular multiplayer game *Hearthstone*. Players take turns drawing and playing cards. Each player has a limited amount
+of mana they can spend on playing cards. Each player also has a hero. The aim of the game is to kill the opponent's hero. Cards can be played on the battlefield and attack the opponent's cards and hero. The first player to destroy the opponent's player win. The game also includes a hero power that a player can active during the player's turn. The game
+has eight versions that players can choose among.
+
+## Game Versions
+- AlphaStone 
+    - Both players plays with the herotype "Baby".
+    - Both players play with the "Spanish Deck".
+    - At the start of each player's turn, the mana crystals available is always three.
+    - Player Findus wins after 4 rounds. 
+- BetaStone
+    - BetaStone is identical to AlphaStone except for the following changes below.
+    - The amount of mana available to a player is equal to the number of turns the player had. The maximal value of mana is 7.
+    - The winner is the player that decreases the opponent's hero's health to zero or less.
+- GammaStone
+    - GammaStone is identical to AlphaStone except for the following changes below.
+    - Findus plays "ThaiChef" and Peddersen plays "DanishChef" as heros.
+    - The winner is the player that first manages to clear the opponent's field of minions. This condition only applies after the game has passed round 3. If both player's field is empty after round 3, Peddersen wins.
+- DeltaStone
+    - DeltaStone is identical to AlphaStone except for the following changes below.
+    - Each turn starts with 5 mana available for the hero.
+    - Each player has two of the deck "Dish Deck".
+    - The cards are shuffled randomly into the player's decks such that the first card in the deck costs one mana, the second two mana or less, the third card four mana or less.
+- ZetaStone
+    - ZetaStone is identical to AlphaStone except for the following changes below.
+    - The winner is the player that clears the opponent's field after round 3.
+    - In case the game lasts more than 6 rounds, then the winner is the player that first defeats the opponent's hero.
+- EpsilonStone
+    - EpsilonStone is identical to AlphaStone except for the following changes below.
+    - Findus plays "FrenchChef and Peddersen plays "ItalianChef".
+- EtaStone
+    - EtaStone is identical to DeltaStone except for the following changes below.
+    - Each player plays with the deck "Effect Dish Deck". 
+- SemiStone
+    - The algorithm of BetaStone is used for mana production.
+    - The algorithm of BetaStone is used to find the winner.
+    - Findus and peddersen are assigned one of the heros ThaiChef, DanishChef, FrenchChef or ItalianChef randomly.
+    - The alogrithm of EtaStone is used for deck building.
+
+## Information about Cards, Decks, and Heros
+
+### Cards
+Each player has a deck that they draw cards from. When it is a player's turn, a single card is drawn into the player's hand. The cards in the player's hand can be played onto 
+the battlefield. After a card is played on the battlefield, it is inactive for one turn. The cards can attack opponent's cards or hero. Each card has three attributes: Mana, attack, and health. Some cards also has effects. 
+- **Mana Cost**: Mana is a value 0-8 which is the cost of playing the card from the hand to the field. 
+- **Attack**: The attack strength of a card which can be infliced on an opponent card or hero.
+- **Health**: The health of a card. A card or hero loses health if attacked. If a card's health is zero or below it is then removed from the battlefield.
+### Spanish Deck
+| Name   | Attributes (mana cost, attack , health) |
+| :------| :--------------------------------------:|
+| Uno    | (1, 1, 1)                               |
+| Dos    | (2, 2, 2)                               |
+| Tres   | (3, 3, 3)                               |
+| Cuatro | (2, 3, 1)                               |
+| Cinco  | (3, 5, 1)                               |
+| Seis   | (2, 1, 3)                               |
+| Siete  | (3, 2, 4)                               |
+
+### Dish Deck
+| Name         | Attributes (mana cost, attack , health) |
+| :------------| :--------------------------------------:|
+| Brown Rice   | (1, 1, 2)                               |
+| French Fries | (1, 2, 1)                               |
+| Green Salad  | (2, 2, 3)                               |
+| Tomato Salad | (2, 3, 2)                               |
+| Poke Bowl    | (3, 2, 4)                               |
+| Pumpkin Soup | (4, 2, 7)                               |
+| Noodle Soup  | (4, 5, 3)                               |
+| Spring Rolls | (5, 3, 7)                               |
+| Baked Salmon | (5, 8, 2)                               |
+
+### Effect Dish Deck
+| Name         | Attributes (mana cost, attack , health) | Effect                                   |
+|:-------------|:---------------------------------------:|:-----------------------------------------|
+| Brown Rice   | (1, 1, 1)                               | Deal 1 damage to opponent hero.          |
+| French Fries | (1, 2, 1)                               |                                          |
+| Green Salad  | (2, 2, 3)                               |                                          |
+| Tomato Salad | (2, 2, 2)                               | Add +1 attack to random minion.          |
+| Poke Bowl    | (3, 2, 3)                               | Restore +2 health to hero.               |
+| Pumpkin Soup | (4, 2, 7)                               |                                          |
+| Noodle Soup  | (4, 5, 3)                               | Draw a card.                             |
+| Spring Rolls | (5, 3, 5)                               | Destroy a random opponent minion.        |
+| Baked Salmon | (5, 7, 6)                               | Add +2 attack to random opponent minion. |
+
+### Heros
+| Name        | Ability | Effect                                                            | 
+|:------------|:--------|:------------------------------------------------------------------|
+| Baby        | Cute    |                                                                   |
+| ThaiChef    | Chili   | Decrease the opponent hero's health by 2                          |
+| DanishChef  | Sovs    | Summon a special minion "Sovs" of value (attack, health) = (1, 1) |
+| FrenchChef  | Redwine | Pick a random opponent minion and decrease its health by 2        |
+| ItalianChef | Pasta   | Add 2 attack to a minion                                          |
+
+## Code Structure
+
+The folder structure:
+
+``` 
+HotStone/src/
+├── main/java/hotstone/
+│   ├── broker/
+│   ├── decorator/
+│   ├── doubles/
+│   ├── factories/
+│   ├── framework/
+│   ├── main/
+│   ├── observer/
+│   ├── privateinterfaces/
+│   ├── standard
+│   ├── variants
+│   └── view
+└── test/java/hotstone/
+    ├── broker/
+    ├── domain2gui/
+    ├── standard/  
+    ├── testClasses/ 
+    └── utility/
+```
+
+The code structure
+- Compositional design for independent units
+- Responsibility-centric design:
+    - Card, Game, Hero
+- Strategy pattern: WinningStrategy, ManaStrategy, HeroStrategy, EffectStrategy, DeckBuildingStrategy, indexStrategy
+- Factory to handle all the game versions
+- Observer
+- Client-server architecture:
+    - Game backend, server
+    - Minidraw framework, client
+    - Broker pattern for multiplayer
+- Test-driven development: Unit testing, integration testing, stub, spy
+- clean code
+
+## Installation
